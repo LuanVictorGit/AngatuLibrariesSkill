@@ -1,6 +1,6 @@
 ---
 name: AngatuLibrariesSkill
-description: Angatu Sistemas engineering standard - Java 25 + Javalin backends (AngatuLib, Saveable, Route) and vanilla frontends under a mandatory design system. ALWAYS load this skill for any Angatu project, and to think, not just code; once a repo's CLAUDE.md names it, it governs every session there. Overrides - payments and AI through the AngatuCRM API, never a provider SDK; WhatsApp always through AngatuWhatsappSDK, never Baileys; newest lib version, checked unasked; Tailwind local, never CDN; no cache unless asked; Saveable holds nothing in RAM, so contested writes use mutate; source stays readable, only the build obfuscates into dist; every project ships a Coolify Dockerfile; WebSocket routes check the session inside the route; the client is hostile; all audio made in Mirli, checked by audio-analyzer. Always ask first - backend or static landing, image compression, Turnstile, proposal prices. Always preview a running frontend and look at it. Triggers - orçamento, proposta, quote, AngatuLibraries, AngatuWhatsappSDK, WhatsApp, bot, JavalinAPI, Java, Coolify, Dockerfile, deploy, new project, screen, landing page, Remotion, video, motion graphics, PHONK, cartoon, Blender, Mirli, audio, SFX, music, SEO, Open Graph, email template, frontend, design system, Tailwind, responsive, build, dist, WebSocket, session, cookie, login, OAuth, security, rate limit, Turnstile, captcha, cache, image, compression, copy protection, watermark, gallery, payment, PIX, checkout, webhook, AI, LLM, ai:chat.
+description: Angatu Sistemas engineering standard - Java 25 + Javalin backends (AngatuLib, Saveable, Route) and vanilla frontends under a mandatory design system. ALWAYS load this skill for any Angatu project, and to think, not just code; once a repo's CLAUDE.md names it, it governs every session there. Overrides - payments and AI through the AngatuCRM API, never a provider SDK; WhatsApp always through AngatuWhatsappSDK, never Baileys; newest lib version, checked unasked; Tailwind local, never CDN; no cache unless asked; Saveable holds nothing in RAM, so contested writes use mutate; source stays readable, only the build obfuscates into dist; every project ships a Coolify Dockerfile; WebSocket routes check the session inside the route; the client is hostile; all audio made in Mirli, checked by audio-analyzer. Always ask first - backend or static landing, image compression, Turnstile, proposal prices. Always preview a running frontend and look at it. Triggers - orçamento, proposta, quote, AngatuLibraries, AngatuWhatsappSDK, WhatsApp, bot, JavalinAPI, Java, Coolify, Dockerfile, deploy, new project, screen, landing page, Remotion, video, motion graphics, PHONK, cartoon, Blender, Mirli, audio, SFX, music, SEO, Open Graph, email template, frontend, design system, Tailwind, responsive, build, dist, WebSocket, session, cookie, login, OAuth, security, rate limit, Turnstile, captcha, cache, image, compression, copy protection, watermark, gallery, payment, PIX, checkout, webhook, AI, LLM, ai:chat, Google Ads, ads, anúncio, campanha, conversão, gtag.
 ---
 
 # AngatuLibraries — Angatu Sistemas engineering standard
@@ -72,6 +72,7 @@ user-visible text (R16), commit messages (R3) and the project's own `CLAUDE.md`.
 | **A motion video animated in a drawing style** (cartoon, desenho, anime, cel shading) — Blender with blender-skills (R48) | `references/video-cartoon-blender.md` |
 | **How an Angatu edit animates** (the "+1 cliente" language: bloom and blur transitions, one eased event per beat, numbered product steps, motion share ≥ 60 %), and studying a reference reel frame by frame | `references/video-phonk-recipe.md` |
 | **Any audio at all — music, soundtrack, SFX, ambience, loop, UI sound, notification, voice, character sound (R47, mandatory)**: Mirli installed and its MCP connected, production in Mirli, every file verified by the audio-analyzer MCP | `references/audio-mirli.md` |
+| **Anything with Google Ads** (campaign review, keywords, negatives, RSA, conversions, the tag on a page, Consent Mode, CSP) — Google's Ads skills installed and loaded (R49) | `references/google-ads.md` |
 | **A proposal or quote for a client (orçamento técnico) — start here** (PDF from the house template in `tools/proposal/`, G6, every page looked at) | `references/proposal.md` |
 
 ---
@@ -336,6 +337,13 @@ rule says which one wins.
   provider SDK, never this library's `MercadoPagoAPI` or `DeepSeek`. **This rule beats the integrations
   reference.** Sole exception: video narration via OpenRouter TTS (`video-voice.md`). Truth lives at
   <https://crm.angatusistemas.com.br/docs-ia>, <https://crm.angatusistemas.com.br/docs-pagamentos>. → `references/crm-payments-ai.md`
+- **R49 — Google Ads work runs with Google's Ads skills loaded.** Reviewing or optimising a campaign,
+  measuring conversions or putting the tag on a page starts with `npx -y skills add google/skills/skills/ads
+  --agent=claude-code -y` (unused ones deleted) and `google-ads-api-account-diagnostics` read; without the
+  Google Ads MCP Server its workflows run by hand in the Ads interface, never by probing the API. Broken
+  measurement is fixed before bids or keywords: CSP with `pagead2.googlesyndication.com`, Consent Mode v2
+  advanced, tag ids and labels in the Master. Budget is never raised unasked; bidding moves to
+  conversions only with conversion data. → `references/google-ads.md`
 - **R36 — WhatsApp goes through `AngatuWhatsappSDK`, and the link is given out loud.** Every
   WhatsApp feature — sending, receiving, a bot, a notifier, a broadcaster — uses the Java SDK at
   <https://github.com/LuanVictorGit/AngatuWhatsappSDK>. Never Baileys directly, never
@@ -465,7 +473,10 @@ dois MCP na máquina quando faltarem, gera de verdade, mede, refaz o que reprova
 áudio feito em código nem serviço pago enquanto o Mirli resolve localmente; impedimento real é documentado
 e a tarefa não é dada como concluída · R48 vídeo motion animado em estilo desenho (cartoon, anime, cel
 shading) é animado no Blender seguindo as **blender-skills** (<https://github.com/EL4CTEO/blender-skills>),
-instaladas na máquina; o Remotion continua sendo o editor e o R37 o processo.
+instaladas na máquina; o Remotion continua sendo o editor e o R37 o processo · R49 todo trabalho com
+Google Ads (campanha, palavras-chave, negativas, anúncio, conversões, tag no site) carrega as skills de Ads
+do Google (`npx skills add google/skills/skills/ads`), medição quebrada (CSP, modo de consentimento avançado)
+é consertada antes de mexer em lance ou palavra, e orçamento nunca sobe sem o dono pedir.
 
 **R31 — nenhum vestígio de IA no repositório, sem exceção.** Proibido em mensagem, corpo, trailer,
 nome de branch, tag, título e descrição de PR: `Co-Authored-By: Claude` ou qualquer IA como coautor,
