@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  :root {
+    --bg0: #0b0d12; --bg1: #161a24; --ink: #eef1f7; --muted: #9aa3b5; --line: rgba(255,255,255,.09);
+    --glass: rgba(20,24,33,.62); --accent: #7cc4ff; --accent-ink: #06121d;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: radial-gradient(120% 90% at 50% 18%, #1d2331 0%, var(--bg1) 38%, var(--bg0) 100%); color: var(--ink);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  canvas { display: block; outline: none; }
+  #stage { position: fixed; inset: 0; }
+  .glass { background: var(--glass); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+  header { position: fixed; top: 20px; left: 20px; padding: 14px 18px; max-width: 360px; }
+  header h1 { margin: 0 0 4px; font-size: 17px; font-weight: 650; letter-spacing: .2px; }
+  header p { margin: 0; color: var(--muted); font-size: 12.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { font-size: 11px; color: #cfd6e4; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+  .chip b { color: var(--accent); font-weight: 600; }
+  #views { position: fixed; top: 20px; right: 20px; padding: 5px; display: flex; gap: 4px; }
+  #anims { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 6px; display: flex; gap: 6px; align-items: center; }
+  button { appearance: none; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 550;
+    padding: 9px 15px; border-radius: 11px; cursor: pointer; transition: background .18s, color .18s, transform .12s; display: inline-flex; gap: 7px; align-items: center; }
+  button:hover { background: rgba(255,255,255,.07); }
+  button:active { transform: scale(.97); }
+  button.on { background: var(--accent); color: var(--accent-ink); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sep { width: 1px; align-self: stretch; background: var(--line); margin: 4px 2px; }
+  #stats { position: fixed; right: 20px; bottom: 22px; padding: 10px 14px; font-size: 12px; color: var(--muted); display: grid; grid-template-columns: auto auto; gap: 2px 14px; }
+  #stats b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  #hint { position: fixed; left: 20px; bottom: 26px; font-size: 12px; color: var(--muted); }
+  #loader { position: fixed; inset: 0; display: grid; place-items: center; transition: opacity .5s; pointer-events: none; }
+  #loader .bar { width: 220px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
+  #loader .bar i { display: block; height: 100%; width: 0%; background: var(--accent); transition: width .2s; }
+  #loader span { display: block; margin-top: 10px; color: var(--muted); font-size: 12px; text-align: center; }
+  @media (max-width: 720px) {
+    header { right: 20px; max-width: none; }
+    #stats, #hint { display: none; }
+    #views { top: auto; bottom: 86px; right: 50%; transform: translateX(50%); }
+    button { padding: 8px 11px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<header class="glass">
+  <h1>__TITLE__</h1>
+  <p>__SUBTITLE__</p>
+  <div class="chips">
+    <span class="chip"><b>Hunyuan3D</b> Shape 2.1</span>
+    <span class="chip"><b>Hunyuan3D</b> Paint 2.1</span>
+    <span class="chip"><b>Instant Meshes</b> retopo</span>
+    <span class="chip"><b>Blender</b> UV, bake e rig</span>
+  </div>
+</header>
+
+<nav id="views" class="glass" aria-label="Modo de visualização">
+  <button data-view="tex" class="on">Textura</button>
+  <button data-view="clay">Argila</button>
+  <button data-view="wire">Malha</button>
+</nav>
+
+<nav id="anims" class="glass" aria-label="Animações"></nav>
+
+<div id="stats" class="glass"></div>
+<div id="hint">Arraste para girar · Roda do mouse para zoom · Botão direito para mover</div>
+
+<div id="loader"><div><div class="bar"><i></i></div><span>Carregando modelo…</span></div></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const GLB_B64 = "__GLB_BASE64__";
+const LABELS = { 'Parado': 'Parado', 'Acenar': 'Acenar', 'Andar': 'Andar', 'Pular': 'Pular' };
+const ORDER = ['Parado', 'Acenar', 'Andar', 'Pular'];
+
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.05, 50);
+camera.position.set(1.15, 1.05, 3.1);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.68, 0);
+controls.enableDamping = true; controls.dampingFactor = 0.07;
+controls.minDistance = 1.1; controls.maxDistance = 7;
+controls.maxPolarAngle = Math.PI * 0.53;
+controls.autoRotateSpeed = 1.2;
+
+// luzes: principal quente com sombra suave, recorte frio atrás, preenchimento do céu
+const key = new THREE.DirectionalLight(0xfff1e0, 2.6);
+key.position.set(2.2, 4.2, 3.0);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -1.4, right: 1.4, top: 2.0, bottom: -0.4, near: 0.5, far: 12 });
+key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 5;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x9fc8ff, 1.6); rim.position.set(-3, 2.6, -3.2); scene.add(rim);
+const fill = new THREE.HemisphereLight(0xdfe8ff, 0x2a2420, 0.35); scene.add(fill);
+
+// chão: sombra + disco com degradê suave
+const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: 0.32 }));
+shadowFloor.rotation.x = -Math.PI / 2; shadowFloor.receiveShadow = true; scene.add(shadowFloor);
+const cv = document.createElement('canvas'); cv.width = cv.height = 256;
+const g = cv.getContext('2d'); const grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+grd.addColorStop(0, 'rgba(140,170,220,0.20)'); grd.addColorStop(0.55, 'rgba(120,140,190,0.07)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
+g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+const disc = new THREE.Mesh(new THREE.CircleGeometry(1.6, 64), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false }));
+disc.rotation.x = -Math.PI / 2; disc.position.y = 0.001; scene.add(disc);
+
+// carregamento do GLB embutido
+const bar = document.querySelector('#loader i');
+function b64ToBuffer(b64) {
+  const bin = atob(b64); const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out.buffer;
+}
+bar.style.width = '35%';
+const loader = new GLTFLoader();
+let mixer, actions = {}, current, meshes = [], materials = {};
+loader.parse(b64ToBuffer(GLB_B64), '', (gltf) => {
+  bar.style.width = '100%';
+  const root = gltf.scene;
+  let tris = 0, bones = 0;
+  root.traverse((o) => {
+    if (o.isMesh) {
+      o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
+      tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+      meshes.push(o);
+      const tex = o.material;
+      tex.envMapIntensity = 1.0;
+      const clay = new THREE.MeshStandardMaterial({ color: 0xd9d2c8, roughness: 0.62, metalness: 0, normalMap: tex.normalMap || null });
+      const wire = new THREE.MeshBasicMaterial({ color: 0x8fd0ff, wireframe: true, transparent: true, opacity: 0.55 });
+      materials[o.uuid] = { tex, clay, wire };
+    }
+    if (o.isBone) bones++;
+  });
+  scene.add(root);
+
+  mixer = new THREE.AnimationMixer(root);
+  for (const clip of gltf.animations) actions[clip.name] = mixer.clipAction(clip);
+  const nav = document.getElementById('anims');
+  const names = ORDER.filter((n) => actions[n]).concat(Object.keys(actions).filter((n) => !ORDER.includes(n)));
+  names.forEach((n) => {
+    const b = document.createElement('button'); b.textContent = LABELS[n] || n; b.dataset.clip = n;
+    b.onclick = () => play(n); nav.appendChild(b);
+  });
+  const sep = document.createElement('div'); sep.className = 'sep'; nav.appendChild(sep);
+  const spin = document.createElement('button'); spin.textContent = 'Girar';
+  spin.onclick = () => { controls.autoRotate = !controls.autoRotate; spin.classList.toggle('on', controls.autoRotate); };
+  nav.appendChild(spin);
+  play(names[0] || null);
+  window.modelo3d = { mixer, actions, play, controls };
+
+  document.getElementById('stats').innerHTML =
+    `<span>Triângulos</span><b>${Math.round(tris).toLocaleString('pt-BR')}</b>` +
+    `<span>Ossos</span><b>${bones}</b>` +
+    `<span>Animações</span><b>${gltf.animations.length}</b>`;
+  const ld = document.getElementById('loader'); ld.style.opacity = 0;
+  setTimeout(() => ld.remove(), 600);
+}, (err) => {
+  document.querySelector('#loader span').textContent = 'Não foi possível carregar o modelo: ' + err.message;
+});
+
+function play(name) {
+  if (!name || !actions[name]) return;
+  const next = actions[name];
+  if (current && current !== next) {
+    next.reset().setEffectiveWeight(1).play();
+    current.crossFadeTo(next, 0.35, false);
+  } else next.reset().play();
+  current = next;
+  document.querySelectorAll('#anims button[data-clip]').forEach((b) => b.classList.toggle('on', b.dataset.clip === name));
+}
+
+document.querySelectorAll('#views button').forEach((b) => b.onclick = () => {
+  document.querySelectorAll('#views button').forEach((x) => x.classList.toggle('on', x === b));
+  for (const m of meshes) m.material = materials[m.uuid][b.dataset.view];
+});
+
+// enquadra o modelo inteiro (1,4 m) com folga para os painéis, em qualquer proporção de tela
+function fit() {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  const halfH = innerWidth < 720 ? 1.2 : 0.98, halfW = 0.6;
+  const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const dist = Math.max(halfH / t, halfW / (t * camera.aspect));
+  const dir = new THREE.Vector3(0.35, 0.12, 1).normalize();
+  camera.position.copy(controls.target).addScaledVector(dir, dist);
+}
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+fit();
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (mixer) mixer.update(dt);
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

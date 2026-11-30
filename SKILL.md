@@ -1,6 +1,6 @@
 ---
 name: AngatuLibrariesSkill
-description: Angatu Sistemas engineering standard - Java 25 + Javalin backends (AngatuLib, Saveable, Route) and vanilla frontends under a mandatory design system. ALWAYS load this skill for any Angatu project, and to think, not just code; once a repo's CLAUDE.md names it, it governs every session there. Overrides - payments and AI through the AngatuCRM API, never a provider SDK; WhatsApp always through AngatuWhatsappSDK, never Baileys; newest lib version, checked unasked; Tailwind local, never CDN; no cache unless asked; Saveable holds nothing in RAM, so contested writes use mutate; source stays readable, only the build obfuscates into dist; every project ships a Coolify Dockerfile; WebSocket routes check the session inside the route; the client is hostile; all audio made in Mirli, checked by audio-analyzer. Always ask first - backend or static landing, image compression, Turnstile, proposal prices. Always preview a running frontend and look at it. Triggers - orçamento, proposta, quote, AngatuLibraries, AngatuWhatsappSDK, WhatsApp, bot, JavalinAPI, Java, Coolify, Dockerfile, deploy, new project, screen, landing page, Remotion, video, motion graphics, PHONK, cartoon, Blender, Mirli, audio, SFX, music, SEO, Open Graph, email template, frontend, design system, Tailwind, responsive, build, dist, WebSocket, session, cookie, login, OAuth, security, rate limit, Turnstile, captcha, cache, image, compression, copy protection, watermark, gallery, payment, PIX, checkout, webhook, AI, LLM, ai:chat, Google Ads, ads, anúncio, campanha, conversão, gtag.
+description: Angatu Sistemas engineering standard - Java 25 + Javalin backends (AngatuLib, Saveable, Route) and vanilla frontends under a mandatory design system. ALWAYS load this skill for any Angatu project, and to think, not just code; once a repo's CLAUDE.md names it, it governs every session there. Overrides - payments and AI through the AngatuCRM API, never a provider SDK; WhatsApp always through AngatuWhatsappSDK, never Baileys; newest lib version, checked unasked; Tailwind local, never CDN; no cache unless asked; Saveable holds nothing in RAM, so contested writes use mutate; source stays readable, only the build obfuscates into dist; every project ships a Coolify Dockerfile; WebSocket routes check the session inside the route; the client is hostile; all audio made in Mirli, checked by audio-analyzer. Always ask first - backend or static landing, image compression, Turnstile, proposal prices. Always preview a running frontend and look at it. Triggers - orçamento, proposta, quote, AngatuLibraries, AngatuWhatsappSDK, WhatsApp, bot, Coolify, Dockerfile, deploy, new project, screen, landing page, Remotion, video, motion graphics, PHONK, cartoon, Blender, 3D, Hunyuan3D, Mirli, audio, SFX, music, SEO, Open Graph, email template, frontend, design system, Tailwind, responsive, build, dist, WebSocket, session, cookie, login, OAuth, security, rate limit, Turnstile, captcha, cache, image, compression, copy protection, watermark, gallery, payment, PIX, checkout, webhook, AI, LLM, ai:chat, Google Ads, ads, anúncio, campanha, conversão, gtag.
 ---
 
 # AngatuLibraries — Angatu Sistemas engineering standard
@@ -71,6 +71,7 @@ user-visible text (R16), commit messages (R3) and the project's own `CLAUDE.md`.
 | Video: brief and G5, plan and timeline, motion vocabulary, music/voice/SFX sync, generated narration (Mirli; OpenRouter Leda only when the owner asks), PHONK and the Angatu client reel, the review loop | `references/video-briefing.md`, `video-plan.md`, `video-motion.md`, `video-audio.md`, `video-voice.md`, `video-phonk.md`, `video-review.md` |
 | **A motion video animated in a drawing style** (cartoon, desenho, anime, cel shading) — Blender with blender-skills (R48) | `references/video-cartoon-blender.md` |
 | **How an Angatu edit animates** (the "+1 cliente" language: bloom and blur transitions, one eased event per beat, numbered product steps, motion share ≥ 60 %), and studying a reference reel frame by frame | `references/video-phonk-recipe.md` |
+| **A 3D model from an image** (personagem 3D, mascote, GLB, FBX, rig, animação, modelagem) — Hunyuan3D 2.1 → Instant Meshes → Blender, one resumable command; install what is missing (R50) | `references/modeling-3d.md` |
 | **Any audio at all — music, soundtrack, SFX, ambience, loop, UI sound, notification, voice, character sound (R47, mandatory)**: Mirli installed and its MCP connected, production in Mirli, every file verified by the audio-analyzer MCP | `references/audio-mirli.md` |
 | **Anything with Google Ads** (campaign review, keywords, negatives, RSA, conversions, the tag on a page, Consent Mode, CSP) — Google's Ads skills installed and loaded (R49) | `references/google-ads.md` |
 | **A proposal or quote for a client (orçamento técnico) — start here** (PDF from the house template in `tools/proposal/`, G6, every page looked at) | `references/proposal.md` |
@@ -276,6 +277,16 @@ rule says which one wins.
   editor and R37 the process. Missing Blender or skills are installed on this machine.
   → `references/video-cartoon-blender.md`
 
+### 3D modelling
+
+- **R50 — A 3D model from an image runs the tested pipeline, and the agent installs whatever it
+  needs.** Image → Hunyuan3D Shape 2.1 → Hunyuan3D-Paint 2.1 (PBR) → Instant Meshes → Blender (bake,
+  rig, clips) → GLB/FBX + viewer HTML, through `tools/modeling3d/` (`install_hunyuan3d.py`, then
+  `run_pipeline.py`). Missing tools are installed without asking (owner's standing authorisation);
+  TripoSR is retired. Section 6 of the reference is read before starting: fp32 on GTX 16, the VRAM
+  spill, packed textures, kill by PID. Done = atlas, viewer and every clip looked at.
+  → `references/modeling-3d.md`
+
 ### Audio
 
 - **R47 — All audio is produced in Mirli and verified by the audio-analyzer MCP; never done without
@@ -476,7 +487,9 @@ shading) é animado no Blender seguindo as **blender-skills** (<https://github.c
 instaladas na máquina; o Remotion continua sendo o editor e o R37 o processo · R49 todo trabalho com
 Google Ads (campanha, palavras-chave, negativas, anúncio, conversões, tag no site) carrega as skills de Ads
 do Google (`npx skills add google/skills/skills/ads`), medição quebrada (CSP, modo de consentimento avançado)
-é consertada antes de mexer em lance ou palavra, e orçamento nunca sobe sem o dono pedir.
+é consertada antes de mexer em lance ou palavra, e orçamento nunca sobe sem o dono pedir · R50 modelo 3D a
+partir de imagem sai do pipeline da skill (`tools/modeling3d/`: Hunyuan3D 2.1 Shape + Paint, Instant Meshes,
+Blender), com autorização para instalar sozinho o que faltar; o TripoSR não é mais usado.
 
 **R31 — nenhum vestígio de IA no repositório, sem exceção.** Proibido em mensagem, corpo, trailer,
 nome de branch, tag, título e descrição de PR: `Co-Authored-By: Claude` ou qualquer IA como coautor,
@@ -551,6 +564,7 @@ asked for it; R18 means the source is not rewritten to achieve that.
 - A video is not a frontend: its list is the final checklist of `references/video-review.md` (R37).
 - Any audio (R47): from Mirli or the user, passed section 5 of `references/audio-mirli.md`, recorded.
 - A proposal is not a frontend either: its list is section 8 of `references/proposal.md` (R41).
+- A 3D model (R50): section 5 of `references/modeling-3d.md` — atlas, viewer and every clip looked at.
 
 ---
 
