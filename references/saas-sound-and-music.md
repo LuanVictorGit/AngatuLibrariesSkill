@@ -8,7 +8,8 @@ Do sound **after** the picture is approved. Visual changes move every beat.
    landing, pulses, word reveals), then dump it: `node render.mjs events page.html events.json [--gpu]`. Cues then say
    `"event": "card.open"` (plus an optional `"offset"`), so a re-timed animation re-times its sound automatically. For a
    posterised ad pass `--quant 12` (or 8) so each cue lands on the pose where the change first appears.
-2. Find the user's sound library (ask, or search for folders of WAVs, e.g. UI packs). Survey it by category
+2. The library is the owner's pack **angatu-motion-sfx** (R51, `motion-sfx-pack.md`): `~/tools/angatu-motion-sfx/sfx/`,
+   cloned from its private repository when missing, with `catalogo.md` for the roles. (Outside Angatu: find the user's library.) Survey it by category
    (`find … | sed` the names, count by prefix) before choosing. A specific set for this ad can go in the ad's folder. A licensed
    library gives the richest sound, so check its licence covers this use. If there's none, `python3 synth_sfx.py sounds/` builds a small free kit, not as rich but
    nothing is downloaded or charged, and you can extend the script with new sounds for a specific ad.

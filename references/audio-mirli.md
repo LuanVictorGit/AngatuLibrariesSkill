@@ -6,6 +6,8 @@
 > **verified by the audio-analyzer MCP** (<https://github.com/JuzzyDee/audio-analyzer-rs>) before it
 > enters a project. This holds in every project that uses this skill, the motion videos of R37 included
 > (`video-audio.md`). An audio task is never done without both.
+> **Exception (R51):** the sound effects of a motion video come from the owner's pack angatu-motion-sfx
+> (`motion-sfx-pack.md`); music and voice stay here.
 
 ---
 

@@ -73,6 +73,7 @@ user-visible text (R16), commit messages (R3) and the project's own `CLAUDE.md`.
 | **A motion video animated in a drawing style** (cartoon, desenho, anime, cel shading) — Blender with blender-skills (R48) | `references/video-cartoon-blender.md` |
 | **How an Angatu edit animates** (the "+1 cliente" language: bloom and blur transitions, one eased event per beat, numbered product steps, motion share ≥ 60 %), and studying a reference reel frame by frame | `references/video-phonk-recipe.md` |
 | **A 3D model from an image** (personagem 3D, mascote, GLB, FBX, rig, animação, modelagem) — Hunyuan3D 2.1 → Instant Meshes → Blender, one resumable command; install what is missing (R50) | `references/modeling-3d.md` |
+| **Sound effects of any motion video (R51, mandatory)** — the owner's private pack angatu-motion-sfx, imported with `gh repo clone` when missing | `references/motion-sfx-pack.md` |
 | **Any audio at all — music, soundtrack, SFX, ambience, loop, UI sound, notification, voice, character sound (R47, mandatory)**: Mirli installed and its MCP connected, production in Mirli, every file verified by the audio-analyzer MCP | `references/audio-mirli.md` |
 | **Anything with Google Ads** (campaign review, keywords, negatives, RSA, conversions, the tag on a page, Consent Mode, CSP) — Google's Ads skills installed and loaded (R49) | `references/google-ads.md` |
 | **A proposal or quote for a client (orçamento técnico) — start here** (PDF from the house template in `tools/proposal/`, G6, every page looked at) | `references/proposal.md` |
@@ -297,7 +298,15 @@ rule says which one wins.
   this machine**, not documented for later. Real takes, measured, regenerated until they pass; never
   audio written in code or a paid service while Mirli can do it; a user's file is measured too; one
   format and rate per project; a `conditional` licence is the owner's call. A real block is documented
-  and the task is **not** done. → `references/audio-mirli.md`
+  and the task is **not** done. → `references/audio-mirli.md`. Exception: the effects of a motion video
+  come from the owner's pack (R51).
+- **R51 — Every sound effect of a motion video comes from the angatu-motion-sfx pack.** The pack lives in
+  `~/tools/angatu-motion-sfx/sfx/` with `catalogo.md`; when it is missing it is imported, without asking,
+  from the **private** repository <https://github.com/LuanVictorGit/angatu-motion-sfx> (`gh repo clone`).
+  The repository never becomes public and its files never enter a public repository (Epidemic Sound,
+  Pixabay and premium licences forbid redistribution). Music and voice stay under R47; the effects are still
+  measured by the audio-analyzer; Mirli only for a role the pack cannot fill, said in the review.
+  → `references/motion-sfx-pack.md`
 
 ### Proposals
 
@@ -491,7 +500,10 @@ Google Ads (campanha, palavras-chave, negativas, anúncio, conversões, tag no s
 do Google (`npx skills add google/skills/skills/ads`), medição quebrada (CSP, modo de consentimento avançado)
 é consertada antes de mexer em lance ou palavra, e orçamento nunca sobe sem o dono pedir · R50 modelo 3D a
 partir de imagem sai do pipeline da skill (`tools/modeling3d/`: Hunyuan3D 2.1 Shape + Paint, Instant Meshes,
-Blender), com autorização para instalar sozinho o que faltar; o TripoSR não é mais usado.
+Blender), com autorização para instalar sozinho o que faltar; o TripoSR não é mais usado · R51 todo efeito
+sonoro de vídeo motion sai do pacote do dono **angatu-motion-sfx** (`~/tools/angatu-motion-sfx`), importado
+do repositório **privado** <https://github.com/LuanVictorGit/angatu-motion-sfx> quando faltar; o repositório
+nunca fica público e os arquivos nunca vão para repositório público; música e voz continuam no R47.
 
 **R31 — nenhum vestígio de IA no repositório, sem exceção.** Proibido em mensagem, corpo, trailer,
 nome de branch, tag, título e descrição de PR: `Co-Authored-By: Claude` ou qualquer IA como coautor,
@@ -565,6 +577,7 @@ asked for it; R18 means the source is not rewritten to achieve that.
   launch shows the address bar.
 - A video is not a frontend: its list is the final checklist of `references/video-review.md` (R37).
 - Any audio (R47): from Mirli or the user, passed section 5 of `references/audio-mirli.md`, recorded.
+- Motion video effects (R51): all from angatu-motion-sfx, every cue on its event, the stem measured.
 - A proposal is not a frontend either: its list is section 8 of `references/proposal.md` (R41).
 - A 3D model (R50): section 5 of `references/modeling-3d.md` — atlas, viewer and every clip looked at.
 

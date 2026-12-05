@@ -16,6 +16,8 @@ FILES = []
 def find(name, pick=0):
     hits = [f for f in FILES if name.lower() in os.path.basename(f).lower()]
     if not hits: sys.exit(f'no sound matches "{name}"')
+    exact = [f for f in hits if os.path.basename(f).lower() == name.lower() or os.path.splitext(os.path.basename(f))[0].lower() == name.lower()]
+    if exact: hits = exact   # an exact file name wins over a longer name that contains it (click.mp3 vs CRISPY CLICK.mp3)
     return hits[min(pick, len(hits) - 1)]
 def load(path):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout

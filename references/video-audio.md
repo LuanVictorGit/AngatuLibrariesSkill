@@ -98,13 +98,13 @@ difference of 11 ms, in 22 s.
 
 ---
 
-## 4. Effects — produced in Mirli, tied to events, placed by their anchor
+## 4. Effects — from the angatu-motion-sfx pack, tied to events, placed by their anchor
 
-Every effect is **produced in Mirli** (R47), never pulled from a library in place of a take: the cue
-sheet of the plan is the inventory (`soundbox-sound-pass`), one prompt per family in one material
-vocabulary (`soundbox-sfx`: material, action, space), 2–4 variations per family, the chosen takes
-measured with the audio-analyzer (`compare` inside a family, so the variants sit within ±2 LU), then
-copied to `public/sfx/` with the family prefix and converted to WAV 48 kHz stereo.
+Every effect of a motion video comes from the owner's pack **angatu-motion-sfx** (R51,
+`motion-sfx-pack.md`), imported from its private repository when missing: the cue sheet of the plan is the
+inventory, `catalogo.md` gives each event family a role, the chosen files are measured with the
+audio-analyzer (`compare` inside a family, so the variants sit within ±2 LU), then copied to `public/sfx/`
+with the family prefix and converted to WAV 48 kHz stereo. Mirli only for a role the pack cannot fill.
 
 The brief's map, as the default:
 
