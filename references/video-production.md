@@ -8,6 +8,10 @@
 > `video-motion.md` + `video-audio.md` + `video-phonk.md` → `video-review.md`. The measured
 > instruments live in the skill's `tools/video/` and are copied into every project.
 >
+> **Engine choice**: a short SaaS / app / brand motion ad can be built with the saas-animation engine
+> (canvas page + `render.mjs`, storyboard approved first) instead of a Remotion project —
+> `video-saas-animation.md` says when. Everything else in this module (G5, kept folder, review) still applies.
+>
 > **The code is the medium; the product is the audiovisual composition.** A video that compiles, renders
 > and plays is not finished. It is finished when it matches the approved plan — looked at frame by frame,
 > measured, and heard by the user.

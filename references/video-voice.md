@@ -90,3 +90,27 @@ Portuguese does not sound natural, stop and tell the user — never swap the mod
 ---
 
 *Original source: the OpenRouter documentation and Angatu Sistemas' own video practice · written and audited by Angatu Sistemas*
+
+---
+
+## 5. Two people talking — the dialogue mode (owner's request, 2026-12-04)
+
+When the owner asks for a conversation instead of a single narrator (first case: the Angatu
+institutional "por que um sistema personalizado", with the saas-animation engine), the same OpenRouter
+exception applies with these differences:
+
+- Model **`google/gemini-3.8-flash-tts`** (the creative tier the owner named "Gemini 3.8 TTS"; already
+  used on `libertmc-live24h`), unless the owner names another.
+- Two voices, one per speaker, chosen in the briefing and recorded in `docs/BRIEFING.md`. Pair the owner
+  approved after a rejected first take: **Laomedeia** (upbeat, female) and **Puck** (upbeat, male).
+- **Always pass a direction** with `--style` (`A="Em português do Brasil, voz jovem e alegre, sorrindo, ritmo ágil de
+  anúncio de rádio, conversa natural"`). Without it the delivery was flat and the owner called it "muito ruim". Gemini
+  TTS follows the bracketed direction and does not read it aloud (checked with faster-whisper).
+- **Never speed a take up afterwards** (`atempo`): ask for an agile pace in the direction, or cut words. The provider
+  only serves `wav`/`pcm` (`response_format: "mp3"` is a 400).
+- Script `docs/dialogo.txt`, one turn per line, `A: texto` / `B: texto`, spelled for the ear (section 3).
+- `python tools/tts.py dialogue docs/dialogo.txt audio/dialogo.wav --voice A=Sulafat --voice B=Puck`
+  writes one take per line (`audio/dialogo_takes/`), the joined WAV and `dialogo.timeline.json` (each
+  line's start and end). Re-running generates only the lines whose take was deleted — fix one word by
+  deleting that take, never the whole script.
+- The picture cuts on the timeline: every shot of the storyboard starts on a line's `start`.

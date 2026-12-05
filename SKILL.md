@@ -69,6 +69,7 @@ user-visible text (R16), commit messages (R3) and the project's own `CLAUDE.md`.
 | Blocking image/video saving and text copying | `references/content-protection.md` |
 | **Any video that is not a landing hero — start here** (Remotion, from scratch, reviewed until it matches the plan) | `references/video-production.md` |
 | Video: brief and G5, plan and timeline, motion vocabulary, music/voice/SFX sync, generated narration (Mirli; OpenRouter Leda only when the owner asks), PHONK and the Angatu client reel, the review loop | `references/video-briefing.md`, `video-plan.md`, `video-motion.md`, `video-audio.md`, `video-voice.md`, `video-phonk.md`, `video-review.md` |
+| **A short SaaS / app / product / brand motion ad** (UI in 3D space, shots that morph into each other, one continuous camera, storyboard approved before anything is built) — the saas-animation engine | `references/video-saas-animation.md` (+ `references/saas-*.md`, `tools/video/saas-animation/`) |
 | **A motion video animated in a drawing style** (cartoon, desenho, anime, cel shading) — Blender with blender-skills (R48) | `references/video-cartoon-blender.md` |
 | **How an Angatu edit animates** (the "+1 cliente" language: bloom and blur transitions, one eased event per beat, numbered product steps, motion share ≥ 60 %), and studying a reference reel frame by frame | `references/video-phonk-recipe.md` |
 | **A 3D model from an image** (personagem 3D, mascote, GLB, FBX, rig, animação, modelagem) — Hunyuan3D 2.1 → Instant Meshes → Blender, one resumable command; install what is missing (R50) | `references/modeling-3d.md` |
@@ -269,7 +270,8 @@ rule says which one wins.
   plan is data, never a frame number typed into a scene. No asset is invented, nothing is downloaded
   unasked. Done means the render matches the plan, measured and looked at in the review loop — "it
   compiled" and "it rendered once" are not done. Its music, effects and generated voice fall under R47.
-  → `references/video-production.md`
+  → `references/video-production.md`; a short SaaS/brand motion ad may use the saas-animation engine, whose
+  numbered storyboard is shown and approved before anything is built → `references/video-saas-animation.md`
 - **R48 — A motion video animated in a drawing style is animated in Blender with blender-skills.**
   Cartoon, desenho, anime, cel-shaded or comic shots are built and rendered in Blender following
   <https://github.com/EL4CTEO/blender-skills> (installed in `~/.claude/skills`, `blender-core` first,
