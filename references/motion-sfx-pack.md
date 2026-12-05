@@ -43,6 +43,15 @@ Collaborators are added on the private repository by the owner's request only.
 6. A role the pack cannot fill (a sound that really does not exist in it) is the one case for a Mirli take;
    say which and why in the review.
 
+## 3a. Every visual effect has its sound (owner's rule, 2026-12-05)
+
+List every visual event of the page (`window.EVENTS`, one entry per occurrence — repeated names are expanded into
+`"at"` cues, since `mix.py` keys `"event"` by name) and give each one a sound from the pack: a pin dropping, a card or
+chip popping in, an iris or wipe, a trace zapping, a counter typing, a check, a strike-through, a logo landing, a
+CTA. Each cue starts on the frame the change first becomes visible (or `align: peak` on the landing frame for
+risers and impacts). Review fails on a visual event with no sound, a sound with no visual event, or a cue more
+than one frame (33 ms) off. Mirli is not used for effects unless the owner asks for it.
+
 ## 4. A cut from a file — check it is a hit
 
 When a single hit is cut out of a longer file, cut at the measured onset (a few ms before the attack),

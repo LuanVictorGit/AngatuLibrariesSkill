@@ -1,4 +1,11 @@
-# Audio — produced in Mirli, verified by the audio analyzer (R47)
+# Audio — Mirli on request, everything verified by the audio analyzer (R47)
+
+> **Owner's rule, 2026-12-05 — read before the rest of this file.** Mirli generates audio **only when the owner
+> asks for Mirli by name**. Without that request: motion-video effects come from angatu-motion-sfx (R51,
+> `motion-sfx-pack.md`), synced to every visual event; music comes from the owner's file or the local CC0 library
+> in `~/Videos/Angatu/`; voice follows `video-voice.md`. Where the text below says "produced in Mirli", read it as
+> "when the owner asked for Mirli". Section 5 (measuring every file with the audio-analyzer) still applies to every
+> source.
 
 > Covers R47. Every piece of audio an Angatu agent **produces** — music, a soundtrack, sound effects,
 > ambience, loops, interface sounds, notifications, voices, character sounds, anything audible — is
