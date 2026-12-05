@@ -72,6 +72,7 @@ The full list with reasons is `saas-style-rules.md`; the short version, which R3
 - **Text**: the brand font, short PT-BR lines, sentence case ending in a full stop, word by word from
   blurred to sharp with a small rise (0.06–0.09 s stagger). No bounces, no scale pops, no gradient text
   on colour fields. Readable size per `video-motion.md` section 6 (≥ 55 px on a 1080-wide frame).
+- **Never an empty frame** — always a Pinterest photo, real UI or art on screen (section 7).
 - **Real UI, cleaned** — screenshots of Angatu's real systems or faithful vector rebuilds with
   fictitious data (no real client data, R30/LGPD), no notification badges.
 - **One light source, shallow depth of field** for 3D.
@@ -130,9 +131,18 @@ clients, reviews or badges, no promise of results. Spec ads for brands Angatu do
 - **Captions the owner liked**: a phone-keyboard message field, typed letter by letter (each letter pops in), caret
   blinking, the speaker's colour (pink = her, blue = him), typing done at 75 % of the line, a soft tap per letter
   mixed around −31 dB.
-- **Photos for a fictitious client's app**: Pexels via `images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?w=900`
-  (free for commercial use); Unsplash blocks scripted downloads; Pinterest is never used (third-party copyright).
-  Check every photo for licence plates and personal data before using it. Brand icons (WhatsApp) come from Simple Icons.
+- **Real images come from Pinterest, always** (owner's rule, 2026-12-05, replaces the old Pexels default): every
+  photo that shows the real world (vehicles, drivers, cities, roads, people at work) is searched on
+  `pinterest.com/search/pins/?q=<termo>` in the browser pane and saved from `i.pinimg.com/originals/…` (or the
+  `736x/` size when there is no original) into `assets-src/pinterest/`, with the pin URL of each file recorded in
+  `docs/LICENCAS.md`. Check every photo for licence plates, faces in close-up and personal data before using it
+  (blur or crop what identifies someone), and never a photo with another brand's logo as the subject. Brand
+  icons (WhatsApp) come from Simple Icons.
+- **No frame is ever empty** (owner's rule, 2026-12-05): at every instant of the video — and on every storyboard
+  frame — something illustrative is on screen: a Pinterest photo, a real UI, a 3D object, a map, an illustration.
+  A plain colour field with only a line of text, a blank background between shots, or a "placeholder" frame is a
+  defect. Morph transitions flood into the next shot's *image*, not into a bare colour; the end card carries art
+  behind the logo. Checked on the contact sheet: any still that is only background + text fails review.
 - **Mirli**: Stable Audio 3 SFX takes 10–30 s per request once warm (the first can take ~3 min); ACE-Step returns ~27 s
   for a 34 s request and its `extend` can time out over MCP — line a section boundary up with the visual drop by
   offsetting the track and extend the tail with an `acrossfade` repeat of the last section.

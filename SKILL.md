@@ -273,6 +273,8 @@ rule says which one wins.
   compiled" and "it rendered once" are not done. Its music, effects and generated voice fall under R47.
   → `references/video-production.md`; a short SaaS/brand motion ad may use the saas-animation engine, whose
   numbered storyboard is shown and approved before anything is built → `references/video-saas-animation.md`
+  **In every motion video the real-world images come from Pinterest, and no frame is ever empty** — a photo, a real
+  UI or an illustration is always on screen, storyboard included (`video-saas-animation.md` section 7).
 - **R48 — A motion video animated in a drawing style is animated in Blender with blender-skills.**
   Cartoon, desenho, anime, cel-shaded or comic shots are built and rendered in Blender following
   <https://github.com/EL4CTEO/blender-skills> (installed in `~/.claude/skills`, `blender-core` first,
@@ -478,7 +480,7 @@ filtro · R36 WhatsApp sempre pelo **AngatuWhatsappSDK**
 nem navegador headless — e o repositório é lido antes de escrever código · R37 vídeo que não é
 hero de landing nasce do zero, em pasta própria que fica, com briefing (G5) que pesquisa a URL do
 cliente e pergunta marca da Angatu, narração (gerada via OpenRouter, gravada ou nenhuma) e roteiro (agente ou usuário),
-estúdio do Remotion mais novo aberto ao vivo, plano aprovado antes da primeira cena; só fica pronto depois de assistido e ouvido no ciclo de revisão, nunca porque compilou ou renderizou uma vez ·
+estúdio do Remotion mais novo aberto ao vivo, plano aprovado antes da primeira cena, imagens reais sempre do Pinterest e nenhum quadro vazio (sempre foto, interface ou arte na tela); só fica pronto depois de assistido e ouvido no ciclo de revisão, nunca porque compilou ou renderizou uma vez ·
 R41 orçamento sai do template da skill (`tools/proposal/`), com G6 antes: preço, prazo e contrato vêm do
 dono e nunca são inventados, a capa é só texto, cada página mostra uma ideia com mockup e foto real, e só
 fica pronto depois de cada página ser olhada como imagem · R42 obsidian-skills em todo projeto, na versão
