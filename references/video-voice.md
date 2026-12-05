@@ -106,6 +106,11 @@ exception applies with these differences:
 - **Always pass a direction** with `--style` (`A="Em português do Brasil, voz jovem e alegre, sorrindo, ritmo ágil de
   anúncio de rádio, conversa natural"`). Without it the delivery was flat and the owner called it "muito ruim". Gemini
   TTS follows the bracketed direction and does not read it aloud (checked with faster-whisper).
+- **Keep the direction a short English tag** (2026-12-05, `angatu-tracksolid-ponto`): a long Portuguese direction
+  (`"Em português do Brasil, voz jovem, confiante e animada, … falando direto com o dono de uma transportadora"`) was
+  read aloud at the start of every take; `--style A="upbeat, confident, fast-paced radio ad"` was not, and also halved
+  the length. Always transcribe the first take with faster-whisper before generating the rest. The same mode with a
+  single speaker (`--voice A=Laomedeia`) is the way to get a direction and a timeline for a one-narrator video.
 - **Never speed a take up afterwards** (`atempo`): ask for an agile pace in the direction, or cut words. The provider
   only serves `wav`/`pcm` (`response_format: "mp3"` is a 400).
 - Script `docs/dialogo.txt`, one turn per line, `A: texto` / `B: texto`, spelled for the ear (section 3).
