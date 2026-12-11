@@ -3,7 +3,8 @@
 > Covers the "done" half of R37: phases 5 and 6 of `video-production.md`. **The agent cannot watch a
 > stream and cannot hear.** It reads images and numbers. This file turns the render into both, compares
 > them with the approved plan (`docs/PLANO.md`, `src/data/timeline.ts`), and loops — PLANEJAR → CRIAR →
-> RENDERIZAR → ANALISAR → IDENTIFICAR PROBLEMAS → CORRIGIR → RENDERIZAR NOVAMENTE — until they match.
+> ANALISAR NO STUDIO → IDENTIFICAR PROBLEMAS → CORRIGIR → ANALISAR DE NOVO — until they match, and only
+> then RENDERIZAR once for the master and the delivery (§1a).
 > The loop is the skill's own discipline, written into `docs/REVISAO.md`; the `/goal` command is not used.
 
 ---
@@ -30,6 +31,28 @@ briefing — aprovado pelo usuário depois de ouvir.
 ```
 
 Every iteration is judged against this paragraph and nothing else.
+
+---
+
+## 1a. The loop runs in the Studio — the full render is for delivery only (mandatory)
+
+Owner's rule, 2026-12-11: *"ao invés de ficar renderizando o vídeo para depois analisar, analise pelo
+próprio studio do Remotion"*. A full render of a 5-minute 1080×1920 video costs 30–40 minutes; the
+Studio shows the same composition, from the same code, the instant a file is saved.
+
+- **Every iteration of ANALISAR → CORRIGIR is done on the live composition**, never on a fresh MP4:
+  - in the Studio open in the browser pane (`http://localhost:<port>/<CompositionId>`): jump to the frame
+    of each beat, screenshot it, scrub the transitions, play a stretch to see motion;
+  - or, for a contact sheet of many instants, render **stills from one bundle** (`@remotion/bundler`
+    `bundle` once, then `renderStill` per instant at `scale: 0.5`) — 150 stills take minutes, a full
+    render takes most of an hour. Keep this script in the project (`tools/stills.mjs`).
+- **What only a render can prove is checked once, at the end**: the master (−14 LUFS, −1 dBTP), the
+  measured half of `review.mjs` (codec, bt709, length, black/frozen/silence, flashes), and the delivery
+  file. Audio is checked before that on its own files: the narration, the effects bus
+  (`public/audio/sfx-bus.wav`) and the music, each through the audio-analyzer.
+- An outside reviewer (a model asked for a score) gets the same thing: sheets of stills from the bundle,
+  the narration with times and the cue list — not a rendered draft.
+- Starting a full render to "see how it looks" is a mistake of this rule; stop it and look in the Studio.
 
 ---
 

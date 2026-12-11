@@ -125,8 +125,11 @@ the next edit, and a revision opens it before touching anything.
 The improvement cycle of the brief is:
 
 ```
-PLANEJAR → CRIAR → RENDERIZAR → ANALISAR → IDENTIFICAR PROBLEMAS → CORRIGIR → RENDERIZAR NOVAMENTE → …
+PLANEJAR → CRIAR → ANALISAR NO STUDIO → IDENTIFICAR PROBLEMAS → CORRIGIR → ANALISAR DE NOVO → … → RENDERIZAR (uma vez, na entrega)
 ```
+
+The analysis of each iteration is done on the live composition in the Studio (or stills from one bundle),
+never on a full render: the full render happens once, after the loop passes (`video-review.md` §1a).
 
 It is this skill's discipline, written into `docs/REVISAO.md` — **not the harness's `/goal` command**,
 which the owner decided not to use. At the start of phase 5 the objective is written at the top of
