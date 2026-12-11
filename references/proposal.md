@@ -44,6 +44,7 @@ term on the owner's behalf.
 | Validity | default **15 days** from issue | default allowed, stated back to the owner |
 | What the monthly fee already includes | <https://angatusistemas.com.br> (FAQ and "O que está incluso") — read it every time | never from memory |
 | Angatu's contact data and CNPJ | the same site's footer | never from memory |
+| Angatu's city line, beside the CNPJ | **"Porangatu (GO) e Brasília (DF)"**, always both cities (cover footer and validity card) | the owner's standard: never Porangatu alone |
 | Photos | the client's own, or free stock (section 6) | ask which; stock is marked as illustrative |
 | The client's domain | check it: `curl -s -o /dev/null -w "%{http_code}" https://rdap.registro.br/domain/<dominio>` (404 = free) | tell the owner if it is still free |
 
