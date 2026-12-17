@@ -17,8 +17,9 @@ limits per destination and in total?"* The quota numbers are the owner's, like p
 Record the answer in `CLAUDE.md`.
 
 A route that sends from a real phone number (R36, an SMS gateway on a phone's SIM) **always** carries
-both a per-destination and a global quota. The proof of work only slows a script down; the quota is
-what protects the number.
+a per-destination quota. No daily limit by default (owner's decision, 17/12/2026); a total cap,
+`.global(...)`, is added only when the owner gives the number. The proof of work only slows a script
+down; quotas are what bound the volume.
 
 ## 2. Server
 
@@ -26,9 +27,7 @@ what protects the number.
 // Main — BEFORE new AngatuLib(...)
 AntiBot.protect("contact");                                   // invisible, escalates with risk
 AntiBot.protect("send-sms", AntiBotPolicy.sensitive()         // checkbox from the start
-        .perSubject(1, Duration.ofMinutes(1))                 // one code a minute per phone
-        .perSubject(5, Duration.ofDays(1))
-        .global(200, Duration.ofDays(1)));                    // the SIM's budget for this system
+        .perSubject(1, Duration.ofMinutes(1)));               // one code a minute per phone
 new AngatuLib("0.0.0.0", 8080, true);
 ```
 
