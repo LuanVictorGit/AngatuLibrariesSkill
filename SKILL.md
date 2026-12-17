@@ -1,6 +1,6 @@
 ---
 name: AngatuLibrariesSkill
-description: Angatu Sistemas engineering standard - Java 25 + Javalin backends (AngatuLib, Saveable, Route) and vanilla frontends under a mandatory design system. ALWAYS load this skill for any Angatu project, and to think, not just code; once a repo's CLAUDE.md names it, it governs every session there. Overrides - payments and AI through the AngatuCRM API, never a provider SDK; WhatsApp always through AngatuWhatsappSDK, never Baileys; newest lib version, checked unasked; Tailwind local, never CDN; no cache unless asked; Saveable holds nothing in RAM, so contested writes use mutate; source stays readable, only the build obfuscates into dist; every project ships a Coolify Dockerfile; WebSocket routes check the session inside the route; the client is hostile; all audio made in Mirli, checked by audio-analyzer. Always ask first - backend or static landing, image compression, Turnstile, proposal prices. Always preview a running frontend and look at it. Triggers - orçamento, proposta, quote, AngatuLibraries, AngatuWhatsappSDK, WhatsApp, bot, Coolify, Dockerfile, deploy, new project, screen, landing page, Remotion, video, motion graphics, PHONK, cartoon, Blender, 3D, Hunyuan3D, Mirli, audio, SFX, music, SEO, Open Graph, email template, frontend, design system, Tailwind, responsive, build, dist, WebSocket, session, cookie, login, OAuth, security, rate limit, Turnstile, captcha, cache, image, compression, copy protection, watermark, gallery, payment, PIX, checkout, webhook, AI, LLM, ai:chat, Google Ads, ads, anúncio, campanha, conversão, gtag.
+description: Angatu Sistemas engineering standard - Java 25 + Javalin backends (AngatuLib, Saveable, Route) and vanilla frontends under a mandatory design system. ALWAYS load this skill for any Angatu project, and to think, not just code; once a repo's CLAUDE.md names it, it governs every session there. Overrides - payments and AI through the AngatuCRM API, never a provider SDK; WhatsApp always through AngatuWhatsappSDK, never Baileys; newest lib version, checked unasked; Tailwind local, never CDN; no cache unless asked; Saveable holds nothing in RAM, so contested writes use mutate; source stays readable, only the build obfuscates into dist; every project ships a Coolify Dockerfile; WebSocket routes check the session inside the route; the client is hostile; all audio made in Mirli, checked by audio-analyzer. Always ask first - backend or static landing, image compression, anti-bot routes and quotas, proposal prices. Always preview a running frontend and look at it. Triggers - orçamento, proposta, quote, AngatuLibraries, AngatuWhatsappSDK, WhatsApp, bot, Coolify, Dockerfile, deploy, new project, screen, landing page, Remotion, video, motion graphics, PHONK, cartoon, Blender, 3D, Hunyuan3D, Mirli, audio, SFX, music, SEO, Open Graph, email template, frontend, design system, Tailwind, responsive, build, dist, WebSocket, session, cookie, login, OAuth, security, rate limit, anti-bot, Turnstile, captcha, SMS, cache, image, compression, copy protection, watermark, gallery, payment, PIX, checkout, webhook, AI, LLM, ai:chat, Google Ads, ads, anúncio, campanha, conversão, gtag.
 ---
 
 # AngatuLibraries — Angatu Sistemas engineering standard
@@ -37,7 +37,7 @@ user-visible text (R16), commit messages (R3) and the project's own `CLAUDE.md`.
 | Live channels, `RouteType.WS`, reconnection, event shape | `references/websocket.md` |
 | Charging money (buyers abroad included), AI text generation, webhooks from the CRM | `references/crm-payments-ai.md` |
 | WhatsApp: sending, receiving, session, pacing, the Node bridge | `references/whatsapp.md` |
-| Cloudflare Turnstile: keys, verification, privacy policy, CSP | `references/turnstile.md` |
+| Anti-bot of the library: protected routes, quotas, frontend, privacy (and legacy Turnstile) | `references/antibot.md` |
 | A login screen: Google OAuth through AngatuCRM | `references/auth-oauth.md` |
 | Filtering hostile networks: Spamhaus DROP | `references/ip-blocklist.md` |
 | Saving, resizing or compressing images | `references/images.md` |
@@ -346,7 +346,7 @@ rule says which one wins.
   including on projects that never asked. Both families — `drop_v4.json` and `drop_v6.json`, ~1,900
   CIDRs of hijacked and criminal-controlled netblocks; IPv4-only is bypassed by any mobile client.
   **It fails open**: a list that cannot be fetched or parsed serves every request, the opposite of
-  Turnstile and deliberately so — unknown is not hostile. Held in memory and refreshed hourly through
+  the anti-bot and deliberately so — unknown is not hostile. Held in memory and refreshed hourly through
   `Task`, which R25 permits because a blocklist is configuration, not content. The client address
   comes from the library's `IP` helper with the proxy hops configured; reading the socket address
   blocks nobody, and reading `X-Forwarded-For` directly lets the client choose. `/health`, loopback
@@ -381,9 +381,10 @@ rule says which one wins.
   and **read the repository before coding** — the API is published there, not remembered. It
   rides on Baileys, which is unofficial: say once that automating a number risks it being
   banned, and use a disposable one while developing. → `references/whatsapp.md`
-- **R27 — Ask about Cloudflare Turnstile (G4).** When it is used: keys come from `.env`, the token
-  is verified in the backend, the configuration covers the whole system, and the privacy policy
-  gets Cloudflare's notice and link. → `references/turnstile.md`
+- **R27 — Sensitive public routes are protected by the library's anti-bot (G4).** Code sending, sign-in,
+  sign-up, public forms: `AntiBot.protect` before startup, `AntiBot.require` first in the route, the
+  library's own script on the page. A route that sends from a phone's SIM or costs money also carries
+  quotas. Never Turnstile in new work; a project already on it keeps working. → `references/antibot.md`
 - **R28 — Saving images? Ask for the compression strategy first (G2).** Storage is expensive and the
   choice changes how the result looks. Never decide alone. → `references/images.md`
 
@@ -410,7 +411,7 @@ code. Answering on the user's behalf is the failure this section exists to preve
 | **G1 — Landing** | a landing page, homepage or campaign page is requested | *"Does this landing have a backend, or is it a static site?"* Backend → the full Java stack. Static → Coolify Static with `nginx:alpine`, still through the build pipeline. **Not one line of code before the answer.** → `references/landing-intake.md` |
 | **G2 — Images** | the project starts saving images | compression strategy (A/B/C/D), maximum upload size, accepted formats, thumbnail needed. Recorded in `CLAUDE.md`, asked once per project. → `references/images.md` |
 | **G3 — Cache** | anything would store content | cache is never introduced on the agent's initiative. If it looks necessary, ask; the default is no cache. → `references/cache.md` |
-| **G4 — Turnstile** | a new project, and any existing project that does not have it yet | *"Will this system use Cloudflare Turnstile?"* If yes → `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` from `.env`, backend verification, system-wide coverage, and Cloudflare's notice added to the privacy policy. → `references/turnstile.md` |
+| **G4 — Anti-bot** | a public route that sends a code or message, signs in, signs up, takes a form or spends money | *"Which routes does the anti-bot protect, and what are the limits per destination and in total?"* Quota numbers are the owner's; the privacy policy gets the anti-bot notice. → `references/antibot.md` |
 | **G5 — Video** | any video that is not a landing hero — motion graphics, an explainer, an ad, a PHONK edit | Research the client's URL first (logo, palette, type, copy, services, WhatsApp, screens), then ask only what it leaves open, starting with the type — narration or music edit — and, for a music edit, *"É uma edição PHONK normal ou é um vídeo para um novo cliente da Angatu Sistemas?"*. Always the narration (generated via OpenRouter with the voice Leda, a recording the user sends, or none) and the script (the agent plans it, or the user sends it). Always *"O vídeo leva a marca da Angatu Sistemas?"*, suggesting yes. Recorded in the video's `docs/BRIEFING.md`. **Not one scene before the answers and the approved plan.** → `references/video-briefing.md` |
 | **G6 — Proposal** | an orçamento, a proposta or a quote for a client | Read the request first, then ask in one message only what it leaves open: the client's logo file, each item and its price (one-time or monthly), optional items, deadline, contract, and whether the photos are the client's or stock. Validity defaults to 15 days and the inclusions are read from angatusistemas.com.br; both are said back. **Not one page before the prices and the scope are known.** → `references/proposal.md` |
 
@@ -470,7 +471,7 @@ R18 source legível, build protege, dist publica · R19 ofuscação restrita ao 
 visto rodando antes de ser entregue · R22 o cliente é hostil: presuma um proxy interceptando ·
 R23 cookie HttpOnly, token fora da URL, autorização em toda rota · R24 rota WS confere a sessão
 dentro dela · R25 nunca usar cache sem pedido · R26 pagamento e IA pela API do AngatuCRM ·
-R27 Turnstile: chaves no `.env` e aviso na política de privacidade · R28 perguntar a estratégia de
+R27 rota pública sensível protegida pelo antibot da biblioteca (`AntiBot.require`), com cota quando envia SMS ou custa dinheiro; nada de Turnstile em projeto novo · R28 perguntar a estratégia de
 compressão antes de salvar imagem · R29 testar sempre no servidor real e automatizado — serviço em JUnit, rota no AngatuLib em processo, e JAR mais contêiner antes de entregar · R30 mídia e texto de
 apresentação protegidos de cópia casual, por elemento e nunca na página inteira — telefone, endereço,
 PIX, código de pedido e campo de formulário continuam copiáveis · R32 código morto e arquivo órfão são
@@ -521,7 +522,7 @@ atribuição**, inclusive a que o próprio ambiente injeta sozinho. Conferir ant
 
 ### Decisões registradas deste projeto
 - Compressão de imagem (G2): _(a definir)_
-- Turnstile (G4): _(a definir)_
+- Antibot (G4): _(a definir)_
 - Proteção de conteúdo (R30): _(a definir)_
 - Limpeza inicial (R32): _(a definir)_
 - Login (R33): _(a definir)_
@@ -542,7 +543,7 @@ belongs to the project.
 
 ### 4.1 New project
 
-1. Answer G4 (Turnstile) and, if this is a landing page, G1 first.
+1. Answer G4 (anti-bot) and, if this is a landing page, G1 first.
 2. `references/backend-server.md` — `pom.xml` for Java 25 on the newest library commit, `Main` with
    `new AngatuLib(host, port, true)`, proxy hops, rate limits. Every class follows `java-standard.md`.
 3. `references/deploy-coolify.md` — `Dockerfile`, `.dockerignore`, `GET /health`, `/data` volume.

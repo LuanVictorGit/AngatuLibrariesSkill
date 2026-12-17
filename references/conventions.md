@@ -86,7 +86,7 @@ Dockerfile na raiz · porta 8080 · volume /data (ANGATU_DB_PATH=/data/database.
 - Saveable: User, Company, Key ...
 
 ## Env
-EMAIL_KEY, DISCORD_BOT_TOKEN, TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY
+EMAIL_KEY, DISCORD_BOT_TOKEN, ANTIBOT_SECRET
 
 ## Convenções
 Padrão Java da skill (java-standard.md); Route/Saveable só via extends; json_extract com índices; ds.css única fonte visual.

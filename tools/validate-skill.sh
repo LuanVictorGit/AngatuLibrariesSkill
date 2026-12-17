@@ -272,18 +272,16 @@ exige "$CP" 'never page-wide|never on .document|nunca na pagina' \
 exige "$CP" 'PIX|pix' 'content-protection.md preserva o que o visitante precisa copiar' \
                       'content-protection.md sem a lista do que nunca se bloqueia'
 
-TS=references/turnstile.md
-exige "$TS" 'TURNSTILE_SECRET_KEY' 'turnstile.md le a chave privada do .env' \
-                                   'turnstile.md sem TURNSTILE_SECRET_KEY'
-exige "$TS" 'TURNSTILE_SITE_KEY' 'turnstile.md le a chave publica do .env' \
-                                 'turnstile.md sem TURNSTILE_SITE_KEY'
-exige "$TS" 'siteverify' 'turnstile.md confere o token no backend' \
-                         'turnstile.md sem a verificacao em siteverify'
-exige "$TS" 'turnstile-privacy-policy' \
-            'turnstile.md exige o aviso na politica de privacidade' \
-            'turnstile.md sem o link da politica de privacidade da Cloudflare'
-exige "$TS" 'challenges\.cloudflare\.com' 'turnstile.md lembra da CSP' \
-                                          'turnstile.md sem a armadilha da CSP'
+AB=references/antibot.md
+exige "$AB" 'AntiBot\.protect' 'antibot.md declara a acao antes da subida' \
+                               'antibot.md sem AntiBot.protect'
+exige "$AB" 'AntiBot\.require' 'antibot.md confere a prova na rota' \
+                               'antibot.md sem AntiBot.require'
+exige "$AB" 'perSubject' 'antibot.md exige cota por destino' 'antibot.md sem a cota por destino'
+exige "$AB" '/antibot/antibot\.js' 'antibot.md carrega o script da biblioteca' \
+                                   'antibot.md sem o script do frontend'
+exige "$AB" 'privacidade|Privacy' 'antibot.md traz o aviso de privacidade' \
+                                  'antibot.md sem o aviso de privacidade'
 
 EP=references/email-design.md
 exige "$EP" 'R13|design system' 'email-design.md herda o sistema de design' \

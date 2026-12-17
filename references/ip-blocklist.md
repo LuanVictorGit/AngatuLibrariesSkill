@@ -70,8 +70,8 @@ curl -s https://<domain>/health -H 'X-Forwarded-For: 1.10.16.1'
 If the list cannot be downloaded, parsed, or has never loaded yet, **every request is served**. A
 blocklist that cannot reach Spamhaus must never become an outage of your own making.
 
-> This is the opposite of Turnstile, which fails **closed** (`turnstile.md`), and the difference is
-> not an inconsistency. A missing Turnstile token means *this visitor did not prove anything*. A
+> This is the opposite of the anti-bot, which fails **closed** (`antibot.md`), and the difference is
+> not an inconsistency. A missing anti-bot proof means *this visitor did not prove anything*. A
 > missing blocklist means *we know nothing about anyone* — and unknown is not hostile.
 
 ### The list is held in memory, and R25 does not forbid that
@@ -162,7 +162,7 @@ placement Spamhaus actually recommends and it does not depend on the deploy cycl
 
 - **Rate limiting stays.** DROP covers criminal netblocks, not the ordinary abusive client on a normal
   residential address (`backend-server.md`).
-- **Turnstile stays** where it was decided (G4): DROP filters networks, Turnstile filters automation.
+- **The anti-bot stays** on the routes it covers (G4): DROP filters networks, the anti-bot filters automation.
 - **Authorization stays.** A request from an unlisted address is not a trusted request — R22 is
   unaffected by any of this.
 

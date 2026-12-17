@@ -220,7 +220,7 @@ The health route is mandatory: it is what `HEALTHCHECK` queries. `HealthRoute` i
 4. **Persistent Storage**: a named volume mounted at `/data` — one per project. Each application has
    its own `database.db`; nothing is shared between projects.
 5. **Environment Variables**: the keys that used to live in `.env` (`EMAIL_KEY`, `EMAIL_PASSWORD`,
-   `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, the AngatuCRM token…). `Env.get().get("EMAIL_PASSWORD")`
+   `ANTIBOT_SECRET` when set, the AngatuCRM token…). `Env.get().get("EMAIL_PASSWORD")`
    reads an environment variable exactly as it read the file. Each one with **Build time → Not
    available during build**: the application reads them at runtime, and at build time they only became
    `ARG` lines that broke the cache whenever a value changed and left the secret in the image metadata.

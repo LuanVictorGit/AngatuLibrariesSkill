@@ -110,7 +110,7 @@ has one.
 - [ ] `public/styles/tailwind.css` **committed** (Coolify builds from the repository, not your machine)
 - [ ] `Saveable` indexes created at startup for every queried field (R9)
 - [ ] Saving images? Compression strategy **asked and recorded** in `CLAUDE.md` (G2)
-- [ ] Turnstile decided (G4); if yes, keys in `.env`, backend verification, privacy policy updated
+- [ ] Public sensitive routes protected by the anti-bot, with the owner's quotas (G4, R27), and the privacy notice
 - [ ] A login screen? Google OAuth through AngatuCRM, CRM docs read this session, no password stored;
       `state` verified, identity from the server, own cookie session, privacy policy updated (R33,
       `auth-oauth.md`)
@@ -175,8 +175,7 @@ has one.
 - **A database with no volume disappears on deploy:** `/data` mounted plus `ANGATU_DB_PATH` (R8).
 - **`isLocalhost()` comes from the environment** (`ANGATU_ENV`) or the host — check whoever depends on
   it (`Secure` cookie, development shortcuts).
-- The default CSP is permissive — tighten it before `new AngatuLib(...)` in production, and remember
-  Turnstile needs `challenges.cloudflare.com` allowed (`turnstile.md`).
+- The default CSP is permissive — tighten it before `new AngatuLib(...)` in production.
 - `RateLimitConfig` / `BlockInfo` are `final` — do not extend them.
 - **Dead screen with the API answering perfectly:** the minifier renamed a top-level identifier and
   `UI` / `net` / `Auth` vanished. Classic scripts need `minifyIdentifiers: false` and

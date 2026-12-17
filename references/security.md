@@ -243,5 +243,5 @@ route (`backend-server.md` 6.1) instead of a blanket exemption.
 > loop hitting `/api/login` burns that budget before the test starts — probe readiness with a
 > side-effect-free route such as `GET /api/me`.
 
-Rate limiting filters volume, not intent. It does not replace authorization (section 6), and Turnstile
-does not replace it either — the two sit side by side (`turnstile.md`).
+Rate limiting filters volume, not intent. It does not replace authorization (section 6), and the anti-bot
+does not replace it either — the two sit side by side (`antibot.md`).

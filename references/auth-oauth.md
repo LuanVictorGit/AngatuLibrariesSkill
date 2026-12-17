@@ -154,9 +154,9 @@ existing shape (`backend-server.md`) — because it is a login endpoint by anoth
 exchange answers the same way regardless of cause: an error that distinguishes "unknown account" from
 "invalid code" is an account-enumeration oracle.
 
-### The CSP is *not* the trap here — unlike Turnstile
+### The CSP is *not* the trap here
 
-Worth stating plainly, because the reflex from `turnstile.md` is to go tighten the policy. Step 2 is a
+Worth stating plainly, because the reflex is to go tighten the policy. Step 2 is a
 **server-issued redirect**, and a `302` is not subject to the page's content security policy. Nothing
 about this flow embeds a third-party script or frame, so no `script-src` or `frame-src` entry is
 needed for it.
@@ -175,16 +175,16 @@ Two consequences: decide this when the flow is designed, not when it breaks; and
 **never leaves the CRM** — what your project gets is a short-lived access token, renewed centrally.
 Do not store it.
 
-### Turnstile still applies (G4)
+### The anti-bot still applies (G4)
 
-OAuth removes password guessing; it does not remove automated account creation. If the project uses
-Turnstile, the login entry point is one of the surfaces it covers (`turnstile.md`).
+OAuth removes password guessing; it does not remove automated account creation. The route that starts
+the login is one the anti-bot covers (`antibot.md`).
 
 ### The privacy policy is updated
 
 Signing in with Google means personal data flows through Google and through AngatuCRM. The project's
-privacy page — the one the footer already links — says so, exactly as it does for Turnstile
-(`turnstile.md`). A login that silently shares identity data is an incomplete delivery.
+privacy page — the one the footer already links — says so, exactly as it does for the anti-bot
+(`antibot.md`). A login that silently shares identity data is an incomplete delivery.
 
 ---
 

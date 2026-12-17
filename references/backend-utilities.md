@@ -42,7 +42,7 @@ the wrong format is `JsonSyntaxException`: catch `JsonParseException` and answer
 ### Env
 
 ```java
-Env.get().get("TURNSTILE_SECRET_KEY");
+Env.get().get("ANTIBOT_SECRET");
 Env.get().get("APP_NAME", "default");
 Env.reload();
 ```

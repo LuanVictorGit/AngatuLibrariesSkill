@@ -142,8 +142,7 @@ What makes the project a Java 25 build — the dependencies themselves are secti
 EMAIL_KEY=you@gmail.com
 EMAIL_PASSWORD=app_password
 DISCORD_BOT_TOKEN=xxx
-TURNSTILE_SITE_KEY=xxx
-TURNSTILE_SECRET_KEY=xxx
+ANTIBOT_SECRET=optional_32_or_more_characters
 ```
 
 > `DEEPSEEK_API_KEY` and `MP_ACCESS_TOKEN` do **not** belong in a client project (R26). If either
@@ -393,9 +392,8 @@ JavalinAPI.unblockAll();
   socket address (without brackets) and reads no header. Every `X-Forwarded-For` header line is read,
   in order — a line of the client's own cannot hide behind the proxy's. `CF-Connecting-IP`,
   `True-Client-IP` and `X-Real-IP` are **not** trusted unless declared, because a client can send them.
-- The default CSP is permissive — tighten it before `new AngatuLib(...)` in production. If the
-  project uses Turnstile, the tightened policy must allow `challenges.cloudflare.com` in `script-src`
-  and `frame-src`, or the widget silently fails to render (`turnstile.md`).
+- The default CSP is permissive — tighten it before `new AngatuLib(...)` in production. A strict
+  policy keeps the anti-bot working with `script-src 'self'` and `worker-src 'self'` (`antibot.md`).
 - Block pages are inline, served with `skipRemainingHandlers()` (429 / 403). **They are a rendered
   surface, so R13 and R17 apply** — see 6.2.
 
@@ -454,8 +452,8 @@ See `paint.md` and `email-design.md` for how tokens travel to non-app surfaces.
 ### 6.3 What rate limiting is not
 
 It filters traffic volume, not intent. Authorization still happens on every route (R23), values
-coming from the browser are still recalculated server-side (R22), and Turnstile — when present —
-sits beside the limit, never replacing it (R27).
+coming from the browser are still recalculated server-side (R22), and the anti-bot (R27)
+sits beside the limit on public routes (`antibot.md`).
 
 ### 6.4 The request log — one line per request, already there
 

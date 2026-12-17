@@ -184,8 +184,7 @@ Port `8080` on purpose: the same port the container uses, so nothing about the U
 preview, `docker run` and Coolify.
 
 **Whenever `nginx.conf` changes, `preview.py` changes in the same commit.** The moment the two drift,
-the preview stops proving anything — and the drift is silent, which is the dangerous kind. When the
-project does not use Turnstile, both lose the `challenges.cloudflare.com` entries together.
+the preview stops proving anything — and the drift is silent, which is the dangerous kind.
 
 Shut the server down when the work is finished, instead of leaving it holding the port.
 
@@ -284,7 +283,7 @@ Every rendered surface (R13), not only the main screens:
 - **error and blocked pages** — 404, 500, and the inline 429/403 pages the rate limiter serves. Trigger
   them deliberately: request a missing route, and hammer a rate-limited route until it blocks. These
   are the pages nobody looks at, shown at the worst possible moment;
-- login and password recovery, including the Turnstile widget at 375px (`turnstile.md`);
+- login and password recovery, including the anti-bot checkbox at 375px (`antibot.md`);
 - **e-mails**, through the development preview route, at 600px and with images blocked
   (`email-design.md`);
 - print and report views — use the browser's print emulation, and check the page breaks;

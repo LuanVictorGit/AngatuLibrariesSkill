@@ -722,7 +722,7 @@ Folders such as `assets/`, `images/`, `img/`, `media/`, `icons/`, as well as ima
 **Sovereign SEO Rule:** Anything that harms SEO must be strictly ignored by the obfuscator. Obfuscation applies **exclusively to script content (`scripts/**.js`)**, keeping image and asset structures 100% canonical, crawlable, and indexable.
 
 **Folder segments are renamed too** — `scripts/` → `x7f1a/` (for script folders only, never asset folders) — and that is cheap here for a reason worth
-writing down: this stack's CSP is origin-based (`script-src 'self'`, `turnstile.md`), not path-based,
+writing down: this stack's CSP is origin-based (`script-src 'self'`, `antibot.md`), not path-based,
 and the `nginx.conf` carries a single generic `location /` (`static-site.md`). Neither notices the
 change. `.well-known/`, `assets/`, `images/` and media folders are exceptions and never move.
 

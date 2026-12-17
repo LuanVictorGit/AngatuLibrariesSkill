@@ -21,7 +21,7 @@ Offer the distinction in terms of what the page has to *do*, since that is what 
 | shows data that changes (stock, prices, availability, a schedule) | shows content that only changes when someone edits it |
 | has login, an area for clients, or anything per-person | is the same for every visitor |
 | charges money or talks to the AngatuCRM API (R26) | does not transact |
-| uses Turnstile-protected forms of its own (R27) | has no form of its own |
+| uses anti-bot-protected forms of its own (R27) | has no form of its own |
 
 If the answer is "a contact form", that is a backend — or an explicit decision to send the form
 somewhere else. Do not silently choose one.
@@ -84,7 +84,7 @@ A static landing is not a lesser landing. It has fewer moving parts, not a lower
    (`landing-copy.md` — vocabulary comes from them).
 2. **Authorisations.** Any real photo or video needs confirmed permission to use, recorded in
    `CLAUDE.md` (`landing-motion.md`).
-3. **Gates.** G4 (Turnstile) if there are forms; G2 if images will be stored.
+3. **Gates.** G4 (anti-bot) if there are forms; G2 if images will be stored.
 4. **Design pipeline.** `paint.md`, phases 1 to 3 — brainstorm, theses, the MASTER system. Validate the
    theses with the client before building.
 5. **Structure from the business**, never the default `hero → 3 cards → numbers → testimonials → FAQ`.
