@@ -27,7 +27,7 @@ down; quotas are what bound the volume.
 // Main — BEFORE new AngatuLib(...)
 AntiBot.protect("contact");                                   // invisible, escalates with risk
 AntiBot.protect("send-sms", AntiBotPolicy.sensitive()         // checkbox from the start
-        .perSubject(1, Duration.ofMinutes(1)));               // one code a minute per phone
+        .perSubject(1, Duration.ofMinutes(5)));               // one code every 5 minutes per phone
 new AngatuLib("0.0.0.0", 8080, true);
 ```
 
