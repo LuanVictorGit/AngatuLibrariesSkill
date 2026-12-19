@@ -64,11 +64,11 @@ Optimize all terminal commands for execution speed and minimal waiting.
 The module agrees with the rules already in this skill; this is what it means in an Angatu project:
 
 - **Targeted tests** are the service tests and the route tests of what changed —
-  `mvn test -Dtest=OrderServiceTest` (`route-testing.md`). **The full build** — `mvn package`, the JAR
-  and the container — is R29's gate before delivering and deploying, never the inner loop.
-- **Incremental work** stays on the JVM (`mvn exec:java`, `target/classes`); `docker build` runs only
-  before a deploy (R8).
-- **Long runs go to the background**: the full suite, `docker build`, a video render (R37), a protected
-  frontend build.
+  `mvn test -Dtest=OrderServiceTest` (`route-testing.md`). **The full build** — `mvn package` and the
+  JAR run with `java -jar` — is R29's gate before delivering, never the inner loop.
+- **Incremental work** stays on the JVM (`mvn exec:java`, `target/classes`). Docker never runs on the
+  machine (R8): Coolify builds the image on deploy.
+- **Long runs go to the background**: the full suite, a video render (R37), a protected frontend
+  build.
 - **Logs**: the request log already marks what failed — `STATUS=5xx`, `ERROR=<Type>`
   (`backend-server.md` 6.4). Filter for those lines instead of reading the whole output.

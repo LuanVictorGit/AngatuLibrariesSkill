@@ -181,7 +181,7 @@ Python is already on the machine — no Node, no network fetch, and nothing to i
 ```
 
 Port `8080` on purpose: the same port the container uses, so nothing about the URL changes between
-preview, `docker run` and Coolify.
+preview and Coolify.
 
 **Whenever `nginx.conf` changes, `preview.py` changes in the same commit.** The moment the two drift,
 the preview stops proving anything — and the drift is silent, which is the dangerous kind.

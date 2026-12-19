@@ -16,14 +16,14 @@
 |---|---|---|---|
 | **1. Service** | nothing | milliseconds | pricing, totals, validation, permission decisions |
 | **2. Route** | the real `AngatuLib`, in-process | ~1–3 s once per suite | status codes, JSON shape, cookies, filters, headers, rate limiting, stock and ownership against the real database |
-| **3. JAR and container** | `mvn package`, `docker build` | tens of seconds | classpath, bundled resources, the image that actually deploys |
+| **3. Packaged JAR** | `mvn package`, `java -jar target/<app>.jar` | tens of seconds | classpath, bundled resources, the `dist` that ships |
 
-Run layer 1 constantly, layer 2 on every change to a route, and layer 3 **before delivering and before
-deploying** — not after every edit. Layer 3 stays mandatory (section 5); it just stops being the loop.
+Run layer 1 constantly, layer 2 on every change to a route, and layer 3 **before delivering** — not
+after every edit. Layer 3 stays mandatory (section 5); it just stops being the loop.
 
-**The container half of layer 3 is production-only** (R8, `testing.md` 2). Development never runs
-inside Docker: `mvn exec:java` and `java -jar` are the working environment, and `docker build` is what
-you do before the image goes up.
+**The image is not a test layer** (R8, `testing.md` 2). No agent runs Docker on the machine: the
+`Dockerfile` is reviewed against the template, and the image is proven only by a Coolify deploy the
+owner authorized; until then it is reported as not verified.
 
 ---
 
@@ -292,14 +292,14 @@ Layers 1 and 2 run against `target/classes`. They cannot see:
   stylesheet that was never committed;
 - **a shading or classpath problem** that only appears in the packaged artifact;
 - **the `dist`**, where obfuscation defects live and nowhere else (R19, `frontend-build.md`);
-- **the container** — the base image, the `/data` volume, `PORT`, the healthcheck;
+- **the image** — base image, `/data` volume, `PORT`, healthcheck: no local run proves it (R8); it is
+  reviewed against the template and proven by the authorized deploy (`deploy-coolify.md` 8);
 - **the screen**, which is a human looking at it (R21, `frontend-preview.md`).
 
 So before delivering, the full path still runs, exactly as `testing.md` describes:
 
 ```bash
 mvn package && java -jar target/<app>.jar
-docker build -t <app> . && docker run --rm -p 8080:8080 -v <app>-data:/data <app>
 ```
 
 The change is **when**, not whether. The JAR stops being the inner loop and becomes the gate before
@@ -318,5 +318,6 @@ fails instead of a person who has to remember to check.
 - [ ] Test database under `target/`, via Surefire environment variables — never the development one
 - [ ] Rate-limiting behaviour in the suite decided and written down (3.2)
 - [ ] `mvn test` green before the commit
-- [ ] `mvn package` + `java -jar`, and the container, before delivering (R29, `testing.md`)
+- [ ] `mvn package` + `java -jar` before delivering; the image proven only by an authorized deploy
+      (R8, R29, `testing.md`)
 - [ ] Frontend rendered and looked at (R21, `frontend-preview.md`)

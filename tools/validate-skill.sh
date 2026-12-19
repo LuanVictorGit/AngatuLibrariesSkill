@@ -342,8 +342,8 @@ exige "$RT" 'ANGATU_DB_PATH' 'route-testing.md isola o banco de teste' \
 exige "$RT" 'nunca instanciad|never instantiated|uma unica vez|garantirNoAr' \
             'route-testing.md respeita o AngatuLib unico por processo' \
             'route-testing.md nao trata o limite de uma instancia de AngatuLib por processo'
-exige "$RT" 'docker build' 'route-testing.md mantem o JAR e o conteiner antes de entregar' \
-                           'route-testing.md largou a camada 3 — R29 perde o portao'
+exige "$RT" 'not verified' 'route-testing.md deixa a imagem para o deploy autorizado' \
+                           'route-testing.md voltou a provar a imagem localmente ou largou o portao'
 exige "$RT" 'skipTests' 'route-testing.md avisa que -DskipTests pula a suite' \
                         'route-testing.md nao avisa sobre -DskipTests'
 
@@ -417,16 +417,34 @@ exige "$BS" 'BlockInfo|remaining time|tempo restante'             'backend-serve
 exige "$BS" 'self-contained|inline .style' 'backend-server.md faz a pagina de bloqueio autocontida'                                            'backend-server.md nao trata a pagina de bloqueio como autocontida'
 exige "$IB" 'not licence to strip|429' 'ip-blocklist.md separa o 403 do DROP da pagina de 429'                                        'ip-blocklist.md pode fazer o agente apagar a pagina de 429'
 
-# Docker so entra na producao. Sem isso escrito, o reflexo e oferecer
-# docker-compose para desenvolver e trocar um laco de segundos por um rebuild.
+# R8: Docker so no Coolify. Sem isso escrito, o reflexo e rodar build ou
+# docker-compose na maquina, no desenvolvimento ou como portao de entrega.
 TS_=references/testing.md
-exige "$TS_" 'production, not the workbench|Docker is only for going to production'              'testing.md separa o conteiner do laco de desenvolvimento'              'testing.md ainda trata docker como passo do laco'
+exige "$TS_" 'No local Docker' 'testing.md proibe Docker local' 'testing.md nao proibe Docker local'
 exige "$TS_" 'mvn exec:java' 'testing.md aponta o ambiente real de desenvolvimento'                              'testing.md nao diz onde se desenvolve, se nao e no conteiner'
 exige references/deploy-coolify.md 'about production|producao'      'deploy-coolify.md se declara de producao' 'deploy-coolify.md nao se enquadra como producao'
 if grep -qE '^4\. \*\*Validate the container' "$TS_"; then
   falha 'testing.md voltou a por docker build dentro do laco'
 else
   ok 'docker build fora do laco de desenvolvimento'
+fi
+
+# R8: Docker so roda no Coolify. Nenhuma linha de comando na skill pode mandar
+# o agente rodar conteiner na maquina, nem reparar o Docker Desktop.
+exige SKILL.md 'Docker itself runs only on Coolify' 'R8 restringe Docker ao Coolify' \
+               'R8 nao proibe Docker local'
+exige references/deploy-coolify.md 'not verified' 'deploy-coolify.md reporta imagem sem deploy como nao verificada' \
+               'deploy-coolify.md nao diz o que reportar sem deploy autorizado'
+DOCKER_LOCAL=$(grep -rnE --include='*.md' '^[[:space:]]*(docker|docker-compose|podman)[[:space:]]' SKILL.md references)
+if [ -n "$DOCKER_LOCAL" ]; then
+  falha "comando de conteiner local na skill: $(printf '%s' "$DOCKER_LOCAL" | head -3 | tr '\n' ' ')"
+else
+  ok 'nenhum comando docker local na skill'
+fi
+if grep -rqE --include='*.md' 'Docker Desktop\.exe|sailor-ingest|docker-secrets-engine' SKILL.md references; then
+  falha 'a skill voltou a ensinar reparo do Docker Desktop'
+else
+  ok 'sem rotina de reparo do Docker Desktop'
 fi
 
 # R35 e regra de olho, nao de grep — o risco e ela virar lista de proibicoes

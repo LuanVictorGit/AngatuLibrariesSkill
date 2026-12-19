@@ -217,11 +217,8 @@ Preview through the temporary static server — the narrow R29 exception, shut d
 (`frontend-preview.md`). Run the loop against `dist/`, not only `src/`: obfuscation defects live only
 in the built output.
 
-Before delivering: `design-audit.md`, the per-page SEO validation in `landing-seo-og.md`, and
-`docker build` locally to confirm the image serves what you expect.
-
-```bash
-docker build -t my-landing .
-docker run --rm -p 8080:8080 my-landing
-# validate http://localhost:8080/ , /servicos , /health and a nonexistent URL (404)
-```
+Before delivering: `design-audit.md`, the per-page SEO validation in `landing-seo-og.md`, the
+`Dockerfile`, `.dockerignore` and `nginx.conf` reviewed against sections 5 and 6, and the preview through
+`tools/preview.py` (which mirrors `nginx.conf`) checked on `/`, `/servicos`, `/health` and a nonexistent
+URL (404). No local `docker build` (R8): the image is proven only by a Coolify deploy the owner
+authorized; without one, it is reported as not verified.

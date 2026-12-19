@@ -214,8 +214,7 @@ to delete.
 - scratch scripts, fixtures, sample projects, copies made to try something;
 - downloads and extracted archives: an installer, a release zip, a repository cloned to be read once;
 - test databases, logs and screenshots nobody asked to keep;
-- a test container and its image (`docker rm -f <container>`, `docker rmi <image>`); a temporary server
-  is shut down, as R29 already says;
+- a temporary server, which is shut down, as R29 already says;
 - what points at any of those: a test vault leaves Obsidian's list first
   (`register-vault.py <folder> --remove`, `companion-skills.md` 1.3), and then its folder goes.
 

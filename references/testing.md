@@ -3,8 +3,8 @@
 > Covers R29. Never deliver code that has not been compiled and run. For the visual half of this —
 > rendering a frontend and actually looking at it (R21) — see `frontend-preview.md`.
 >
-> **Read `route-testing.md` first.** This file is the gate before delivery: the JAR, the container and
-> the manual sweep. The loop you work in all day is the automated one — services in JUnit, routes
+> **Read `route-testing.md` first.** This file is the gate before delivery: the packaged JAR on the JVM,
+> the review of the image files and the manual sweep. The loop you work in all day is the automated one — services in JUnit, routes
 > against the real `AngatuLib` in-process, no packaging. Running `mvn package` after every edit is not
 > what the rule asks for, and it is the slowest way to find the least.
 
@@ -43,27 +43,28 @@ mvn -Pfrontend-dist package -DskipTests && java -jar target/<app>.jar    # this 
 6. Only call it done once the server starts with no exception and the routes answer with the expected
    status and body.
 
-## 2. The container is production, not the workbench (R8)
+## 2. Docker runs only on Coolify (R8)
 
-**Docker is only for going to production.** Development runs on the JVM — `mvn exec:java` for the fast
-visual loop, `java -jar` for the real artefact (`frontend-preview.md`). Rebuilding an image to see a
-changed CSS rule turns a two-second loop into a minute, and nothing about the container makes the
-answer more correct at that stage.
+**No local Docker.** No agent runs `docker`, `docker compose` or any other container runtime on the
+machine, and none starts or repairs Docker Desktop; only the owner's explicit request, in their own
+message, lifts that for that one command in that task. Coolify builds and runs the image on every
+deploy. Development and verification run on the JVM — `mvn exec:java` for the fast visual loop,
+`java -jar` for the real artefact (`frontend-preview.md`).
 
-So `docker build` runs at exactly two moments, and neither is "while working":
+The image is still checked, in three parts, none of them local:
 
-1. **Before deploying**, whatever changed — the image is what Coolify runs, and it is the only thing
-   that proves the base image, `EXPOSE`/`PORT`, the `/data` volume and the healthcheck.
-2. **When you touch what the image is made of** — the `Dockerfile` itself, dependencies, or startup.
-
-```bash
-# before deploying, never while working
-docker build -t <app> . && docker run --rm -p 8080:8080 -v <app>-data:/data <app>
-```
+1. **Static review** of `Dockerfile` and `.dockerignore` against the template (`deploy-coolify.md` 2
+   and 3), whenever they change or what the image is made of changes: dependencies, startup, the
+   frontend build stage.
+2. **The application end to end on the host**: `mvn package` and `java -jar target/<app>.jar`, with
+   `GET /health` answering 200 (`deploy-coolify.md` 8).
+3. **The image itself** is proven only by a Coolify deploy the owner authorized: deployment status,
+   a log summary, `GET /health` on the deployed domain. Without one, the delivery reports the image
+   build as not verified. Never deploy only to collect that evidence.
 
 The `Dockerfile` still exists in **every** project from day one (R8): it is how the project deploys,
 and writing it at the end is how `PORT`, the volume and the healthcheck end up wrong under time
-pressure. Present from the start, exercised before the deploy.
+pressure.
 
 ## 3. Never start a *fake* server to test (R29)
 
@@ -103,8 +104,8 @@ has one.
 
 - [ ] `Main` with `new AngatuLib(dominio, porta de PORT, true)` (HTTP; the TLS is Coolify's) +
       `setTrustedProxyHops(1)` + rate limits
-- [ ] `Dockerfile` + `.dockerignore` at the root from day one, `EXPOSE`/`PORT` consistent — and
-      `docker build` exercised **before the deploy**, not during development (R8)
+- [ ] `Dockerfile` + `.dockerignore` at the root from day one, `EXPOSE`/`PORT` consistent — reviewed
+      against the template, never built locally; the image proven only by an authorized deploy (R8)
 - [ ] `GET /health` route (200) outside the rate limit, used by `HEALTHCHECK`
 - [ ] `ANGATU_DB_PATH=/data/database.db` + `/data` volume configured in Coolify
 - [ ] `public/styles/tailwind.css` **committed** (Coolify builds from the repository, not your machine)
@@ -149,8 +150,8 @@ has one.
 - [ ] No band-2 orphan left behind: the utilities, files and commented blocks this change orphaned are
       gone in the same commit, and band-1 candidates are listed rather than deleted (R32,
       `dead-code.md`)
-- [ ] Nothing the task made for its own use is left on the machine: test containers and images,
-      samples, downloads, test vaults (R46, `conventions.md` section 4)
+- [ ] Nothing the task made for its own use is left on the machine: test databases, samples,
+      downloads, test vaults (R46, `conventions.md` section 4)
 - [ ] Detailed commit pushed to `development` (R3)
 - [ ] History free of any AI trace — no `Co-Authored-By`, no `Generated with`, no 🤖, in commits,
       branch names and the pull request (R31). Checked with the grep in `conventions.md` **before**

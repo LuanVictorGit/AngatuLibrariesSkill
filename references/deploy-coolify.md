@@ -5,8 +5,8 @@
 >
 > **Everything here is about production.** The `Dockerfile` exists in every project from day one
 > because it is how the project deploys — but it is not the development environment, and nothing in
-> this file describes a working loop. Development runs on the JVM; `docker build` happens before the
-> deploy (`testing.md` 2).
+> this file describes a working loop. Development and verification run on the JVM; Docker runs only on
+> Coolify, and no agent runs it on the machine (R8, `testing.md` 2).
 
 ---
 
@@ -121,8 +121,8 @@ Three things that get confused here:
 - **The percentage is of the HEAP, not of the process.** Outside it there are still metaspace, code
   cache, thread stacks and native memory (SQLite, imaging, Chromium in a separate process). That is why
   it is 75% and not 100%.
-- **The `Dockerfile` does not set the container limit.** That is `docker run --memory`, the
-  `docker-compose` file, or the Coolify panel — and that is where a project's memory is tuned.
+- **The `Dockerfile` does not set the container limit.** The Coolify panel does, and that is where a
+  project's memory is tuned.
 
 To adjust without rebuilding the image, set `JAVA_OPTS` in the hosting's environment variables.
 
@@ -269,55 +269,24 @@ version moves, check `java -version` inside the new image: once it reports 25, t
 Give the container more memory in the panel, because Chromium runs in a separate process and does not
 count against the heap.
 
-## 8. Test locally before publishing
+## 8. Before publishing: no local Docker (R8)
 
-```bash
-docker build -t myproject .
-docker run --rm -p 8080:8080 -v myproject-data:/data myproject
-# check http://localhost:8080/ and http://localhost:8080/health
-```
+No agent runs `docker build`, `docker run`, `docker compose` or any other container runtime on the
+machine, and none starts or repairs Docker Desktop; only the owner's explicit request, in their own
+message, lifts that for that one command in that task. What a local run used to catch is caught here:
 
-If the image builds and answers locally, Coolify will run it the same way. This is the test that catches
-uncommitted CSS, the wrong JAR and a missing health route.
+| Breaks in production | Caught before the deploy by |
+|---|---|
+| `Dockerfile` or `.dockerignore` drifted from the template | static review against sections 2 and 3 |
+| CSS or asset never committed (R14) | `git status` clean, `git ls-files public/styles/tailwind.css` lists it |
+| Wrong JAR, resource or `dist` missing from it | `mvn package` (`-Pfrontend-dist` with a frontend build) and `java -jar target/<app>.jar` |
+| Health route missing or rate-limited | `GET /health` answers 200 on that JAR, also after the rate limit is hit |
+| `.dockerignore` hides what a `COPY` needs | read it against every `COPY` line of the `Dockerfile` |
 
-### 8.1 Docker Desktop on Windows dies at startup: stale socket files
-
-The gate above needs a running engine, and on some Windows machines Docker Desktop refuses to start with
-"An unexpected error occurred" and one of these messages:
-
-```text
-starting services: initializing Ingest server: listening on unix://C:/Users/<user>/AppData/Local/Docker/run/sailor-ingest.sock:
-remove ...\sailor-ingest.sock: The file cannot be accessed by the system.
-starting services: initializing Secrets Engine: listening on unix://C:/Users/<user>/AppData/Local/docker-secrets-engine/engine.sock:
-remove ...\engine.sock: The file cannot be accessed by the system.
-```
-
-**Cause.** Docker Desktop's services listen on AF_UNIX sockets under `%LOCALAPPDATA%`. When a session ends
-without closing them, Windows leaves the `.sock` files behind as reparse points that cannot be opened, so
-not even deleted; on the next start Docker tries to remove them before listening and gives up. It is the
-same Windows AF_UNIX defect that breaks Jetty's selector inside `%LOCALAPPDATA%\Temp`. "Reset to factory
-defaults" does not help and wipes images and volumes — never use it for this.
-
-**Fix, no configuration touched.** Quit Docker Desktop, rename **both** folders that hold sockets (the
-first error hides the second: fixing only `run` just moves the failure to the secrets engine), and start it
-again. Docker recreates them empty:
-
-```powershell
-Get-Process | Where-Object { $_.ProcessName -like 'Docker Desktop*' -or $_.ProcessName -like 'com.docker*' } | Stop-Process -Force
-$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-foreach ($dir in @("$env:LOCALAPPDATA\Docker\run", "$env:LOCALAPPDATA\docker-secrets-engine")) {
-  if (Test-Path $dir) { Rename-Item -Path $dir -NewName ((Split-Path $dir -Leaf) + ".velha-$stamp") }
-}
-Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"
-```
-
-- **Rename, never delete**: the stale files are exactly what cannot be removed, so `Remove-Item` fails on
-  them. The renamed folders can be deleted after a reboot, when Windows lets go of the files; until then
-  they are harmless.
-- **It comes back.** The defect recurs at each session that ends with Docker running, so this is a routine
-  step before the local gate, not a one-time repair. Check with `docker version` that the server answers
-  before running `docker build`.
-- If a third socket folder ever appears in the error, apply the same rename to it and add it to the list.
+**The image itself is proven only by a Coolify deploy the owner authorized**: the deployment status,
+a log summary without errors, and `GET /health` answering 200 on the deployed domain. Without that
+deploy, the delivery says the image build is not verified — never "tested". Never deploy only to
+collect that evidence.
 
 ## 9. Errors that only appear in production
 

@@ -136,7 +136,7 @@ rule says which one wins.
   the node, and opens only the source lines they point at — never whole files read to get a feel, never
   the same files re-read after a compaction. → `references/companion-skills.md` (section 0)
 - **R46 — On the machine, the agent leaves only what the task delivers.** Its scratch scripts, samples,
-  downloads, extracted archives, test images and containers, test vaults and their entry in Obsidian's
+  downloads, extracted archives, test databases, test vaults and their entry in Obsidian's
   list are deleted once the task no longer needs them, before it is reported done, each by the path noted
   when it was made — never what was already there, never the user's. → `references/conventions.md`
 
@@ -157,15 +157,15 @@ rule says which one wins.
   port, rateLimit)` serves HTTP on the port it is given, and Coolify's edge proxy issues, renews and
   terminates the certificate. The deprecated four-argument constructor with `manageSsl = true`
   throws on startup, and `javalin-ssl` is never a dependency. → `references/backend-server.md`
-- **R8 — Every project ships `Dockerfile` and `.dockerignore` — and they are for production.**
-  Hosting is Coolify; without them the project does not deploy. **Development never runs inside the
-  container:** it runs on the JVM (`mvn exec:java`, `java -jar`), where the loop is seconds instead of
-  an image rebuild. `docker build` is a gate before deploying, not a step repeated while working.
+- **R8 — Every project ships `Dockerfile` and `.dockerignore`; Docker itself runs only on Coolify.**
+  Coolify builds and runs the image on each deploy. **No agent runs `docker`, `docker compose` or any
+  other container runtime on the machine, nor starts or repairs Docker Desktop**, unless the owner asks
+  for that command in their own message. Development and verification run on the JVM (`mvn exec:java`,
+  `java -jar`); the image is checked against the template and proven only by an authorized deploy.
   Never cap the heap with `-Xmx` — use `-XX:MaxRAMPercentage` with `ExitOnOutOfMemoryError` and let
-  the hosting panel own the memory limit. **The template is also what keeps a deploy under a minute**
-  — the Maven repository in a BuildKit cache shared by every project, no `apt-get`, a `HEALTHCHECK`
-  timed to the way Coolify waits — so it is copied as it is, never rewritten by hand.
-  → `references/deploy-coolify.md`
+  the hosting panel own the memory limit. **The template also keeps a deploy under a minute** — the
+  Maven repository in a shared BuildKit cache, no `apt-get`, a `HEALTHCHECK` timed to Coolify's wait —
+  so it is copied as it is, never rewritten by hand. → `references/deploy-coolify.md`
 
 ### Persistence
 
@@ -394,8 +394,8 @@ rule says which one wins.
   `python -m http.server`, `npx serve`, Live Server or `file://` — outside the real server there is no
   session, no API, no page assembly and no security headers, so a screen that *looks* right hides the
   defects that matter. Three layers, not one: **services** in plain JUnit, **routes** against the real
-  `AngatuLib` in-process, and **the JAR and container** as the gate before delivering and deploying —
-  never the inner loop. **Narrow exception for static-only projects**: a temporary server may serve
+  `AngatuLib` in-process, and **the packaged JAR on the JVM** (`java -jar`) as the gate before delivering
+  — never the inner loop, never a local image (R8). **Narrow exception for static-only projects**: a temporary server may serve
   `dist/`, but only one mirroring the project's `nginx.conf`, never a generic file server.
   → `references/route-testing.md`, `references/testing.md`
 
@@ -458,7 +458,7 @@ arquivo inteiro lido para "ter uma ideia", nem o mesmo arquivo relido depois de 
 R1 skill obrigatória neste repositório e sincronizada com o próprio repo a cada sessão, sem pedir · R2 CLAUDE.md sempre atualizado · R3 commits na
 `development`, nunca citar IA · R4 sempre a última versão de toda lib da Angatu, conferida
 mesmo sem pedido · R5 só as dependências usadas ·
-R6 Jetty vem do Javalin · R7 só HTTP, o TLS é do Coolify · R8 Dockerfile obrigatório, sem
+R6 Jetty vem do Javalin · R7 só HTTP, o TLS é do Coolify · R8 Dockerfile obrigatório, Docker só no Coolify, sem
 `-Xmx` · R9 Saveable não guarda nada em RAM, registro disputado usa `mutate` · R10 Saveable e Route
 só por `extends` · R11 uma estrutura só, nada duplicado, nenhuma camada ociosa · R12 todo código em
 inglês (identificador, comentário, log), Javadoc só no cabeçalho da classe, com `@author Angatu Sistemas` ·
@@ -472,7 +472,7 @@ visto rodando antes de ser entregue · R22 o cliente é hostil: presuma um proxy
 R23 cookie HttpOnly, token fora da URL, autorização em toda rota · R24 rota WS confere a sessão
 dentro dela · R25 nunca usar cache sem pedido · R26 pagamento e IA pela API do AngatuCRM ·
 R27 rota pública sensível protegida pelo antibot da biblioteca (`AntiBot.require`), com cota quando envia SMS ou custa dinheiro; nada de Turnstile em projeto novo · R28 perguntar a estratégia de
-compressão antes de salvar imagem · R29 testar sempre no servidor real e automatizado — serviço em JUnit, rota no AngatuLib em processo, e JAR mais contêiner antes de entregar · R30 mídia e texto de
+compressão antes de salvar imagem · R29 testar sempre no servidor real e automatizado — serviço em JUnit, rota no AngatuLib em processo, e JAR na JVM antes de entregar, nunca contêiner local · R30 mídia e texto de
 apresentação protegidos de cópia casual, por elemento e nunca na página inteira — telefone, endereço,
 PIX, código de pedido e campo de formulário continuam copiáveis · R32 código morto e arquivo órfão são
 removidos, com prova antes: banco e `/data` nunca; rota, entidade, página e qualquer coisa por reflexão
