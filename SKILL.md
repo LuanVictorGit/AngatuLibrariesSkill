@@ -26,6 +26,7 @@ user-visible text (R16), commit messages (R3) and the project's own `CLAUDE.md`.
 | Task at hand | Read |
 |---|---|
 | **Session start: sync this skill with its repository (R1, mandatory, no asking)** | `references/conventions.md` (section 1) |
+| **Session start, right after the sync: the agent hierarchy is installed, and installed if missing (R1, mandatory, no asking)** | `references/conventions.md` (section 1.1) |
 | **Session start in a project: obsidian-skills in `.claude/skills/` and Obsidian on the machine, caveman on, the graphify graph (R42, R43, R45)** | `references/companion-skills.md` |
 | Builds, tests and logs without waste; the module every `CLAUDE.md` carries (R44) | `references/command-execution.md` |
 | **Any Java at all — writing, editing or reviewing a class** (Java 25, structure, performance, errors, Javadoc) | `references/java-standard.md` |
@@ -98,6 +99,11 @@ rule says which one wins.
   **And the copy in use is the current one:** every session begins by syncing this skill with its own
   repository (`git pull --ff-only` on `origin/main`), run **without asking** — a stale standard is
   worse than none, and a fast-forward can never discard work. → `references/conventions.md` (section 1)
+  **And the mandatory agent hierarchy is installed:** right after that sync, every session checks the
+  global hierarchy (repository `LuanVictorGit/claude-hierarchy`: `CLAUDE.md`, the architect, evaluator
+  and researcher agents and the two hooks) and **installs it when it is missing**, without asking. The
+  work does not start on a machine where it is missing and cannot be installed.
+  → `references/conventions.md` (section 1.1)
 - **R2 — `CLAUDE.md` stays current.** Any change to stack, structure, startup, routes, entities or
   environment variables updates `CLAUDE.md` in the same commit. → `references/conventions.md`
 - **R3 — Commits go to `development`.** `main` is production and receives only what the project
@@ -441,7 +447,10 @@ escrever código. Sessão nova, contexto compactado ou agente recém-aberto carr
 **antes de responder**. O resumo abaixo é índice, uma linha por identificador: o que a regra
 exige, e qual delas vence quando duas colidem, só está no texto completo da skill.
 
-Junto com ela são obrigatórias, em todo projeto, as **obsidian-skills**
+Junto com ela é obrigatória a **hierarquia global de agentes**
+(<https://github.com/LuanVictorGit/claude-hierarchy>, privado): no início de toda sessão, logo depois de
+sincronizar a skill, o agente confere se ela está instalada em `~/.claude` e, se faltar, instala
+(`install.ps1`), sem pedir. Também são obrigatórias, em todo projeto, as **obsidian-skills**
 (<https://github.com/kepano/obsidian-skills>), em `.claude/skills/` e usadas sempre que a tarefa toca um
 `.md`, `.base` ou `.canvas`, lê uma página web ou mexe num cofre do Obsidian — e o próprio Obsidian,
 que o agente instala e configura na máquina, sem pedir, quando faltar (R42); o **caveman**

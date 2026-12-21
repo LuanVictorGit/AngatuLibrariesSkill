@@ -36,6 +36,37 @@ The sync touches **only the skill's own directory**. It never rewrites history, 
 and never reaches the project repository — where R3 still sends commits to `development` and R31 still
 governs every message.
 
+### 1.1 The agent hierarchy is installed (R1)
+
+The standard is enforced by the global agent hierarchy: the repository `LuanVictorGit/claude-hierarchy`
+holds the global `CLAUDE.md`, the architect, evaluator and researcher agents and the two hooks, and
+keeps them in step with `~/.claude`. It is mandatory in every Angatu project, so **right after the
+skill sync the session checks it and installs it when missing, without asking.** Windows, PowerShell:
+
+```powershell
+$H = "$HOME\.claude\hierarchy"
+if (-not (Test-Path "$H\install.ps1")) { gh repo clone LuanVictorGit/claude-hierarchy $H }   # first time only
+powershell -NoProfile -File "$H\install.ps1" -Mode check      # read-only; the last line is HIERARCHY=...
+```
+
+- **`HIERARCHY=installed` (exit 0)** → say nothing.
+- **Anything else (`incomplete`, or the clone was just made)** → install it:
+  `powershell -NoProfile -File "$H\install.ps1"`. The installer is idempotent. On the first install it
+  copies any of the user's own files that it replaces to `~/.claude/backups/hierarchy-<time>/`, and
+  it adds to `settings.json` only the two hooks that are missing (a backup is kept; nothing else in
+  the file changes). Say in one line what was installed and that the hooks load at the next session
+  start. When the global `CLAUDE.md` was just installed or changed, read `~/.claude/CLAUDE.md` again
+  and follow it from that turn on.
+- **It cannot be installed** (`gh` missing or not signed in, no access to the repository, Git or Node
+  missing, no network, a conflict reported by the sync) → **say in pt-BR exactly what is missing and
+  stop.** The work does not start until it is fixed or the owner explicitly waives the hierarchy in
+  chat. Editing `settings.json` or `CLAUDE.md` by hand to get around the failure is forbidden, and so
+  is installing Git, Node or `gh` without asking.
+
+Afterwards the hierarchy keeps itself current: its own `CLAUDE.md` makes every session run its
+`sync.ps1`. This step never touches the project repository, where R3 still sends commits to
+`development` and R31 still governs every message.
+
 ## 2. `CLAUDE.md` (R1, R2)
 
 Keep `CLAUDE.md` at the project root always current. Any feature or fix that changes stack, structure,
