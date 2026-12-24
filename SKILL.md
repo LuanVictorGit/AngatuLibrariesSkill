@@ -67,7 +67,7 @@ user-visible text (R16), commit messages (R3) and the project's own `CLAUDE.md`.
 | Static site with no Java: nginx, Coolify Static | `references/static-site.md` |
 | Transactional e-mail HTML | `references/email-design.md` |
 | Previewing a frontend and actually looking at it | `references/frontend-preview.md` |
-| Blocking image/video saving and text copying | `references/content-protection.md` |
+| Blocking image/video saving and text copying; an app with no zoom and no copy (G7) | `references/content-protection.md` |
 | **Any video that is not a landing hero — start here** (Remotion, from scratch, reviewed until it matches the plan) | `references/video-production.md` |
 | Video: brief and G5, plan and timeline, motion vocabulary, music/voice/SFX sync, generated narration (Mirli; OpenRouter Leda only when the owner asks), PHONK and the Angatu client reel, the review loop | `references/video-briefing.md`, `video-plan.md`, `video-motion.md`, `video-audio.md`, `video-voice.md`, `video-phonk.md`, `video-review.md` |
 | **A short SaaS / app / product / brand motion ad** (UI in 3D space, shots that morph into each other, one continuous camera, storyboard approved before anything is built) — the saas-animation engine | `references/video-saas-animation.md` (+ `references/saas-*.md`, `tools/video/saas-animation/`) |
@@ -264,7 +264,10 @@ rule says which one wins.
   to copy stays copyable — phone, address, e-mail, PIX, order and tracking codes, and every form field.
   No page-wide `contextmenu` block, no intercepted keyboard shortcut, no devtools detection. This is
   deterrence, not protection: what actually protects media is a watermark plus a reduced public version
-  with the original behind an authenticated route. → `references/content-protection.md`
+  with the original behind an authenticated route. **One exception, only for apps and only after the
+  owner says yes (G7):** the app screens close zoom, text selection, copying and image saving for the
+  whole screen, keeping free what is typed and what the person needs to take with them.
+  → `references/content-protection.md`
 
 ### Video
 
@@ -419,6 +422,7 @@ code. Answering on the user's behalf is the failure this section exists to preve
 | **G3 — Cache** | anything would store content | cache is never introduced on the agent's initiative. If it looks necessary, ask; the default is no cache. → `references/cache.md` |
 | **G4 — Anti-bot** | a public route that sends a code or message, signs in, signs up, takes a form or spends money | *"Which routes does the anti-bot protect, and what are the limits per destination and in total?"* Quota numbers are the owner's; the privacy policy gets the anti-bot notice. → `references/antibot.md` |
 | **G5 — Video** | any video that is not a landing hero — motion graphics, an explainer, an ad, a PHONK edit | Research the client's URL first (logo, palette, type, copy, services, WhatsApp, screens), then ask only what it leaves open, starting with the type — narration or music edit — and, for a music edit, *"É uma edição PHONK normal ou é um vídeo para um novo cliente da Angatu Sistemas?"*. Always the narration (generated via OpenRouter with the voice Leda, a recording the user sends, or none) and the script (the agent plans it, or the user sends it). Always *"O vídeo leva a marca da Angatu Sistemas?"*, suggesting yes. Recorded in the video's `docs/BRIEFING.md`. **Not one scene before the answers and the approved plan.** → `references/video-briefing.md` |
+| **G7 — App guard** | building or changing an **app** (installable PWA, TWA, logged-in application screens) — never a site or landing | *"Este é um aplicativo: travo zoom, cópia de texto e salvar imagem nas telas dele?"* **Asked every time, before deciding** — a yes given in another project, or before, does not carry over. No answer → nothing is locked and R30 applies as written. → `references/content-protection.md` section 8 |
 | **G6 — Proposal** | an orçamento, a proposta or a quote for a client | Read the request first, then ask in one message only what it leaves open: the client's logo file, each item and its price (one-time or monthly), optional items, deadline, contract, and whether the photos are the client's or stock. Validity defaults to 15 days and the inclusions are read from angatusistemas.com.br; both are said back. **Not one page before the prices and the scope are known.** → `references/proposal.md` |
 
 ---
@@ -483,7 +487,7 @@ dentro dela · R25 nunca usar cache sem pedido · R26 pagamento e IA pela API do
 R27 rota pública sensível protegida pelo antibot da biblioteca (`AntiBot.require`), com cota quando envia SMS ou custa dinheiro; nada de Turnstile em projeto novo · R28 perguntar a estratégia de
 compressão antes de salvar imagem · R29 testar sempre no servidor real e automatizado — serviço em JUnit, rota no AngatuLib em processo, e JAR na JVM antes de entregar, nunca contêiner local · R30 mídia e texto de
 apresentação protegidos de cópia casual, por elemento e nunca na página inteira — telefone, endereço,
-PIX, código de pedido e campo de formulário continuam copiáveis · R32 código morto e arquivo órfão são
+PIX, código de pedido e campo de formulário continuam copiáveis — em **aplicativo**, e só depois de perguntar (G7, toda vez), as telas do app fecham zoom, seleção, cópia e salvar imagem, deixando livre o que se digita e o que a pessoa precisa levar · R32 código morto e arquivo órfão são
 removidos, com prova antes: banco e `/data` nunca; rota, entidade, página e qualquer coisa por reflexão
 só depois de listar e perguntar; utilitário órfão, import não usado e código comentado saem no mesmo
 commit · R33 tela de login criada do zero usa OAuth do Google pelo AngatuCRM, sem senha local — ler a
@@ -533,6 +537,7 @@ atribuição**, inclusive a que o próprio ambiente injeta sozinho. Conferir ant
 - Compressão de imagem (G2): _(a definir)_
 - Antibot (G4): _(a definir)_
 - Proteção de conteúdo (R30): _(a definir)_
+- App sem zoom e sem cópia (G7, só em aplicativo): _(perguntar antes toda vez)_
 - Limpeza inicial (R32): _(a definir)_
 - Login (R33): _(a definir)_
 - Filtro de IP (R34): _(a definir)_

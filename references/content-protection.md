@@ -246,3 +246,86 @@ security policy blocks them (`frontend-build.md`).
 - [ ] Screen reader still reads everything; keyboard navigation intact
 - [ ] Checked by looking, at both widths, with a keyboard (R21)
 - [ ] Decision recorded in `CLAUDE.md`
+
+---
+
+## 8. App guard — apps only, and only after asking (G7)
+
+Owner's rule (2026-12-24): an **application** can behave like a native one — no zoom, no selecting or
+copying text, no saving images, across the whole screen. It is **never the default** and never applies
+to a site or a landing: **ask before deciding, every time** (G7), and record the answer in the
+project's `CLAUDE.md`. It is the one exception to "never page-wide" (section 1), and it covers the app
+screens only; public and indexable pages of the same project keep the normal rules.
+
+Say the cost once, when asking: people with low vision lose pinch zoom, and a poster or a small image
+can no longer be enlarged with two fingers.
+
+What stays free, always: form fields, `contenteditable`, and whatever the person has to take with them
+(a contact to answer, a PIX code, a key to paste). Prefer a "Copiar" button; where there is none, the
+element is selectable. Keyboard shortcuts are never intercepted, so Ctrl + and Ctrl − keep working.
+Do **not** use `user-scalable=no` or `maximum-scale`: the viewport meta stays as it is.
+
+`app-guard.css`, loaded by the app screens:
+
+```css
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; touch-action: pan-x pan-y; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, select, [contenteditable], .keep-selectable {
+  -webkit-user-select: text; user-select: text; -webkit-touch-callout: default;
+}
+img, video, canvas, picture {
+  -webkit-user-drag: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+}
+```
+
+`app-guard.js`, the second lock for what CSS cannot stop (iOS ignores `touch-action` for zoom):
+
+```javascript
+(function () {
+    "use strict";
+
+    // Mirrors the CSS list.
+    const SELECTABLE = "input, textarea, select, [contenteditable], .keep-selectable";
+    const MEDIA = "img, video, canvas, picture, svg image";
+    const CONTROL = "a, button, input, select, textarea, label, summary, [role='button'], [contenteditable]";
+    const inside = (target, selector) => Boolean(target && target.closest && target.closest(selector));
+    const elementOf = (node) => (node && node.nodeType === 1 ? node : node && node.parentElement);
+    const cancel = (event) => { if (event.cancelable) event.preventDefault(); };
+
+    // Long press menu: always blocked on images, and on text when it came from a finger.
+    let lastPointer = "mouse";
+    document.addEventListener("pointerdown", (event) => { lastPointer = event.pointerType || "mouse"; },
+        { capture: true, passive: true });
+    document.addEventListener("contextmenu", (event) => {
+        if (inside(event.target, SELECTABLE)) return;
+        if (inside(event.target, MEDIA) || lastPointer !== "mouse") cancel(event);
+    });
+    document.addEventListener("dragstart", (event) => { if (inside(event.target, MEDIA)) cancel(event); });
+    document.addEventListener("copy", (event) => {
+        const selection = document.getSelection ? document.getSelection() : null;
+        if (!selection || selection.isCollapsed) return;
+        if (inside(elementOf(selection.anchorNode), SELECTABLE)
+            && inside(elementOf(selection.focusNode), SELECTABLE)) return;
+        event.preventDefault();
+    });
+
+    // Zoom: Safari gesture events, two finger moves and the trackpad pinch. One finger is never touched.
+    ["gesturestart", "gesturechange", "gestureend"].forEach((name) =>
+        document.addEventListener(name, cancel, { passive: false }));
+    document.addEventListener("touchmove", (event) => {
+        if (event.touches && event.touches.length > 1) cancel(event);
+    }, { passive: false });
+    document.addEventListener("wheel", (event) => { if (event.ctrlKey) cancel(event); }, { passive: false });
+
+    let lastTap = 0;
+    document.addEventListener("touchend", (event) => {
+        const now = Date.now();
+        if (!inside(event.target, CONTROL) && now - lastTap < 300) cancel(event);
+        lastTap = now;
+    }, { passive: false });
+})();
+```
+
+Checklist: asked and recorded (G7); loaded by app screens only; fields still selectable and pasteable;
+what the person must take with them still copyable; one finger scrolling intact; looked at on a phone
+width (R21).
