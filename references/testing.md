@@ -192,6 +192,8 @@ has one.
 - **`mvn package -DskipTests` skips the test suite** — that flag appears all over this skill for speed,
   and it is right when you want the artifact. It is wrong as the last command before delivering: run
   `mvn test` too, or the suite you wrote is decoration (`route-testing.md`).
+- **The suite takes many minutes:** look for `<reuseForks>false</reuseForks>` in the Surefire
+  configuration — one JVM per test class. The whole suite shares one JVM (`route-testing.md` 3).
 - **The suite trips the rate limiter:** it is the real one, so a login test looping 20 times starts
   getting 429. Correct behaviour, bad failure — decide it once in the harness (`route-testing.md` 3.2).
 - **Jetty will not start on Windows: `SocketException: Invalid argument: connect`.** `TEMP` sits under a

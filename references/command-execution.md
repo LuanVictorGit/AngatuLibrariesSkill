@@ -26,7 +26,10 @@ Optimize all terminal commands for execution speed and minimal waiting.
 ### Build and Tests
 - Never run a full build or complete automated test suite after every code change.
 - Prefer targeted tests related to the modified classes or modules.
-- Run the full build and complete test suite only when necessary, especially before final delivery.
+- Run the complete test suite at most once per task, at the end, as the gate before the final commit, and only when the task changed code. A task with several commits does not run it for each one.
+- After a failure, rerun only the failing tests. Run the complete suite a second time only when the fix touched the build, the test harness or code that many tests use.
+- Never wait with `sleep`, `Start-Sleep` or a polling loop for a command or an agent started by the session: run it in the background and let the completion notification wake the session. A bounded wait is only for what cannot notify, such as a deploy or a server booting.
+- Keep the whole test suite in one JVM. A new JVM per test class multiplies the startup cost by the number of classes.
 - Never repeat an identical build or test command unless the previous result is insufficient or the code has changed.
 - Reuse existing build outputs and incremental compilation whenever supported.
 - If a build or test suite is expected to take a long time, run it in the background when supported and continue independent tasks.
@@ -65,7 +68,8 @@ The module agrees with the rules already in this skill; this is what it means in
 
 - **Targeted tests** are the service tests and the route tests of what changed —
   `mvn test -Dtest=OrderServiceTest` (`route-testing.md`). **The full build** — `mvn package` and the
-  JAR run with `java -jar` — is R29's gate before delivering, never the inner loop.
+  JAR run with `java -jar` — is R29's gate before delivering, never the inner loop. The suite runs once
+  in that gate: `mvn package` already runs it, so a `mvn test` right before it is the same run twice.
 - **Incremental work** stays on the JVM (`mvn exec:java`, `target/classes`). Docker never runs on the
   machine (R8): Coolify builds the image on deploy.
 - **Long runs go to the background**: the full suite, a video render (R37), a protected frontend

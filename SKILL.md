@@ -130,8 +130,9 @@ rule says which one wins.
   persisted — code, commits (R3), documents, product copy (R16) — stays full prose, as caveman itself
   demands, and `caveman-compress` never touches `CLAUDE.md`. → `references/companion-skills.md`
 - **R44 — Commands run efficiently, and every `CLAUDE.md` carries the module that says how.** Efficient Command Execution goes right after the section 3 block, verbatim and kept current:
-  targeted tests while working, the full build before delivery, bounded output, explicit timeouts, no
-  result claimed unchecked. → `references/command-execution.md`
+  targeted tests while working, the complete suite once per task and in one JVM, no `sleep` to wait for
+  a command or an agent, bounded output, explicit timeouts, no result claimed unchecked.
+  → `references/command-execution.md`
 - **R45 — Every project has a graphify knowledge graph, and it is read before the code.**
   <https://github.com/safishamsi/graphify> — package `graphifyy`, command `graphify`, its skill in the
   agent — is checked unasked and installed when missing. `/graphify .` builds

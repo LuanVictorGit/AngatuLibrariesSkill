@@ -81,6 +81,14 @@ harness calls `Main.configure()` (`backend-server.md` 5.1) instead of repeating 
 > is a singleton booted on first use, not a `@BeforeEach`, and not one per test class. Surefire runs
 > the whole suite in one JVM by default, which is exactly what this needs.
 
+**Never `<reuseForks>false</reuseForks>`.** One JVM per test class boots Java, the library, SQLite and
+the server once for every class, and the suite grows from seconds to many minutes: a project with 86
+test classes reached about nine minutes per run. When static state leaks between classes, fix the
+state instead of isolating the JVM: clear the tables the class wrote, give each test its own records
+(ids, e-mails, phone numbers), and add a package-private `reset()` to a service that keeps something in
+a static field. If one class truly cannot share the process (it needs other environment variables at
+startup), tag it and run only it in a second Surefire execution with its own JVM.
+
 ```java
 /**
  * The production server, started once for the whole suite on an ephemeral port, with the database
@@ -317,7 +325,9 @@ fails instead of a person who has to remember to check.
 - [ ] Security headers and `no-store` asserted at least once (R25)
 - [ ] Test database under `target/`, via Surefire environment variables — never the development one
 - [ ] Rate-limiting behaviour in the suite decided and written down (3.2)
-- [ ] `mvn test` green before the commit
+- [ ] `mvn test` green before the final commit of the task, run once; a failure is fixed with targeted
+      reruns (R44)
+- [ ] The suite runs in one JVM: no `reuseForks` set to `false` (3)
 - [ ] `mvn package` + `java -jar` before delivering; the image proven only by an authorized deploy
       (R8, R29, `testing.md`)
 - [ ] Frontend rendered and looked at (R21, `frontend-preview.md`)
