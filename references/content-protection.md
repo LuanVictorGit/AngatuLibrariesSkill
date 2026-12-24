@@ -302,6 +302,8 @@ img, video, canvas, picture {
     });
     document.addEventListener("dragstart", (event) => { if (inside(event.target, MEDIA)) cancel(event); });
     document.addEventListener("copy", (event) => {
+        // Inside a field the document's selection may point at the field's parent: the target is what counts.
+        if (inside(event.target, SELECTABLE)) return;
         const selection = document.getSelection ? document.getSelection() : null;
         if (!selection || selection.isCollapsed) return;
         if (inside(elementOf(selection.anchorNode), SELECTABLE)
@@ -309,13 +311,17 @@ img, video, canvas, picture {
         event.preventDefault();
     });
 
-    // Zoom: Safari gesture events, two finger moves and the trackpad pinch. One finger is never touched.
+    // The trackpad pinch arrives as Ctrl + wheel.
+    document.addEventListener("wheel", (event) => { if (event.ctrlKey) cancel(event); }, { passive: false });
+
+    // Only Safari ignores touch-action, so only there are the touch listeners added: a listener that may cancel
+    // makes every scroll wait for the script. One finger is never touched.
+    if (!("GestureEvent" in window)) return;
     ["gesturestart", "gesturechange", "gestureend"].forEach((name) =>
         document.addEventListener(name, cancel, { passive: false }));
     document.addEventListener("touchmove", (event) => {
         if (event.touches && event.touches.length > 1) cancel(event);
     }, { passive: false });
-    document.addEventListener("wheel", (event) => { if (event.ctrlKey) cancel(event); }, { passive: false });
 
     let lastTap = 0;
     document.addEventListener("touchend", (event) => {
@@ -325,6 +331,9 @@ img, video, canvas, picture {
     }, { passive: false });
 })();
 ```
+
+An image viewer needs its own way to enlarge (a tap that toggles a wider picture inside a scrolling layer):
+with pinch closed, a poster that only fits the screen cannot be read.
 
 Checklist: asked and recorded (G7); loaded by app screens only; fields still selectable and pasteable;
 what the person must take with them still copyable; one finger scrolling intact; looked at on a phone
