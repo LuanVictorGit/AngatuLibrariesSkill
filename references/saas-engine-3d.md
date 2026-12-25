@@ -39,7 +39,7 @@ S3.project([x,y,z], opts) -> [px,py]   // world → screen, for screen-space ext
 
 ## Real 3D models (GLB / glTF / FBX / OBJ)
 gl3d.js only does flat panels. For true models (a character, a product, a building from Blender or a licensed kit),
-build the page with **three.js** instead (pin an exact version from a CDN, e.g. `three@0.160.0` and its `GLTFLoader`),
+build the page with **three.js** instead (pin from a CDN the exact newest version at creation, R52, `video-tools.md`, with its `GLTFLoader`),
 keep the same page contract, and render with `--gpu`.
 - Use models the user owns or is licensed to use. Ask for GLB/glTF with textures (best), or FBX/OBJ. Play built-in animations with `AnimationMixer`, driving
   `mixer.setTime(t)` from `renderAt(t)` so frames are deterministic.

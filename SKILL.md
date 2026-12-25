@@ -69,6 +69,7 @@ user-visible text (R16), commit messages (R3) and the project's own `CLAUDE.md`.
 | Previewing a frontend and actually looking at it | `references/frontend-preview.md` |
 | Blocking image/video saving and text copying; an app with no zoom and no copy (G7) | `references/content-protection.md` |
 | **Any video that is not a landing hero — start here** (Remotion, from scratch, reviewed until it matches the plan) | `references/video-production.md` |
+| **Video tools current (R52) — before the first scene of any video**: inventory, check and update commands, update log, then commit and push of this skill | `references/video-tools.md` |
 | Video: brief and G5, plan and timeline, motion vocabulary, music/voice/SFX sync, generated narration (Mirli; OpenRouter Leda only when the owner asks), PHONK and the Angatu client reel, the review loop | `references/video-briefing.md`, `video-plan.md`, `video-motion.md`, `video-audio.md`, `video-voice.md`, `video-phonk.md`, `video-review.md` |
 | **A short SaaS / app / product / brand motion ad** (UI in 3D space, shots that morph into each other, one continuous camera, storyboard approved before anything is built) — the saas-animation engine | `references/video-saas-animation.md` (+ `references/saas-*.md`, `tools/video/saas-animation/`) |
 | **A motion video animated in a drawing style** (cartoon, desenho, anime, cel shading) — Blender with blender-skills (R48) | `references/video-cartoon-blender.md` |
@@ -294,6 +295,14 @@ rule says which one wins.
   `blender-stylized-npr` for the look, `blender-asset-qa` before any render counts); Remotion stays the
   editor and R37 the process. Missing Blender or skills are installed on this machine.
   → `references/video-cartoon-blender.md`
+- **R52 — The motion-video tools stay current, and every update lands in this skill with commit and
+  push.** (Owner's rule, 2026-12-25.) Before the first scene of any video work — new, revision, cartoon,
+  saas-animation or landing hero — and whenever the owner asks, each tool the job uses is compared with
+  its newest stable version (Remotion and its official skills first), updated without asking when it is
+  already installed, and proven by its check. Whatever changed — a version, a renamed API, a new
+  command, a pin and its reason — is written into `references/video-tools.md` and the module it affects,
+  and the skill is committed and pushed to its `main` in the same session, without asking. A new tool, a
+  paid plan or a new licence still needs the owner's yes. → `references/video-tools.md`
 
 ### 3D modelling
 
@@ -308,7 +317,7 @@ rule says which one wins.
 ### Audio
 
 - **R47 — Mirli only when the owner asks for it; every audio file is verified by the audio-analyzer MCP.**
-  (Owner's rule, 2026-12-05, replaces "all audio in Mirli".) Mirli (<https://github.com/HamSanders/soundbox>)
+  (Owner's rule, 2026-12-05, replaces "all audio in Mirli".) Mirli (<https://github.com/mirli-ai/soundbox>)
   generates audio **only when the owner asks for Mirli by name**. Otherwise: motion-video effects come from the
   angatu-motion-sfx pack (R51); music comes from the owner's file or the CC0 library already on this machine
   (`~/Videos/Angatu/`, listed in its `CLAUDE.md`), never downloaded unasked; voice follows `video-voice.md`.
@@ -510,7 +519,7 @@ Command Execution, copiado sem alteração · R45 grafo do graphify em todo proj
 atualizado a cada mudança, com `graphify-out/` fora do git e da imagem — grafo, nota do cofre e só então as
 linhas do código, para gastar o mínimo de contexto · R46 o que o agente cria na máquina
 para uso próprio é apagado quando a tarefa não precisa mais dele — nunca o que já existia nem o que é do usuário ·
-R47 o **Mirli** (<https://github.com/HamSanders/soundbox>) só gera áudio quando o dono pede pelo nome; fora
+R47 o **Mirli** (<https://github.com/mirli-ai/soundbox>) só gera áudio quando o dono pede pelo nome; fora
 disso, efeito de vídeo motion vem do pacote angatu-motion-sfx (R51), música vem do arquivo do dono ou da
 biblioteca CC0 já na máquina, voz segue o `video-voice.md`; todo arquivo, de qualquer origem, é medido pelo MCP
 **audio-analyzer** antes de entrar no projeto; nunca áudio feito em código nem serviço pago que o dono não
@@ -525,7 +534,11 @@ Blender), com autorização para instalar sozinho o que faltar; o TripoSR não �
 sonoro de vídeo motion sai do pacote do dono **angatu-motion-sfx** (`~/tools/angatu-motion-sfx`), importado
 do repositório **privado** <https://github.com/LuanVictorGit/angatu-motion-sfx> quando faltar; o repositório
 nunca fica público e os arquivos nunca vão para repositório público; todo efeito visual na tela tem o seu
-efeito sonoro, sincronizado pelo `window.EVENTS` no quadro exato em que aparece; música e voz continuam no R47.
+efeito sonoro, sincronizado pelo `window.EVENTS` no quadro exato em que aparece; música e voz continuam no R47 ·
+R52 antes da primeira cena de qualquer vídeo, as ferramentas de vídeo motion que o trabalho usa (Remotion e as
+skills oficiais primeiro, FFmpeg, bibliotecas Python, Blender e blender-skills, pacote de efeitos) são conferidas
+e, se já instaladas, atualizadas sem pedir; toda mudança é registrada na skill (`references/video-tools.md`) com
+commit e push no `main` dela; ferramenta nova, plano pago ou licença nova continuam exigindo o sim do dono.
 
 **R31 — nenhum vestígio de IA no repositório, sem exceção.** Proibido em mensagem, corpo, trailer,
 nome de branch, tag, título e descrição de PR: `Co-Authored-By: Claude` ou qualquer IA como coautor,
@@ -601,6 +614,7 @@ asked for it; R18 means the source is not rewritten to achieve that.
 - A video is not a frontend: its list is the final checklist of `references/video-review.md` (R37).
 - Any audio (R47): Mirli only if the owner asked, every file passed section 5 of `references/audio-mirli.md`, recorded.
 - Motion video effects (R51): all from angatu-motion-sfx, every visual event has its sound on its frame, the stem measured.
+- Motion video tools (R52): checked before the first scene; anything that changed is in `references/video-tools.md`, committed and pushed.
 - A proposal is not a frontend either: its list is section 8 of `references/proposal.md` (R41).
 - A 3D model (R50): section 5 of `references/modeling-3d.md` — atlas, viewer and every clip looked at.
 

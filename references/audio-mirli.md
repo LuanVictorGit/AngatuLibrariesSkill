@@ -9,7 +9,7 @@
 
 > Covers R47. Every piece of audio an Angatu agent **produces** — music, a soundtrack, sound effects,
 > ambience, loops, interface sounds, notifications, voices, character sounds, anything audible — is
-> generated in **Mirli** (<https://github.com/HamSanders/soundbox>, formerly Soundbox) and then
+> generated in **Mirli** (<https://github.com/mirli-ai/soundbox>, formerly Soundbox) and then
 > **verified by the audio-analyzer MCP** (<https://github.com/JuzzyDee/audio-analyzer-rs>) before it
 > enters a project. This holds in every project that uses this skill, the motion videos of R37 included
 > (`video-audio.md`). An audio task is never done without both.
@@ -56,10 +56,10 @@ audio.cpp (CUDA on NVIDIA). On this workstation it lives in `~/tools/mirli` (sou
    checkout). `device: cpu` on an NVIDIA machine → `node server/dist/cli.js model status audiocpp`.
 
 2. **Not installed** → follow the project's own agent guide,
-   <https://github.com/HamSanders/soundbox/blob/main/docs/INSTALL-AGENT.md>. From source on Windows:
+   <https://github.com/mirli-ai/soundbox/blob/main/docs/INSTALL-AGENT.md>. From source on Windows:
 
    ```bash
-   git clone --depth 1 --branch <latest tag> https://github.com/HamSanders/soundbox ~/tools/mirli
+   git clone --depth 1 --branch <latest tag> https://github.com/mirli-ai/soundbox ~/tools/mirli
    cd ~/tools/mirli && npm install
    npm install-scripts approve better-sqlite3 esbuild && npm rebuild better-sqlite3 esbuild   # npm 12 blocks them
    npm run build

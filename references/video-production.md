@@ -227,8 +227,10 @@ tested, never a ceiling.
   and one `still` before any edit. A rename that breaks the build is read in the new `*.d.ts` and the
   renames table of `video-motion.md` is updated in this skill.
 - Record the version in `docs/BRIEFING.md`. A downgrade is never the fix.
+- A version newer than the ledger in `video-tools.md`, or anything learned while upgrading, goes into the
+  ledger and the skill is committed and pushed (R52).
 
-**Preflight at the start of every video**: `node -v`; the Remotion check of 7a; `ffmpeg -hide_banner -filters` lists
+**Preflight at the start of every video**: the tool check of `video-tools.md` (R52); `node -v`; the Remotion check of 7a; `ffmpeg -hide_banner -filters` lists
 `blackdetect`, `freezedetect`, `ebur128` and `tile` (the FFmpeg bundled in Remotion does not — the review
 needs the full build, `winget install Gyan.FFmpeg` with the user's OK); `python -c "import librosa,
 faster_whisper, PIL"`; for Instagram references, Claude in Chrome connected to the user's browser.
