@@ -25,7 +25,8 @@ down; quotas are what bound the volume.
 
 ```java
 // Main — BEFORE new AngatuLib(...)
-AntiBot.protect("contact");                                   // invisible, escalates with risk
+AntiBot.protect("join-group");                                // a single button: invisible, escalates with risk
+AntiBot.protect("contact", AntiBotPolicy.sensitive());        // a form: checkbox from the start
 AntiBot.protect("send-sms", AntiBotPolicy.sensitive()         // checkbox from the start
         .perSubject(1, Duration.ofMinutes(5)));               // one code every 5 minutes per phone
 new AngatuLib("0.0.0.0", 8080, true);
@@ -81,12 +82,22 @@ AngatuAntiBot.fetch('send-sms', '/api/sms/send', {
 AngatuAntiBot.token('send-sms').then(function (token) { … });
 ```
 
-- Call `AngatuAntiBot.prepare('send-sms')` when the form gets focus, so the work is done before the
-  click (`data-antibot` forms already do).
-- The checkbox appears, only when the server asks, in `<div data-antibot-box="send-sms"></div>` if the
-  page has one; else inside the form; else in a panel at the bottom of the screen. Theme it with
-  `--antibot-accent`, `--antibot-bg`, `--antibot-fg` and the class `angatu-antibot` (R13). Look at it
-  at 375 px (R21).
+- **Visible before submit (owner's rule, 26/12/2026).** A form declares
+  `AntiBotPolicy.sensitive()` and asks for the proof when it appears, not when it is submitted, so the
+  checkbox sits above the submit button from the start: call `AngatuAntiBot.token(action, { box })`
+  once the box is on screen, keep the token, and send it in `X-AntiBot-Token` on submit. The submit
+  button stays enabled; submitting without the tick points to the checkbox. A proof lives 3 minutes
+  and works once: when it expires or is spent, the box returns unticked and says so. While a box of an
+  action waits for its tick, a second `token` or `fetch` for the same action queues behind it.
+- **Mounting never steals focus.** The library focuses the checkbox as it mounts: keep the container
+  `hidden` until the panel is inside it (`MutationObserver`), then show it.
+- **It wears the project's design system (R13).** The library styles the panel inline, so the
+  project's `.angatu-antibot` rules (surface, border, radius, type, focus ring, a target of at least
+  48 px) need `!important`, plus `--antibot-accent`, `--antibot-bg`, `--antibot-fg`. Look at it at
+  375 px and with enlarged text (R21).
+- An action that is one button and not a form may stay `standard()`: the box then appears only when
+  the server asks, in `<div data-antibot-box="action"></div>` if the page has one, else inside the
+  form, else in a panel at the bottom of the screen.
 - Every request that runs a protected route needs a **new** token: they are single use.
 - The script runs on any browser with `Promise`; the work runs in a Web Worker, or on the page when
   the CSP forbids workers. A strict CSP needs `script-src 'self'` and `worker-src 'self'`.

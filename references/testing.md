@@ -112,6 +112,7 @@ has one.
 - [ ] `Saveable` indexes created at startup for every queried field (R9)
 - [ ] Saving images? Compression strategy **asked and recorded** in `CLAUDE.md` (G2)
 - [ ] Public sensitive routes protected by the anti-bot, with the owner's quotas (G4, R27), and the privacy notice
+- [ ] Every protected form shows the checkbox before submission, styled by the project, checked at 375 px (R27)
 - [ ] A login screen? Google OAuth through AngatuCRM, CRM docs read this session, no password stored;
       `state` verified, identity from the server, own cookie session, privacy policy updated (R33,
       `auth-oauth.md`)

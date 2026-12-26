@@ -404,7 +404,9 @@ rule says which one wins.
 - **R27 — Sensitive public routes are protected by the library's anti-bot (G4).** Code sending, sign-in,
   sign-up, public forms: `AntiBot.protect` before startup, `AntiBot.require` first in the route, the
   library's own script on the page. A route that sends from a phone's SIM or costs money also carries
-  quotas. Never Turnstile in new work; a project already on it keeps working. → `references/antibot.md`
+  quotas. **On every protected form the checkbox is visible before the person submits**, never a box
+  that pops up after the click, and it wears the project's own design system. Never Turnstile in new
+  work; a project already on it keeps working. → `references/antibot.md`
 - **R28 — Saving images? Ask for the compression strategy first (G2).** Storage is expensive and the
   choice changes how the result looks. Never decide alone. → `references/images.md`
 
