@@ -1,7 +1,7 @@
 # Efficient command execution — a mandatory module of every CLAUDE.md
 
 > Covers R44. Every project's `CLAUDE.md` carries the module of section 2, right after
-> the AngatuLibrariesSkill block of `SKILL.md` section 3, between its own markers. It reaches every
+> the AngatuLibrariesSkill block (`claude-md-block.md`), between its own markers. It reaches every
 > session through the file the agent re-reads, the same way the block does (R1).
 
 ---

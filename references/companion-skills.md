@@ -171,7 +171,7 @@ fact kept verbatim.
 
 - **`caveman-commit` is never used for a project commit.** It cuts the body down to intent; R3 requires
   the detailed PT-BR body with bullets. R3 wins. Both already agree on R31: no AI attribution.
-- **`caveman-compress` never touches `CLAUDE.md` or the block of `SKILL.md` section 3.** It
+- **`caveman-compress` never touches `CLAUDE.md` or the block of `claude-md-block.md`.** It
   rewrites the file in compressed form, R1 requires the block copied verbatim, and the validator checks
   its exact sentences. It also sends the file to a model provider: never point it at anything secret.
 - The other skills of the plugin (`caveman-review`, `cavecrew`, `caveman-stats`…) are tools, used when
@@ -229,7 +229,7 @@ graphify install                             # the skill into ~/.claude/skills/g
   (PowerShell on Windows, bash elsewhere). `graphify install --project` would commit one OS's flavour to
   every clone, and `graphify claude install` writes this machine's absolute path into the committed
   `.claude/settings.json`; neither is used. What they would add to `CLAUDE.md` is already in the block of
-  `SKILL.md` section 3.
+  `claude-md-block.md`.
 - **Upgraded together.** After `pip install --upgrade graphifyy`, run `graphify install` again: graphify
   warns when the skill on disk is older than the package.
 
@@ -276,5 +276,5 @@ graphify install                             # the skill into ~/.claude/skills/g
 
 ## 4. What goes into `CLAUDE.md`
 
-The section 3 block of `SKILL.md` already demands all three. Under "Decisões registradas", record the
+The block of `claude-md-block.md` already demands all three. Under "Decisões registradas", record the
 obsidian-skills commit copied into `.claude/skills/`, so the next session compares it in one command.

@@ -129,7 +129,7 @@ PLANEJAR → CRIAR → ANALISAR NO STUDIO → IDENTIFICAR PROBLEMAS → CORRIGIR
 ```
 
 The analysis of each iteration is done on the live composition in the Studio (or stills from one bundle),
-never on a full render: the full render happens once, after the loop passes (`video-review.md` §1a).
+never on a full render: the full render happens once, after the loop passes (`video-review.md` section 1a).
 
 It is this skill's discipline, written into `docs/REVISAO.md` — **not the harness's `/goal` command**,
 which the owner decided not to use. At the start of phase 5 the objective is written at the top of

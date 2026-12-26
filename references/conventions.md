@@ -77,7 +77,7 @@ It is the only anchor file. This skill serves any agent, so there is no per-vend
 left by an earlier version of this standard has anything project-specific merged into `CLAUDE.md` and
 is deleted in the same commit.
 
-It carries three things: the `AngatuLibrariesSkill` block from section 3 of `SKILL.md` (R1); right after
+It carries three things: the `AngatuLibrariesSkill` block of `claude-md-block.md` (R1); right after
 it, the Efficient Command Execution module (R44), copied verbatim in the English it was written in
 (`command-execution.md`); and the project's own documentation, in PT-BR — documentation, not code
 (R12). The block is the first thing in the file, so this file carries no Obsidian properties;

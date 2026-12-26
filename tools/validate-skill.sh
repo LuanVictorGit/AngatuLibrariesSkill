@@ -113,11 +113,18 @@ else
   ok "SKILL.md com $LINHAS linhas (teto 525)"
 fi
 
-if grep -q 'AngatuLibrariesSkill:begin' SKILL.md && grep -q 'AngatuLibrariesSkill:end' SKILL.md; then
+# The block copied into each project's CLAUDE.md lives in its own reference
+# (2026-12-25): SKILL.md had passed the ceiling and the block is only read when a
+# CLAUDE.md is written. Every check about the block reads this file.
+BLOCO_MD=references/claude-md-block.md
+
+if grep -q 'AngatuLibrariesSkill:begin' "$BLOCO_MD" && grep -q 'AngatuLibrariesSkill:end' "$BLOCO_MD"; then
   ok 'bloco de persistencia do CLAUDE.md presente e delimitado'
 else
-  falha 'bloco AngatuLibrariesSkill:begin/end ausente do SKILL.md — R1 perde a ancora'
+  falha "bloco AngatuLibrariesSkill:begin/end ausente de $BLOCO_MD — R1 perde a ancora"
 fi
+exige SKILL.md 'claude-md-block\.md' 'SKILL.md manda abrir o bloco do CLAUDE.md' \
+               'SKILL.md sem rota para o bloco do CLAUDE.md — projeto nenhum recebe a ancora'
 
 for GATE in G1 G2 G3 G4 G5 G6; do
   if grep -q "$GATE" SKILL.md; then
@@ -150,10 +157,13 @@ fi
 # ---------------------------------------------------------------------------
 # As linhas de credito no rodape citam arquivos das skills de origem, que nao
 # vivem aqui — sao excluidas antes da extracao para nao virar falso positivo.
+# The same goes for a project's own docs/*.md and for catalogo.md, which belongs
+# to the effects pack repository.
 CITADOS=$(grep -rhE '[a-z0-9-]+\.md' --include='*.md' SKILL.md references/ 2>/dev/null \
           | grep -v '^\*Original source:' \
+          | sed -E 's#docs/[a-z0-9-]+\.md##g' \
           | grep -oE '[a-z0-9-]+\.md' \
-          | sort -u | grep -vE '^(SKILL|SKILL.old|MASTER|README|CLAUDE|GEMINI|gemini)\.md$' || true)
+          | sort -u | grep -vE '^(SKILL|SKILL.old|MASTER|README|CLAUDE|GEMINI|gemini|catalogo)\.md$' || true)
 
 AUSENTES=0
 TOTAL_CITADOS=0
@@ -313,9 +323,9 @@ DIVERGENCIA=0
 for ITEM in 'no-store' 'X-Content-Type-Options' 'X-Frame-Options' 'Referrer-Policy' \
             "default-src 'self'" 'challenges\.cloudflare\.com' "img-src 'self' data:" \
             'try_files' '404\.html'; do
-  EM_NGINX=$(grep -cE "$ITEM" "$NGINX" 2>/dev/null || echo 0)
-  EM_PREVIEW=$(grep -cE "$ITEM" "$PV_PY" 2>/dev/null || echo 0)
-  if [ "$EM_NGINX" -gt 0 ] && [ "$EM_PREVIEW" -eq 0 ]; then
+  EM_NGINX=$(grep -cE "$ITEM" "$NGINX" 2>/dev/null || true)
+  EM_PREVIEW=$(grep -cE "$ITEM" "$PV_PY" 2>/dev/null || true)
+  if [ "${EM_NGINX:-0}" -gt 0 ] && [ "${EM_PREVIEW:-0}" -eq 0 ]; then
     falha "preview.py nao espelha o nginx.conf em: $ITEM"
     DIVERGENCIA=$((DIVERGENCIA + 1))
   fi
@@ -462,8 +472,8 @@ exige references/frontend-preview.md 'anti-ai-design|screenshot of any other pro
 # R1 so vale se o bloco que vai para o CLAUDE.md do projeto exigir a skill
 # CARREGADA PARA PENSAR. "carregue no inicio da sessao" e conselho; o que a
 # regra precisa e da exigencia escrita no arquivo que sobrevive a compactacao.
-exige SKILL.md 'toda vez que se for pensar'       'bloco do CLAUDE.md exige a skill carregada para pensar'       'bloco do CLAUDE.md voltou a pedir so o carregamento no inicio da sessao'
-exige SKILL.md 'antes de responder'       'bloco do CLAUDE.md manda carregar antes de responder'       'bloco do CLAUDE.md sem a ordem de carregar antes de responder'
+exige "$BLOCO_MD" 'toda vez que se for pensar'       'bloco do CLAUDE.md exige a skill carregada para pensar'       'bloco do CLAUDE.md voltou a pedir so o carregamento no inicio da sessao'
+exige "$BLOCO_MD" 'antes de responder'       'bloco do CLAUDE.md manda carregar antes de responder'       'bloco do CLAUDE.md sem a ordem de carregar antes de responder'
 
 # R4 deixou de ser so sobre AngatuLibraries. Sem os dois fatos escritos --
 # toda lib da Angatu, e a conferencia mesmo sem pedido -- ela volta a ser lida
@@ -531,7 +541,7 @@ VV=references/video-voice.md
 exige SKILL.md '^- \*\*R37' 'R37 definida no SKILL.md' 'R37 ausente -- o modulo de video fica sem regra'
 exige SKILL.md 'video-production\.md' 'SKILL.md roteia o pedido de video' \
                'SKILL.md sem rota para video-production.md -- o video cai no landing-motion'
-exige SKILL.md 'assistido e ouvido' 'bloco do CLAUDE.md resume R37' \
+exige "$BLOCO_MD" 'assistido e ouvido' 'bloco do CLAUDE.md resume R37' \
                'bloco do CLAUDE.md sem R37 -- a regra some na compactacao'
 
 exige "$VP" 'R37' 'video-production.md cita R37' 'video-production.md nao cita R37'
@@ -748,7 +758,7 @@ exige SKILL.md 'java-standard\.md' 'SKILL.md roteia o codigo Java para java-stan
 for REGRA in R38 R39 R40; do
   exige SKILL.md "^- \\*\\*$REGRA" "$REGRA definida no SKILL.md" "$REGRA ausente do SKILL.md"
 done
-exige SKILL.md 'Javadoc só no cabeçalho' 'bloco do CLAUDE.md resume o Javadoc so no cabecalho' \
+exige "$BLOCO_MD" 'Javadoc só no cabeçalho' 'bloco do CLAUDE.md resume o Javadoc so no cabecalho' \
                'bloco do CLAUDE.md ainda descreve o Javadoc antigo'
 case "$DESCRICAO" in
   *"Java 25"*) ok 'description anuncia Java 25' ;;
@@ -925,7 +935,7 @@ TP=tools/proposal
 
 exige SKILL.md '^- \*\*R41' 'R41 defined in SKILL.md' 'R41 missing -- the proposal module has no rule'
 exige SKILL.md 'proposal\.md' 'SKILL.md routes a proposal request' 'SKILL.md has no route to proposal.md'
-exige SKILL.md 'R41 orçamento' 'CLAUDE.md block summarises R41' 'CLAUDE.md block without R41 -- the rule fades on compaction'
+exige "$BLOCO_MD" 'R41 orçamento' 'CLAUDE.md block summarises R41' 'CLAUDE.md block without R41 -- the rule fades on compaction'
 case "$DESCRICAO" in
   *orçamento*) ok 'description triggers on orçamento' ;;
   *)           falha 'description without the orçamento trigger -- a quote request does not load the skill' ;;
@@ -989,7 +999,7 @@ for REGRA in R42 R43 R45; do
 done
 exige SKILL.md 'companion-skills\.md' 'SKILL.md routes the companion skills' \
                'SKILL.md has no route to companion-skills.md'
-BLOCO=$(awk '/AngatuLibrariesSkill:begin/,/AngatuLibrariesSkill:end/' SKILL.md)
+BLOCO=$(awk '/AngatuLibrariesSkill:begin/,/AngatuLibrariesSkill:end/' "$BLOCO_MD")
 for LINK in 'github.com/kepano/obsidian-skills' 'github.com/JuliusBrussee/caveman' \
             'github.com/safishamsi/graphify'; do
   case "$BLOCO" in
@@ -1078,7 +1088,7 @@ CE=references/command-execution.md
 exige SKILL.md '^- \*\*R44' 'R44 defined in SKILL.md' 'R44 missing from SKILL.md'
 exige SKILL.md 'command-execution\.md' 'SKILL.md routes to the module' \
                'SKILL.md has no route to command-execution.md'
-exige SKILL.md 'R44 logo depois deste bloco' 'CLAUDE.md block summarises R44' \
+exige "$BLOCO_MD" 'R44 logo depois deste bloco' 'CLAUDE.md block summarises R44' \
                'CLAUDE.md block without R44 -- projects never hear of the module'
 FALTANDO=0
 for LINHA in 'AngatuCommandExecution:begin' 'AngatuCommandExecution:end' '## Efficient Command Execution' \

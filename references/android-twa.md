@@ -197,6 +197,11 @@ success.
 the TWA starts. The splash covers the wait.
 
 ```java
+/**
+ * Launcher that verifies the Digital Asset Links relationship with the chosen browser before it opens the site.
+ *
+ * @author Angatu Sistemas
+ */
 public class LauncherActivity extends com.google.androidbrowserhelper.trusted.LauncherActivity {
     @Override protected boolean shouldLaunchImmediately() { return false; }   // we call launchTwa()
 

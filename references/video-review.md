@@ -4,7 +4,7 @@
 > stream and cannot hear.** It reads images and numbers. This file turns the render into both, compares
 > them with the approved plan (`docs/PLANO.md`, `src/data/timeline.ts`), and loops — PLANEJAR → CRIAR →
 > ANALISAR NO STUDIO → IDENTIFICAR PROBLEMAS → CORRIGIR → ANALISAR DE NOVO — until they match, and only
-> then RENDERIZAR once for the master and the delivery (§1a).
+> then RENDERIZAR once for the master and the delivery (section 1a).
 > The loop is the skill's own discipline, written into `docs/REVISAO.md`; the `/goal` command is not used.
 
 ---
