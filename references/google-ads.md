@@ -3,7 +3,7 @@
 Anything that touches Google Ads — reviewing or optimising a campaign, its keywords, ads or budget,
 measuring conversions, putting the Google tag on a page, or diagnosing "why so few sign-ups" — runs
 with Google's own Ads skills installed and loaded, and with the lessons below applied. They were paid
-for in a real account (AgendaApp, November 2026): two days of spend with zero conversions recorded.
+for in a real account (one of our products, November 2026): two days of spend with zero conversions recorded.
 
 ## 1. Install and load Google's skills (no asking)
 
@@ -43,7 +43,7 @@ the owner the GAQL. **Never** probe with local scripts or raw API calls without 
 2. **Traffic or conversion rate?** Clicks and impressions vs conversions per day (workflow 3 of the
    skill). A traffic drop sends you to impression share; a conversion-rate drop to device and action.
 3. **Impression share.** High budget-lost IS → budget; high rank-lost IS → bid or ad quality.
-4. **Search terms.** Read every search term. Intent mismatch is the usual leak (AgendaApp: people
+4. **Search terms.** Read every search term. Intent mismatch is the usual leak (on a scheduling product: people
    looking for a *personal* diary — "minha agenda", "agenda grátis para pc" — clicking a B2B ad).
 5. **Change history** (`change_event`, last 30 days) around any drop.
 
@@ -53,7 +53,7 @@ the owner the GAQL. **Never** probe with local scripts or raw API calls without 
   Allow exactly what Google documents for Ads conversions:
   - `script-src`: `https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com`
   - `connect-src` and `img-src`: add **`https://pagead2.googlesyndication.com`** (it receives the
-    conversion and consent-mode pings; missing it blocked every conversion in AgendaApp), plus
+    conversion and consent-mode pings; missing it blocked every conversion on that product), plus
     `https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com`
     (and `https://www.google.com.br` for images)
   - `frame-src`: `https://td.doubleclick.net https://bid.g.doubleclick.net https://www.googletagmanager.com`

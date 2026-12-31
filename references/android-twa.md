@@ -171,7 +171,7 @@ nowhere in the Console. The procedure that always gives the truth:
    fingerprint in the route, plus every other one above.
 
 **This step is not optional, and it has to run before the first release goes out.** It failed the same way
-twice, on two apps: on AutoRenascer (13/11/2026) the Console and `apksigner` both showed the Play key
+twice, on two apps: on a client's app (13/11/2026) the Console and `apksigner` both showed the Play key
 `20:42…E4:F0`, Google's `assetlinks:check` answered `linked: true` for it — and the Play-installed app still
 opened with the address bar, because Android reported `5E:D0…B0:DA`, which appears nowhere in the Console.
 `linked: true` for the Console key proves nothing about the phone; only the `Signatures:` line does.
@@ -229,7 +229,7 @@ locked except on Android 8.0 (it throws for translucent activities).
 
 ## 6a. Before the first submission — the order that avoids a rejection and a bar
 
-Each step depends on the one before. Doing them out of order cost AutoRenascer a Play rejection and an app
+Each step depends on the one before. Doing them out of order cost a client's app a Play rejection and an app
 that showed the address bar (13/11/2026):
 
 1. **The domain resolves and serves HTTPS** from public resolvers (`https://dns.google/resolve?name=<domain>&type=A`)
@@ -265,7 +265,7 @@ notification and asks Android 13+ for the permission in the app's name. No Fireb
 **The service worker's `notificationclick` must not reuse an invisible window.** With the app closed, Chrome
 can still list the app's old page in `clients.matchAll()`; the usual pattern — find a client with the same
 path, `navigate()` and `focus()` it — brings nothing forward, so tapping the notice with the app closed did
-nothing (AutoRenascer, 13/11/2026). Reuse only a client whose `visibilityState === "visible"`; in every other
+nothing (seen on a client's app, 13/11/2026). Reuse only a client whose `visibilityState === "visible"`; in every other
 case, and when `focus()` throws, call `clients.openWindow(url)`, which on Android opens the installed app at
 that URL, full screen.
 
