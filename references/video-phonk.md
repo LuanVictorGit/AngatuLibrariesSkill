@@ -83,10 +83,10 @@ What not to do:
 The new video is original: new text, the new client's sector as texture, the new client's screens and
 team — in the same language. Nothing is copied literally.
 
-**How it moves is in `video-phonk-recipe.md`** — the transition grammar (bloom, blur dissolve, light
-line, data stream, sector shape, logo band), one eased event on every beat, the numbered product steps
-and the motion share to measure (≥ 60 % of frames changing). The profile below says what is on screen;
-the recipe says how it animates, and an edit built from the profile alone was rejected as "parado".
+**Since 2026-12-30 a new B2 follows `video-phonk-continuous.md`** (owner's rule): one continuous world, no
+scene cuts, the object becoming the next shot, the team playing inside the story, and its own script.
+Sections 4.1 and 4.2 below stay as the study of the earlier reels, and `video-phonk-recipe.md` as a source
+of effects and of the motion measurement.
 
 ### 4.1 Analyse before producing — every time
 
@@ -122,7 +122,8 @@ await __reel.sheet(0.25, 8.25, 0.5, 8)  -> contact sheet; screenshot it; __reel.
 | Cuts | the big scene changes sit on attacks | all 9 scene changes on attacks, within a 24 ms spread; the biggest change on the drop |
 | Motion | continuous; the only hold is the end card | continuous; no holds |
 
-**Structure — "+1 CLIENTE SATISFEITO"**, as proportions of a ~19 s piece:
+**Structure of the earlier reels** (history; a new video uses the script in `video-phonk-continuous.md`,
+section 3):
 
 1. **Hook, 0–3 s** — "+1" → "CLIENTE" → "SATISFEITO", word by word, entering with blur or a white flash;
    one accent colour on "+1" or on "SATISFEITO"; a small seal ("✓ ORÇAMENTO APROVADO"); the client's name
@@ -170,12 +171,11 @@ and glitch stay out unless the brief asks.
 - [ ] Type confirmed (B1 or B2) and intensity chosen
 - [ ] B2: both references (and any newer post of the series) analysed with `tools/reel-analysis.js`;
       findings in `docs/REFERENCIAS.md`
-- [ ] Every scene change on a beat; the biggest change on the drop
-- [ ] The recipe followed (`video-phonk-recipe.md`): blooms and blur dissolves between blocks, one event
-      per beat, motion share ≥ 60 % measured
-- [ ] No "image + auto zoom"; no effect on every beat; two or three transition families
+- [ ] Every change on a beat; the biggest change on the drop
+- [ ] B2: `video-phonk-continuous.md` followed: stage and hero object chosen, script of section 3 approved
+      as a storyboard, no scene cuts, the team inside the story, motion share ≥ 80 % measured
+- [ ] No "image + auto zoom"; two or three transition families
 - [ ] At most three flashes in any second
-- [ ] B2: the eight blocks present, in the new client's material and sector
 - [ ] The WhatsApp number confirmed with the user
 - [ ] The final card with music, never silent
 - [ ] Angatu mark as answered in G5

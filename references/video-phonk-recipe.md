@@ -6,6 +6,9 @@
 > motion thesis of any Angatu edit.** The brief is `video-briefing.md`; the clock is `video-plan.md`;
 > the loop is `video-review.md`.
 >
+> **A new B2 follows `video-phonk-continuous.md` since 2026-12-30.** This file stays for its effects, its
+> motion measurement, and for an edit the owner asks to be like the earlier reels.
+>
 > Why this file exists: an edit built from the written profile alone (hard cuts, a phone
 > mockup sliding, a camera punch on the beat) was rejected by the owner as "parado" and "uma porcaria".
 > The written profile said *what* is on screen; this file says *how it moves*.

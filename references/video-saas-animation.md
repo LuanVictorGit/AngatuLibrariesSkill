@@ -19,7 +19,8 @@
 | Use saas-animation | Stay in Remotion (`video-motion.md`) |
 |---|---|
 | A product / SaaS / app / brand ad where the look is "UI in 3D space", morph transitions, one camera | A long narrated tutorial, a screen capture walked through word by word |
-| The Angatu institutional piece ("por que um sistema personalizado") | PHONK edits and the "+1 cliente" reel (`video-phonk*.md`) |
+| The Angatu institutional piece ("por que um sistema personalizado") | A B1 PHONK edit, or a B2 asked to look like the earlier reels (`video-phonk*.md`) |
+| **Every new-client edit, B2** (`video-phonk-continuous.md`, owner's rule of 2026-12-30) | — |
 | A logo animation, a product launch, a 3D product shot | Anything that leans on `@remotion/*` packages already tested here |
 
 When in doubt, ask in G5: *"Quer no estilo motion SaaS (câmera contínua, interface flutuando em 3D) ou no
