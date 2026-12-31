@@ -60,7 +60,7 @@ R18 source legível, build protege, dist publica · R19 ofuscação restrita ao 
 visto rodando antes de ser entregue · R22 o cliente é hostil: presuma um proxy interceptando ·
 R23 cookie HttpOnly, token fora da URL, autorização em toda rota · R24 rota WS confere a sessão
 dentro dela · R25 nunca usar cache sem pedido · R26 pagamento e IA pela API do AngatuCRM ·
-R27 rota pública sensível protegida pelo antibot da biblioteca (`AntiBot.require`), com cota quando envia SMS ou custa dinheiro, e em todo formulário protegido a caixa de "não sou um robô" aparece antes do envio, no design do projeto; nada de Turnstile em projeto novo · R28 perguntar a estratégia de
+R27 rota pública sensível sempre protegida pelo antibot da biblioteca (`AntiBot.require`), aplicado sem perguntar, com cota quando envia SMS ou custa dinheiro, e em todo formulário protegido a caixa de "não sou um robô" aparece antes do envio, no design do projeto; nunca Turnstile, e projeto que ainda o usa é migrado sem perguntar quando a tarefa mexe nas rotas ou formulários protegidos · R28 perguntar a estratégia de
 compressão antes de salvar imagem · R29 testar sempre no servidor real e automatizado — serviço em JUnit, rota no AngatuLib em processo, e JAR na JVM antes de entregar, nunca contêiner local · R30 mídia e texto de
 apresentação protegidos de cópia casual, por elemento e nunca na página inteira — telefone, endereço,
 PIX, código de pedido e campo de formulário continuam copiáveis — em **aplicativo**, e só depois de perguntar (G7, toda vez), as telas do app fecham zoom, seleção, cópia e salvar imagem, deixando livre o que se digita e o que a pessoa precisa levar · R32 código morto e arquivo órfão são
@@ -115,7 +115,7 @@ atribuição**, inclusive a que o próprio ambiente injeta sozinho. Conferir ant
 
 ### Decisões registradas deste projeto
 - Compressão de imagem (G2): _(a definir)_
-- Antibot (G4): _(a definir)_
+- Antibot (R27): _(rotas protegidas e cotas, registradas pelo agente sem perguntar)_
 - Proteção de conteúdo (R30): _(a definir)_
 - App sem zoom e sem cópia (G7, só em aplicativo): _(perguntar antes toda vez)_
 - Limpeza inicial (R32): _(a definir)_

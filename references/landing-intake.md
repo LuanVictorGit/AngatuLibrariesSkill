@@ -84,7 +84,7 @@ A static landing is not a lesser landing. It has fewer moving parts, not a lower
    (`landing-copy.md` — vocabulary comes from them).
 2. **Authorisations.** Any real photo or video needs confirmed permission to use, recorded in
    `CLAUDE.md` (`landing-motion.md`).
-3. **Gates.** G4 (anti-bot) if there are forms; G2 if images will be stored.
+3. **Gates.** Forms get the anti-bot unasked (R27); ask G2 if images will be stored.
 4. **Design pipeline.** `paint.md`, phases 1 to 3 — brainstorm, theses, the MASTER system. Validate the
    theses with the client before building.
 5. **Structure from the business**, never the default `hero → 3 cards → numbers → testimonials → FAQ`.

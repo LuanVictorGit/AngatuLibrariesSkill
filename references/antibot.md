@@ -1,8 +1,8 @@
 # Anti-bot — the protection built into AngatuLibraries
 
 > Covers R27 and gate **G4**. The anti-bot ships in the library (`br.com.angatusistemas.lib.antibot`):
-> no external service, no keys, no third-party script. It replaces Cloudflare Turnstile in new work.
-> A project that already uses Turnstile keeps working and is only migrated when the owner asks.
+> no external service, no keys, no third-party script. It replaces Cloudflare Turnstile, in new work
+> and in existing projects (section 8).
 
 ---
 
@@ -12,9 +12,15 @@ Every **public route that costs something or can be abused** is protected: sendi
 code, password or magic-link sending, sign-in, sign-up, contact and quote forms, an unauthenticated
 call that spends money (AI, payment link). Authenticated routes that cost nothing stay out.
 
-**G4 — ask before writing the route:** *"Which routes does the anti-bot protect, and what are the
-limits per destination and in total?"* The quota numbers are the owner's, like prices: never invented.
-Record the answer in `CLAUDE.md`.
+**G4 — applied, never asked** (owner's rule, 2026-12-30). Every route above gets the anti-bot without
+a question. The agent sets the quotas from the defaults below, records routes and quotas in
+`CLAUDE.md` and states them when it reports the task; the owner changes a number whenever he wants.
+
+| Route | Policy | Default quota |
+|---|---|---|
+| Code, password or magic-link sending (SMS, e-mail) | `sensitive()` | `perSubject(1, Duration.ofMinutes(5))` |
+| Unauthenticated call that spends money (AI, payment link) | `sensitive()` | `perSubject(5, Duration.ofHours(1))` |
+| Sign-in, sign-up, contact and quote forms | `sensitive()` | none |
 
 A route that sends from a real phone number (R36, an SMS gateway on a phone's SIM) **always** carries
 a per-destination quota. No daily limit by default (owner's decision, 17/12/2026); a total cap,
@@ -141,8 +147,8 @@ last call and the one after it; and the page at both widths. A route test solves
 
 ## 8. Legacy: a project already on Turnstile
 
-Leave it working. Keep `TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY` in the environment, the backend
-`siteverify` check failing closed, `challenges.cloudflare.com` allowed in `script-src` and
-`frame-src`, and Cloudflare's notice on the privacy page. Never add Turnstile to new work; migrate
-only when asked, replacing the widget, the server check, the CSP entries and the privacy notice in
-one commit.
+Migrate it, without asking, when the task touches its protected routes or forms: replace the widget,
+the server check, the CSP entries (`challenges.cloudflare.com`) and the privacy notice in one commit,
+and report the migration. It is not an unrequested sweep of other projects, and it never triggers a
+deploy. Until the migrated version is deployed, keep `TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY` in
+the environment, so the version still running keeps its check. Never add Turnstile anywhere.
