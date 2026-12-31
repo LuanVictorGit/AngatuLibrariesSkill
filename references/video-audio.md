@@ -5,11 +5,12 @@
 > said by the agent. The plan that places the sound is `video-plan.md`; the loop that checks it is
 > `video-review.md`.
 >
-> **R47 governs every sound in this file.** Music, effects, ambience and a generated voice are produced in
-> **Mirli** and every file, generated or sent by the user, is verified by the **audio-analyzer MCP**
-> before it is placed (`audio-mirli.md`). The tools below measure *timing* for the plan; the analyzer
-> measures *quality* (duration, LUFS, true peak, mono safety, consistency between takes). A video whose
-> audio skipped either is not done.
+> **R47 and R51 govern every sound in this file.** Effects come from the angatu-motion-sfx pack, music from
+> the owner's file or the CC0 library on this machine, the voice as the owner chose it for this video
+> (`video-voice.md`), and **Mirli** only when the owner asks for it by name. Every file, whatever its
+> source, is verified by the **audio-analyzer MCP** before it is placed (`audio-mirli.md`). The tools below
+> measure *timing* for the plan; the analyzer measures *quality* (duration, LUFS, true peak, mono safety,
+> consistency between takes). A video whose audio skipped either is not done.
 
 ---
 
@@ -31,15 +32,15 @@ never silent (one of the reference reels ends in 3.7 s of silence; do not copy t
 
 ---
 
-## 2. The music — produced in Mirli, then `tools/analyze-music.py`
+## 2. The music — the owner's file or the CC0 library, then `tools/analyze-music.py`
 
-Where it comes from: a track the user sends (used as it comes), or **produced in Mirli** (R47) —
-`soundbox.generate` with `audiocpp-ace-step` (MIT) by default, the brief's genre, instruments and BPM in
-the prompt, `lyrics: "[instrumental]"` for a bed without voice, 2–4 takes. A Stable Audio or MiniMax
-model is used only after the owner accepted its licence. Every take is checked with the audio-analyzer
-(`audio_info` for the length — Mirli trims trailing silence, so a model that ends early yields a short
-file; `compare` between takes; `rhythm_analysis` for the tempo) and the chosen one is copied to
-`public/music/` as WAV 48 kHz stereo. Then:
+Where it comes from: a track the user sends (used as it comes), or one from the CC0 library already on this
+machine (`~/Videos/Angatu/`, listed in its `CLAUDE.md`), never downloaded unasked. **Mirli only when the
+owner asks for it by name** (R47): then `soundbox.generate` with `audiocpp-ace-step` (MIT) by default, the
+brief's genre, instruments and BPM in the prompt, `lyrics: "[instrumental]"` for a bed without voice, 2–4
+takes; a Stable Audio or MiniMax model only after the owner accepted its licence, and `audio_info` for the
+length, since Mirli trims trailing silence. The chosen track is checked with the audio-analyzer
+(`rhythm_analysis` for the tempo) and copied to `public/music/` as WAV 48 kHz stereo. Then:
 
 ```bash
 python -X utf8 tools/analyze-music.py public/music/<track>.mp3 --fps 30
@@ -69,17 +70,13 @@ Placing it: `trimBefore` (frames) starts the music at a chosen section; the vide
 
 ---
 
-## 3. The voice — a recorded file, or generated in Mirli
+## 3. The voice — a recorded file, or generated with the voice asked
 
 G5 asks every time (`video-briefing.md`, 3a): **gerar a voz do zero**, **enviar a voz gravada** or
-**sem narração**. A recorded file the user points to is used as it comes. A generated one is **produced
-in Mirli** (R47): `soundbox.speak` or the story tools, with a Portuguese-capable TTS model from Mirli's
-catalogue, or a clone of a reference clip the owner provides — the `soundbox-voice-story` skill carries
-the craft. The house voice is kept: once the owner approves a Mirli voice, it is saved in Mirli's Voice
-Lab and reused for every video, never switched per video. OpenRouter with the voice Leda
-(`video-voice.md`, the R26 exception) is used **only when the owner names it in the briefing**, since it is
-a paid service and R47 prefers the local one. Either way the file lands in `public/voice/`, passes the
-audio-analyzer, and is timed the same way:
+**sem narração**. A recorded file the user points to is used as it comes. For a generated one the owner
+chooses the voice in that video, among the options of `video-voice.md` (OpenRouter is the R26 exception;
+Mirli when the owner picks it, with the `soundbox-voice-story` skill for the craft). Either way the file
+lands in `public/voice/`, passes the audio-analyzer, and is timed the same way:
 
 ```bash
 python -X utf8 tools/transcribe.py public/voice/<narration>.wav --model small
@@ -104,7 +101,8 @@ Every effect of a motion video comes from the owner's pack **angatu-motion-sfx**
 `motion-sfx-pack.md`), imported from its private repository when missing: the cue sheet of the plan is the
 inventory, `catalogo.md` gives each event family a role, the chosen files are measured with the
 audio-analyzer (`compare` inside a family, so the variants sit within ±2 LU), then copied to `public/sfx/`
-with the family prefix and converted to WAV 48 kHz stereo. Mirli only for a role the pack cannot fill.
+with the family prefix and converted to WAV 48 kHz stereo. A role the pack cannot fill is a question to
+the owner, never a silent substitute.
 
 The brief's map, as the default:
 

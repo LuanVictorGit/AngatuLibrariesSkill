@@ -201,7 +201,7 @@ Never loop in silence, and never lower a target to make an item pass.
 - [ ] Os efeitos sonoros estão sincronizados (carimbo do barramento = eventos atuais)?
 
 **Áudio (R47)**
-- [ ] Toda música, efeito e voz gerada saiu do Mirli (ou é arquivo enviado pelo usuário), com modelo, seed e licença em `docs/LICENCAS.md`?
+- [ ] Efeitos todos do angatu-motion-sfx (R51), música do arquivo do dono ou da biblioteca CC0, voz conforme a escolha deste vídeo (`video-voice.md`), Mirli só se pedido, e cada arquivo com origem em `docs/LICENCAS.md`?
 - [ ] Cada arquivo passou pelo audio-analyzer (duração, sem clipe, compatível em mono, família consistente) e o master final foi medido de novo (−14 LUFS, pico real ≤ −1 dBTP)?
 
 **Imagem**

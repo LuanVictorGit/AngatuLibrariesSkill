@@ -74,7 +74,7 @@ filtro · R36 WhatsApp sempre pelo **AngatuWhatsappSDK**
 (<https://github.com/LuanVictorGit/AngatuWhatsappSDK>), nunca Baileys direto, `whatsapp-web.js`
 nem navegador headless — e o repositório é lido antes de escrever código · R37 vídeo que não é
 hero de landing nasce do zero, em pasta própria que fica, com briefing (G5) que pesquisa a URL do
-cliente e pergunta marca da Angatu, narração (gerada via OpenRouter, gravada ou nenhuma) e roteiro (agente ou usuário),
+cliente e pergunta marca da Angatu, narração (gerada, com a voz perguntada em cada vídeo, gravada ou nenhuma) e roteiro (agente ou usuário),
 estúdio do Remotion mais novo aberto ao vivo e a revisão feita nele (render completo só na entrega), plano aprovado antes da primeira cena, imagens reais sempre do Pinterest e nenhum quadro vazio (sempre foto, interface ou arte na tela); só fica pronto depois de assistido e ouvido no ciclo de revisão, nunca porque compilou ou renderizou uma vez ·
 R41 orçamento sai do template da skill (`tools/proposal/`), com G6 antes: preço, prazo e contrato vêm do
 dono e nunca são inventados, a capa é só texto, cada página mostra uma ideia com mockup e foto real, e só

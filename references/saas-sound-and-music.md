@@ -2,6 +2,11 @@
 
 Do sound **after** the picture is approved. Visual changes move every beat.
 
+> **On Angatu work these win over anything below:** effects only from the angatu-motion-sfx pack (R51), no
+> synthesised kit; every visual event has its sound, typing on screen included; the voice is asked in every
+> video (`video-voice.md`); music is the owner's file or the CC0 library on this machine (R47). The
+> ElevenLabs connector and Suno sections below are for work outside Angatu.
+
 ## Sound design — `scripts/mix.py`
 1. **Sync from the page, never by hand.** Give the page a `window.EVENTS` list built from the same timing constants
    that drive the animation (`[{name: 'card.open', t: B.card[0]}, …]`, including derived beats: each flip step, each
@@ -32,7 +37,7 @@ Do sound **after** the picture is approved. Visual changes move every beat.
 Rules that kept it tasteful:
 - Subtle, clean, product-launch UI sound: soft pops, tonal clicks, marimba, airy/granular whooshes, mechanical clicks.
 - **Whooshes only for movement** (a camera move, a slide). A cut or shape-morph gets a pop, tick or soft hit, not a whoosh.
-- No dings or bells, no typing sounds, no hums. Don't repeat one sample identically: vary pitch and level.
+- No dings or bells, no hums; typing shown on screen gets a soft tap per letter (R51). Don't repeat one sample identically: vary pitch and level.
 - Map sounds to meaning: a logo's pieces landing = tonal clicks; a card opening = slide-appear; an app shrinking into its
   icon = mechanical suction; audio pulses = soft low drum hits; the final reveal = a riser ending on it plus a swell and a
   low hit.

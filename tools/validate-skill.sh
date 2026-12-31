@@ -620,13 +620,14 @@ exige "$VA" 'recorded file' 'video-audio.md aceita a narracao gravada' \
             'video-audio.md sem o caminho da narracao gravada'
 exige "$VA" 'R26' 'video-audio.md reconcilia voz sintetica com R26' \
             'video-audio.md deixa gerar voz por fora do AngatuCRM'
-exige "$VA" 'Leda' 'video-audio.md usa so a voz da casa' \
-            'video-audio.md sem a Leda -- cada video sai com uma voz diferente'
-exige "$VV" 'gemini-3\.8-flash-lite-tts' 'video-voice.md fixa o modelo de voz' 'video-voice.md sem o modelo de voz'
+exige "$VA" 'video-voice' 'video-audio.md remete a escolha da voz' \
+            'video-audio.md escolhe voz por conta propria'
+exige "$VV" 'no default voice' 'video-voice.md manda perguntar a voz em cada video' \
+            'video-voice.md voltou a fixar uma voz'
 exige "$VV" 'openrouter\.key' 'video-voice.md guarda a chave fora do projeto' \
             'video-voice.md sem lugar fixo para a chave -- ela vai parar no projeto'
 exige "$VV" 'R26' 'video-voice.md explica a excecao a R26' 'video-voice.md sem a excecao a R26'
-exige tools/video/tts.py 'VOICE = "Leda"' 'tts.py fixa a voz Leda' 'tts.py sem a voz fixa'
+exige tools/video/tts.py '"--voice", required=True' 'tts.py exige a voz escolhida' 'tts.py voltou a ter voz padrao'
 exige "$VB" 'sem narra' 'video-briefing.md pergunta pela narracao' \
             'video-briefing.md nao pergunta se o video tem narracao'
 exige "$VB" 'roteiro pronto' 'video-briefing.md pergunta quem faz o roteiro' \

@@ -80,7 +80,7 @@ public final class CrmChat {
 }
 ```
 
-Send `GsonAPI.get().toJson(new ChatRequest("openai/gpt-4o-mini", messages, 400))` through `Request` —
+Send `GsonAPI.get().toJson(new ChatRequest(modelId, messages, 400))` through `Request` —
 the model is an OpenRouter id enabled on the CRM — and read the answer with
 `GsonAPI.get().fromJson(response.getBody(), ChatResponse.class)`. `@SerializedName` keeps the wire's
 snake_case while the Java names stay camelCase (R12); confirm the fields against the CRM page before
@@ -91,7 +91,7 @@ For **Claude Code**, two variables and it starts spending against the CRM ceilin
 ```bash
 export ANTHROPIC_BASE_URL="https://crm.angatusistemas.com.br/api/v1/ai/anthropic"
 export ANTHROPIC_AUTH_TOKEN="<token do CRM>"
-export ANTHROPIC_MODEL="anthropic/claude-3.5-sonnet"
+export ANTHROPIC_MODEL="<id de GET /api/v1/ai/models>"
 ```
 
 **Three things that change the integrating code:**
@@ -103,9 +103,9 @@ export ANTHROPIC_MODEL="anthropic/claude-3.5-sonnet"
 3. `429` is a **money** limit, not a traffic one: respect `Retry-After` and **do not retry in a loop**.
    Every attempt generates text and costs again.
 
-`model` is always an **OpenRouter** id (`openai/gpt-4o-mini`, `anthropic/claude-3.5-sonnet`) in all
-three formats, and it must be enabled in the CRM. There is no alias translation —
-`GET /api/v1/ai/models` lists the valid ones.
+`model` is always an **OpenRouter** id (`provider/model`) in all three formats, and it must be enabled
+in the CRM. There is no alias translation — `GET /api/v1/ai/models` lists the valid ones, so read it
+instead of copying an id from a document.
 
 ## 4. Money — what the project calls
 

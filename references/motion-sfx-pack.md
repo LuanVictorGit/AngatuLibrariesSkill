@@ -40,8 +40,8 @@ Collaborators are added on the private repository by the owner's request only.
 5. Measure: every cue lands on its event (`mix.py` sync report), the effect stem in the audio-analyzer
    (no clipping, no dead gaps, centre and flatness reasonable), and a per-hit check that repeated sounds
    (letters, keys) all sound — no silent or noise-only slice.
-6. A role the pack cannot fill (a sound that really does not exist in it) is the one case for a Mirli take;
-   say which and why in the review.
+6. A role the pack cannot fill (a sound that really does not exist in it) is a question to the owner: say
+   which and why. Mirli or any other source only when he asks for it.
 
 ## 3a. Every visual effect has its sound (owner's rule, 2026-12-05)
 

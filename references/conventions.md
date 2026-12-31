@@ -39,8 +39,9 @@ governs every message.
 ### 1.1 The agent hierarchy is installed (R1)
 
 The standard is enforced by the global agent hierarchy: the repository `LuanVictorGit/claude-hierarchy`
-holds the global `CLAUDE.md`, the architect, evaluator and researcher agents and the two hooks, and
-keeps them in step with `~/.claude`. It is mandatory in every Angatu project, so **right after the
+holds the files its `manifest.txt` lists — the global `CLAUDE.md`, the agents and the hooks — and
+keeps them in step with `~/.claude`. The sync, the installation and every other session-start step of
+this skill belong to the main session: a subagent that loads the skill skips them. It is mandatory in every Angatu project, so **right after the
 skill sync the session checks it and installs it when missing, without asking.** Windows, PowerShell:
 
 ```powershell

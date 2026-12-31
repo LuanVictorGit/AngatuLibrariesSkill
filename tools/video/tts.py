@@ -2,8 +2,8 @@
 """
 Generated narration for Angatu videos, through OpenRouter.
 
-Model google/gemini-3.8-flash-lite-tts, always with the voice Leda -- the fixed house
-voice, never switched per video. See references/video-voice.md.
+There is no default voice: the owner is asked in every video, and the answer is passed
+as --model and --voice. See references/video-voice.md.
 
 Commands:
 
@@ -17,7 +17,7 @@ Commands:
 
   dialogue  Two (or more) people talking. The script has one line per turn,
          "A: texto" / "B: texto"; each speaker letter maps to a voice with
-         --voice A=Sulafat --voice B=Puck. One take per line (kept in
+         --voice A=Laomedeia --voice B=Puck. One take per line (kept in
          <out>_takes/), joined with --gap seconds of silence, plus
          <out>.timeline.json with every line's speaker, text, start and end --
          the page's beat block is filled from it. Only when the owner asks for
@@ -27,11 +27,12 @@ Commands:
 
 Usage:
   python tools/tts.py key
-  python tools/tts.py speak docs/narracao.txt public/voice/narracao.wav
-  python tools/tts.py dialogue docs/dialogo.txt audio/dialogo.wav --voice A=Sulafat --voice B=Puck \
+  python tools/tts.py speak docs/narracao.txt public/voice/narracao.wav --model MODEL --voice VOICE \
+         [--style "upbeat radio ad"] [--format mp3]
+  python tools/tts.py dialogue docs/dialogo.txt audio/dialogo.wav --voice A=Laomedeia --voice B=Puck \
          [--model google/gemini-3.8-flash-tts] [--gap 0.25]
 
-Status: follows OpenRouter's /audio/speech API, not yet run on this workstation.
+Status: follows OpenRouter's /audio/speech API.
 
 @author Angatu Sistemas
 """
@@ -51,8 +52,6 @@ from pathlib import Path
 
 KEY_FILE = Path.home() / ".angatu" / "openrouter.key"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/audio/speech"
-MODEL = "google/gemini-3.8-flash-lite-tts"
-VOICE = "Leda"  # the fixed house voice; never switched per video
 GAP_SECONDS = 0.35
 
 
@@ -93,12 +92,12 @@ def load_key() -> str:
     return key
 
 
-def take(key: str, text: str, target: Path, model: str = MODEL, voice: str = VOICE) -> None:
+def take(key: str, text: str, target: Path, model: str, voice: str, fmt: str = "wav") -> None:
     body = json.dumps({
         "model": model,
         "input": text,
         "voice": voice,
-        "response_format": "wav",  # the Gemini TTS provider serves only pcm and wav
+        "response_format": fmt,  # FFmpeg reads the takes by content, whatever their extension
     }).encode("utf-8")
     request = urllib.request.Request(
         OPENROUTER_URL, data=body, method="POST",
@@ -112,20 +111,20 @@ def take(key: str, text: str, target: Path, model: str = MODEL, voice: str = VOI
         sys.exit(f"OpenRouter {error.code}: {detail}")  # 401 key, 402 credits, 429 rate
 
 
-def speak(script: Path, out: Path) -> None:
+def speak(script: Path, out: Path, model: str, voice: str, style: str = "", fmt: str = "wav") -> None:
     if not shutil.which("ffmpeg"):
         sys.exit("ffmpeg not found (video-production.md, preflight).")
     paragraphs = read_paragraphs(script)
     key = load_key()
     out.parent.mkdir(parents=True, exist_ok=True)
-    print(f"{MODEL} · {VOICE} · {len(paragraphs)} paragraphs, {sum(map(len, paragraphs))} characters")
+    print(f"{model} · {voice} · {len(paragraphs)} paragraphs, {sum(map(len, paragraphs))} characters")
 
     with tempfile.TemporaryDirectory() as tmp:
         takes = []
         for index, paragraph in enumerate(paragraphs, start=1):
             print(f"paragraph {index}/{len(paragraphs)}", flush=True)
             path = Path(tmp) / f"p{index:03d}.wav"
-            take(key, paragraph, path)
+            take(key, (f"[{style}] " if style else "") + paragraph, path, model=model, voice=voice, fmt=fmt)
             takes.append(path)
 
         inputs: list[str] = []
@@ -198,16 +197,20 @@ def dialogue(script: Path, out: Path, voices: dict[str, str], model: str, gap: f
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Generated narration (OpenRouter, Gemini TTS, voice Leda).")
+    ap = argparse.ArgumentParser(description="Generated narration through OpenRouter.")
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("key", help="save the user's OpenRouter API key for every later video")
     sp = sub.add_parser("speak", help="narrate a text file")
     sp.add_argument("script", type=Path, help="plain text, one paragraph per blank-line block")
     sp.add_argument("out", type=Path, help="output WAV, usually public/voice/narracao.wav")
+    sp.add_argument("--model", required=True, help="the model the owner chose for this video")
+    sp.add_argument("--voice", required=True, help="the voice the owner chose for this video")
+    sp.add_argument("--style", default="", help="short direction placed in brackets before each paragraph")
+    sp.add_argument("--format", default="wav", choices=["wav", "mp3"], help="audio format asked from the provider")
     dp = sub.add_parser("dialogue", help="two people talking, one take per line")
     dp.add_argument("script", type=Path, help='one line per turn: "A: texto"')
     dp.add_argument("out", type=Path, help="output WAV")
-    dp.add_argument("--voice", action="append", required=True, help="SPEAKER=VoiceName, e.g. A=Sulafat")
+    dp.add_argument("--voice", action="append", required=True, help="SPEAKER=VoiceName, e.g. A=Laomedeia")
     dp.add_argument("--model", default="google/gemini-3.8-flash-tts")
     dp.add_argument("--gap", type=float, default=0.25)
     dp.add_argument("--style", action="append", default=[], help='SPEAKER="direção em linguagem natural" (Gemini TTS segue e não lê em voz alta)')
@@ -220,7 +223,7 @@ def main() -> None:
         styles = dict(v.split("=", 1) for v in args.style)
         dialogue(args.script, args.out, voices, args.model, args.gap, styles)
     else:
-        speak(args.script, args.out)
+        speak(args.script, args.out, args.model, args.voice, args.style, args.format)
 
 
 if __name__ == "__main__":

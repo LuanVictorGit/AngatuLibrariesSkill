@@ -78,14 +78,12 @@ If B:
 Right after the type, and **before any plan or scene**, two questions, each in its own message, because
 each answer changes what is asked next:
 
-> **"Esse vídeo precisa de narração? (1) eu gero a voz do zero no Mirli, aqui no computador ·
+> **"Esse vídeo precisa de narração? (1) eu gero a voz do zero ·
 > (2) você me envia a narração já gravada · (3) não precisa de narração"**
 
-- **1** → produced in **Mirli** (R47, `audio-mirli.md`, `video-audio.md` section 3): the house voice
-  saved in Mirli's Voice Lab, or, the first time, two or three Portuguese voices from its catalogue for
-  the owner to choose by ear. The script must be approved before the voice, the take passes the
-  audio-analyzer, and the user hears it at the first draft. OpenRouter with the voice Leda
-  (`video-voice.md`) only if the owner asks for it by name — it is paid, and R47 prefers the local one.
+- **1** → ask which voice, in every video: the options and their cost are in `video-voice.md`, section 1.
+  No take before the answer. The script must be approved before the voice, the take passes the
+  audio-analyzer, and the user hears it at the first draft.
 - **2** → "Onde está o arquivo?" — the work waits for it (R37 rule 8).
 - **3** → the music or the silence drives the time axis; a type A video without narration is confirmed,
   not assumed.
@@ -96,7 +94,7 @@ Suggest by type: A → 1; B1 and B2 → 3.
 
 - **1** → the agent writes `docs/ROTEIRO.md` from the brief and the URL research (`landing-copy.md`:
   plain words, the client's own vocabulary, PT-BR reviewed — R16), shows it, and nothing else proceeds
-  until the user approves it. With a generated voice, the approved script is also what Leda reads.
+  until the user approves it. With a generated voice, the approved script is also what the chosen voice reads.
 - **2** → the user's script is copied to `docs/ROTEIRO.md` as sent; spelling and order are theirs. A
   typo or a claim the URL contradicts is pointed out, never silently fixed.
 
@@ -143,14 +141,14 @@ Ask in PT-BR, as one numbered list, each with the suggested default in brackets:
 ## 6. Questions by type
 
 **A — narrado**
-- Narração e roteiro já decididos na seção 3a (gerada pelo OpenRouter, gravada, ou sem narração)
+- Narração e roteiro já decididos na seção 3a (gerada com a voz escolhida, gravada, ou sem narração)
 - O roteiro aprovado, com a grafia exata (é dele que vem o texto da tela)
-- A trilha de fundo: um arquivo seu (onde está e qual a licença) ou produzida no Mirli (R47) — gênero, instrumentos, andamento
+- A trilha de fundo: um arquivo seu (onde está e qual a licença) ou uma da biblioteca CC0 desta máquina — gênero, instrumentos, andamento
 - Imagens e vídeos disponíveis; cenas obrigatórias
 - Legenda embutida [sim — rede social toca sem som]
 
 **B1 — PHONK normal**
-- A música: um arquivo seu (onde está e qual trecho) ou produzida no Mirli (R47) — gênero, andamento, energia
+- A música: um arquivo seu (onde está e qual trecho) ou uma da biblioteca CC0 desta máquina — gênero, andamento, energia
 - Imagens e vídeos disponíveis; tema; personagem ou produto
 - Estilo visual; intensidade [1 limpa · 2 média · 3 agressiva]
 - Duração; formato; referências; texto, se houver
@@ -160,7 +158,7 @@ Ask in PT-BR, as one numbered list, each with the suggested default in brackets:
 - Como era antes (o processo antigo do cliente: à mão, planilha, papel — é o bloco "problema")
 - Telas reais (capturas da URL ou do sistema, com dado fictício)
 - Equipe a creditar: nome, função e foto com permissão (`_marca/` na raiz do estúdio)
-- A música: um arquivo seu (e a licença) ou produzida no Mirli (R47)
+- A música: um arquivo seu (e a licença) ou uma da biblioteca CC0 desta máquina
 - O WhatsApp do CTA — confirmar
 - Duração [~19 s, como as referências]
 
@@ -212,12 +210,17 @@ with permission recorded there.
 **Nothing is downloaded unasked.** One batch list per request — file, URL, licence, size — and a clear
 yes before anything is fetched.
 
-**Sound effects, music and generated voices are produced in Mirli (R47)**, not downloaded: the only
-downloads audio needs are Mirli's model weights, each one announced with its size and licence, and a
-licence marked `conditional` or `no` is accepted by the owner, never by the agent (`audio-mirli.md`,
-section 2). A third-party sound file enters a video only when the user sends it; it is still verified by
-the audio-analyzer, and when it came from Openverse its licence is confirmed by id — `GET
-https://api.openverse.org/v1/audio/<id>/` returns licence, creator and source page, no key needed.
+**Sound needs no download of its own:** effects come from the angatu-motion-sfx pack (R51) and music from
+the owner's file or the CC0 library on this machine. When the owner asks for Mirli, its model weights are
+announced with size and licence, and a licence marked `conditional` or `no` is accepted by the owner,
+never by the agent (`audio-mirli.md`, section 2). Any other third-party sound file enters a video only when
+the user sends it; it is still verified by the audio-analyzer, and when it came from Openverse its licence
+is confirmed by id — `GET https://api.openverse.org/v1/audio/<id>/` returns licence, creator and source
+page, no key needed.
+
+**Pinterest photos** (`video-saas-animation.md`, section 7) go in the final piece (owner's decision,
+2026-12-30). They are listed in the batch like any download, with the pin URL as source and the licence
+written as unknown.
 
 Forbidden: ripping music or video from a platform; non-commercial (NC) licences in commercial work; music
 without a licence for the platform where the video will run — in that case, deliver an extra version
@@ -251,8 +254,8 @@ Data: <aaaa-mm-dd> · Pedido original: "<frase do usuário>"
 
 ## O vídeo
 - Tipo: A | B1 (intensidade n) | B2
-- Narração: gerada no Mirli (modelo ..., voz ...) | gerada no OpenRouter (Leda, pedida pelo dono) | gravada (arquivo ...) | sem narração
-- Trilha e efeitos: produzidos no Mirli (R47), verificados pelo audio-analyzer | trilha enviada pelo usuário (arquivo ...)
+- Narração: gerada (modelo ..., voz ..., escolhida pelo dono em <data>) | gravada (arquivo ...) | sem narração
+- Trilha: arquivo do usuário | biblioteca CC0 (faixa ...) · Efeitos: angatu-motion-sfx (R51) · tudo verificado pelo audio-analyzer
 - Roteiro: planejado pelo agente (aprovado em <data>) | enviado pelo usuário
 - Remotion: <versão> (a mais nova em <data>)
 - Plataforma: ... · Formato: ... · Duração: ...

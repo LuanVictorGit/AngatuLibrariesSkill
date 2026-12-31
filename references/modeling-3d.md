@@ -9,6 +9,8 @@
 
 ## 1. Autonomy — install what is missing, without asking
 
+Who talks to the owner and who builds: `video-production.md`, section 2.
+
 The owner authorised it (2026-11-30): **if a tool the modelling needs is missing, the agent installs
 it on its own** — Python packages, the Hunyuan3D repository and weights, VS 2022 Build Tools, the CUDA
 compiler, Instant Meshes, Blender, Blender add-ons. No question first, no "document it for later".
@@ -19,7 +21,8 @@ Still true: downloads come only from the official source (GitHub release of the 
 user's own files are never deleted (R46 covers only what the agent made).
 
 **Hunyuan3D 2.1 is the engine.** TripoSR is retired — if `~/tools/TripoSR` or
-`~/.cache/huggingface/hub/models--stabilityai--TripoSR` exist, they are deleted. Mixamo and AccuRIG
+`~/.cache/huggingface/hub/models--stabilityai--TripoSR` exist, say so and delete them only with the
+owner's yes (R46: what was already there is never removed unasked). Mixamo and AccuRIG
 need the user's own accounts (Adobe, Reallusion): the agent does not log in; it rigs in Blender and
 always delivers `modelo_sem_rig_para_mixamo.fbx` so the user can upload it there if they want.
 

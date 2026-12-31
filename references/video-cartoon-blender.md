@@ -4,8 +4,8 @@
 > cel-shaded, comic, characters or scenes that look drawn rather than flat UI motion — the animation is
 > made in **Blender** following the **blender-skills** collection
 > (<https://github.com/EL4CTEO/blender-skills>, MIT). Everything else in R37 still holds: G5, the approved
-> plan as data, the Remotion Studio open while it is built, the review loop. Every sound is R47 (Mirli +
-> audio-analyzer).
+> plan as data, the Remotion Studio open while it is built, the review loop. Sound follows R47 and R51 and
+> passes the audio-analyzer.
 
 ---
 
@@ -24,7 +24,7 @@ A mixed video is split per shot in the plan: each scene in `docs/PLANO.md` names
 
 - **Blender 5.2 LTS or newer** (5.3 recommended by the collection). On this workstation:
   `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` (5.2.1 LTS). Missing → install it from
-  blender.org with the user's OK.
+  blender.org without asking (R48).
 - **The skills**, installed into `~/.claude/skills` (28 `blender-*` folders):
 
   ```powershell

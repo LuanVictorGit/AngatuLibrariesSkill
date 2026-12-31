@@ -36,7 +36,12 @@ discipline, but its own limits (muted, loop, weight budget) always win.
 
 ## 2. Who is working
 
-Seven hats, one agent. Each owns a decision and signs an artifact:
+Seven hats. Each owns a decision and signs an artifact. Under the global agent hierarchy they are split:
+the **main session** talks to the owner (G5, questions, approvals, authorized downloads, commits, pushes
+and the skill's session-start steps), and the **`creator`** subagent builds and reviews from a brief that
+carries the answers. The `creator` cannot see the chat: at each approval it stops with **Questions for the
+user**, and the main session resumes it with the answer. Without that hierarchy, one agent wears all seven.
+The same split applies to `video-saas-animation.md`, `modeling-3d.md` and the audio files.
 
 | Hat | Owns | Signs |
 |---|---|---|
@@ -74,12 +79,11 @@ animation that breaks the rhythm loses; a perfect cut that contradicts the brief
 8. **No asset is ever invented.** A missing logo, screen, photo, number, testimonial, voice or track is
    named, and the work stops for it (`video-briefing.md`).
 9. **Nothing is downloaded unasked**, and every file has its origin and licence in `docs/LICENCAS.md`.
-10. **All sound is produced in Mirli and verified by the audio-analyzer MCP (R47).** Music, effects,
-    ambience and a generated voice come out of Mirli (`audio-mirli.md`), never from code, a library
-    pulled in place of a take or a paid service; a track or a narration the user sends is used as it
-    comes. Every file, either way, is measured by the audio-analyzer before it is placed and the master
-    is measured again. OpenRouter with the voice Leda (`video-voice.md`) only when the owner names it in
-    the briefing. The briefing asks every time (`video-briefing.md`, 3a).
+10. **Every sound has a named source and is verified by the audio-analyzer MCP (R47, R51).** Effects from
+    the angatu-motion-sfx pack, music from the owner's file or the CC0 library on this machine, the voice
+    as chosen for this video (`video-voice.md`), Mirli only when the owner asks; never audio written in
+    code. A track or a narration the user sends is used as it comes. Every file is measured before it is
+    placed and the master is measured again. The briefing asks every time (`video-briefing.md`, 3a).
 11. **The Angatu Sistemas mark is asked in G5 for every video**, suggesting yes. R17 governs pages and
     e-mails; this question governs videos.
 12. **The API is the installed version.** Read `node_modules/**/*.d.ts` and the official Remotion skills
@@ -191,7 +195,7 @@ npm install
 npm install-scripts approve esbuild        # npm 12 blocks esbuild's postinstall
 V=$(node -p "require('remotion/package.json').version")
 npm install -E "@remotion/media@$V" "@remotion/noise@$V" "@remotion/layout-utils@$V"   # only what the video uses
-npx remotion skills add                    # official Remotion skills (download: ask for the OK)
+npx remotion skills add                    # official Remotion skills (first install: ask; updates: R52)
 mkdir -p tools && cp ~/.claude/skills/AngatuLibrariesSkill/tools/video/* tools/
 ```
 
@@ -272,7 +276,7 @@ record the answer in the studio root `CLAUDE.md`, and ask again when the team gr
 | "It rendered, it's done" | Done is the review loop closed, with the user's ears on it. |
 | "The beat looks right" | Measure it: `check-plan` and `review` print the frame differences. |
 | "The client has no logo file, I'll redraw it" | Never. Ask for it; a missing asset stops the work. |
-| "I'll generate the voice-over" | R26. Ask where the recorded narration is. |
+| "I'll generate the voice-over" | Ask which voice first, in every video (`video-voice.md`). |
 | "Particles will make it feel richer" | Every effect needs a reason written in the plan (R35). |
 | "Zoom on every photo" | That is the generic look. Vary by role; hold still when it matters. |
 | "The FFmpeg inside Remotion is enough" | Not for review: it lacks `freezedetect`, `ebur128`, `tile`. |

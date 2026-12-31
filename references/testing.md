@@ -191,8 +191,9 @@ has one.
 - **Old dist in production:** the build predates the last source change; check `sourceHash` in
   `dist/.build-info.json`.
 - **`mvn package -DskipTests` skips the test suite** — that flag appears all over this skill for speed,
-  and it is right when you want the artifact. It is wrong as the last command before delivering: run
-  `mvn test` too, or the suite you wrote is decoration (`route-testing.md`).
+  and it is right when you want the artifact. It is wrong as the last command before delivering: finish
+  with `mvn package` without the flag, which runs the suite once, or the suite you wrote is decoration
+  (`route-testing.md`).
 - **The suite takes many minutes:** look for `<reuseForks>false</reuseForks>` in the Surefire
   configuration — one JVM per test class. The whole suite shares one JVM (`route-testing.md` 3).
 - **The suite trips the rate limiter:** it is the real one, so a login test looping 20 times starts

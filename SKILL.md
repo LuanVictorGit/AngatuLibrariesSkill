@@ -71,7 +71,7 @@ user-visible text (R16), commit messages (R3) and the project's own `CLAUDE.md`.
 | **Any video that is not a landing hero — start here** (Remotion, from scratch, reviewed until it matches the plan) | `references/video-production.md` |
 | Writing or refreshing a project's `CLAUDE.md`: the block to copy verbatim (R1) | `references/claude-md-block.md` |
 | **Video tools current (R52) — before the first scene of any video**: inventory, check and update commands, update log, then commit and push of this skill | `references/video-tools.md` |
-| Video: brief and G5, plan and timeline, motion vocabulary, music/voice/SFX sync, generated narration (Mirli; OpenRouter Leda only when the owner asks), PHONK and the Angatu client reel, the review loop | `references/video-briefing.md`, `video-plan.md`, `video-motion.md`, `video-audio.md`, `video-voice.md`, `video-phonk.md`, `video-review.md` |
+| Video: brief and G5, plan and timeline, motion vocabulary, music/voice/SFX sync, generated narration (the voice is asked in every video), PHONK and the Angatu client reel, the review loop | `references/video-briefing.md`, `video-plan.md`, `video-motion.md`, `video-audio.md`, `video-voice.md`, `video-phonk.md`, `video-review.md` |
 | **A short SaaS / app / product / brand motion ad** (UI in 3D space, shots that morph into each other, one continuous camera, storyboard approved before anything is built) — the saas-animation engine | `references/video-saas-animation.md` (+ `references/saas-*.md`, `tools/video/saas-animation/`) |
 | **A motion video animated in a drawing style** (cartoon, desenho, anime, cel shading) — Blender with blender-skills (R48) | `references/video-cartoon-blender.md` |
 | **How an Angatu edit animates** (the "+1 cliente" language: bloom and blur transitions, one eased event per beat, numbered product steps, motion share ≥ 60 %), and studying a reference reel frame by frame | `references/video-phonk-recipe.md` |
@@ -101,11 +101,10 @@ rule says which one wins.
   **And the copy in use is the current one:** every session begins by syncing this skill with its own
   repository (`git pull --ff-only` on `origin/main`), run **without asking** — a stale standard is
   worse than none, and a fast-forward can never discard work. → `references/conventions.md` (section 1)
-  **And the mandatory agent hierarchy is installed:** right after that sync, every session checks the
-  global hierarchy (repository `LuanVictorGit/claude-hierarchy`: `CLAUDE.md`, the architect, evaluator
-  and researcher agents and the two hooks) and **installs it when it is missing**, without asking. The
-  work does not start on a machine where it is missing and cannot be installed.
-  → `references/conventions.md` (section 1.1)
+  **And the mandatory agent hierarchy is installed:** right after that sync, the main session checks
+  `LuanVictorGit/claude-hierarchy` and **installs it when it is missing**, without asking; the work does
+  not start where it cannot be installed. Under it, session-start steps, installs and pushes are the
+  main session's; `researcher` reads external pages and versions. → `references/conventions.md` (1.1)
 - **R2 — `CLAUDE.md` stays current.** Any change to stack, structure, startup, routes, entities or
   environment variables updates `CLAUDE.md` in the same commit. → `references/conventions.md`
 - **R3 — Commits go to `development`.** `main` is production and receives only what the project
@@ -417,8 +416,9 @@ rule says which one wins.
   session, no API, no page assembly and no security headers, so a screen that *looks* right hides the
   defects that matter. Three layers, not one: **services** in plain JUnit, **routes** against the real
   `AngatuLib` in-process, and **the packaged JAR on the JVM** (`java -jar`) as the gate before delivering
-  — never the inner loop, never a local image (R8). **Narrow exception for static-only projects**: a temporary server may serve
-  `dist/`, but only one mirroring the project's `nginx.conf`, never a generic file server.
+  — never the inner loop, never a local image (R8). **When (owner, 2026-12-30, over any reference):** a
+  changed screen is looked at (R21); the JAR runs only before delivery or deploy. **Exceptions:** static
+  `dist/` served as its `nginx.conf` does, and a standalone 3D viewer.
   → `references/route-testing.md`, `references/testing.md`
 
 ---
@@ -434,7 +434,7 @@ code. Answering on the user's behalf is the failure this section exists to preve
 | **G2 — Images** | the project starts saving images | compression strategy (A/B/C/D), maximum upload size, accepted formats, thumbnail needed. Recorded in `CLAUDE.md`, asked once per project. → `references/images.md` |
 | **G3 — Cache** | anything would store content | cache is never introduced on the agent's initiative. If it looks necessary, ask; the default is no cache. → `references/cache.md` |
 | **G4 — Anti-bot (applied, never asked)** | a public route that sends a code or message, signs in, signs up, takes a form or spends money | **No question — the one exception in this table.** Apply R27 with the default quotas, record routes and quotas in `CLAUDE.md`, say them back; the privacy policy gets the anti-bot notice. → `references/antibot.md` |
-| **G5 — Video** | any video that is not a landing hero — motion graphics, an explainer, an ad, a PHONK edit | Research the client's URL first (logo, palette, type, copy, services, WhatsApp, screens), then ask only what it leaves open, starting with the type — narration or music edit — and, for a music edit, *"É uma edição PHONK normal ou é um vídeo para um novo cliente da Angatu Sistemas?"*. Always the narration (generated via OpenRouter with the voice Leda, a recording the user sends, or none) and the script (the agent plans it, or the user sends it). Always *"O vídeo leva a marca da Angatu Sistemas?"*, suggesting yes. Recorded in the video's `docs/BRIEFING.md`. **Not one scene before the answers and the approved plan.** → `references/video-briefing.md` |
+| **G5 — Video** | any video that is not a landing hero — motion graphics, an explainer, an ad, a PHONK edit | Research the client's URL first (logo, palette, type, copy, services, WhatsApp, screens), then ask only what it leaves open, starting with the type — narration or music edit — and, for a music edit, *"É uma edição PHONK normal ou é um vídeo para um novo cliente da Angatu Sistemas?"*. Always the narration (generated, asking which voice of `video-voice.md`; a recording the user sends; or none) and the script (the agent plans it, or the user sends it). Always *"O vídeo leva a marca da Angatu Sistemas?"*, suggesting yes. Recorded in the video's `docs/BRIEFING.md`. **Not one scene before the answers and the approved plan.** → `references/video-briefing.md` |
 | **G7 — App guard** | building or changing an **app** (installable PWA, TWA, logged-in application screens) — never a site or landing | *"Este é um aplicativo: travo zoom, cópia de texto e salvar imagem nas telas dele?"* **Asked every time, before deciding** — a yes given in another project, or before, does not carry over. No answer → nothing is locked and R30 applies as written. → `references/content-protection.md` section 8 |
 | **G6 — Proposal** | an orçamento, a proposta or a quote for a client | Read the request first, then ask in one message only what it leaves open: the client's logo file, each item and its price (one-time or monthly), optional items, deadline, contract, and whether the photos are the client's or stock. Validity defaults to 15 days and the inclusions are read from angatusistemas.com.br; both are said back. **Not one page before the prices and the scope are known.** → `references/proposal.md` |
 
@@ -484,10 +484,10 @@ asked for it; R18 means the source is not rewritten to achieve that.
 
 ### 4.4 Before calling anything done
 
-- R21: it was rendered on a running server and looked at, at desktop and mobile widths.
+- R21: a changed screen was rendered on a running server and looked at, at desktop and mobile widths.
 - `references/design-audit.md`: run it even when the user said they liked it.
-- `references/testing.md`: the JAR runs, the routes answer, and the `dist` was tested too —
-  minification defects never show up in the readable build.
+- `references/testing.md`, before a delivery or deploy: the JAR runs, the routes answer, and the `dist`
+  was tested too — minification defects never show up in the readable build.
 - `references/java-standard.md` section 8: every Java change passes the review checklist.
 - `CLAUDE.md` updated (R2), commit on `development` with no mention of AI (R3).
 - R45: `graphify update .` ran after the last code change, so the graph matches what is delivered.

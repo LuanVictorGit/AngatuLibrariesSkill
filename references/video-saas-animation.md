@@ -82,10 +82,10 @@ The full list with reasons is `saas-style-rules.md`; the short version, which R3
 
 The original skill suggests ElevenLabs, Suno and a synthesized kit. Here:
 
-- **Effects and music** come from Mirli and pass the audio-analyzer (R47, `audio-mirli.md`), or from the
-  CC0 library already in `~/Videos/Angatu/` (listed in its `CLAUDE.md`). `scripts/synth_sfx.py` is
-  allowed only as a last resort and still passes the analyzer. Music sits 8–10 dB under voice and
-  effects ("bem baixinha" is the owner's standing preference).
+- **Effects** come only from the angatu-motion-sfx pack (R51); `scripts/synth_sfx.py` is not used on Angatu
+  work. **Music** is the owner's file or the CC0 library in `~/Videos/Angatu/`; **voice** is asked in every
+  video (`video-voice.md`); Mirli only when asked (R47). Everything passes the audio-analyzer, and music
+  sits 8–10 dB under voice and effects ("bem baixinha" is the owner's standing preference).
 - **Sync from the page, never by hand**: `node scripts/render.mjs events page.html events.json --gpu`,
   then `python scripts/mix.py cues.json sfx.wav --lib <folder> --events events.json` — cues name events
   (`"event": "card.open"`), so a re-timed animation re-times its sound. Whooshes only for movement; a
