@@ -30,13 +30,36 @@ This SDK already is that — a Node bridge the SDK owns, spawns, authenticates a
 keeps every Baileys type out of the application. A project that reaches for Baileys directly is
 writing, by hand, the part that is already written, tested and versioned.
 
-**What the SDK is built on, stated plainly.** Baileys (`baileys@6.7.24`), which is an unofficial
+**What the SDK is built on, stated plainly.** Baileys (the newest release, section 1a), which is an unofficial
 reverse-engineered WhatsApp Web client — **not** Meta's WhatsApp Business Platform. The library's
 own README says it: automating a number this way violates WhatsApp's terms and the number can be
 banned, most likely at high volume or with machine-looking send patterns. **Tell the owner that
 once, before the first line**, use a disposable number while developing, and say that Meta's
 official Cloud API is the other road for a commercial-critical case. This is a sentence of fact,
 not a warning label repeated at every step.
+
+---
+
+## 1a. Baileys is always the newest (owner's rule, 2027-01-01)
+
+Every task that touches WhatsApp starts by comparing two versions, unasked:
+
+```bash
+npm view baileys dist-tags
+```
+
+against `bridge/package.json` of `AngatuWhatsappSDK` (or `baileysVersion` in
+`sdk/src/main/resources/bridge/BUILD_INFO.json`). When the SDK is behind, **the library is updated
+first and the project second**, in the same task and without asking:
+
+1. In the SDK's repository, follow its own `CLAUDE.md` (section on keeping Baileys current): install the
+   version in `bridge/` with its matching `baileys-core`, type check, rebuild the bundle, run the
+   bridge tests and the Java build with the real bridge, and see a pairing QR appear without pairing.
+2. Commit and push to the SDK's `main`, then wait for the JitPack build of that commit to succeed.
+3. Move the project to the new commit, run its WhatsApp tests, and record the version in its `CLAUDE.md`.
+
+Read the Baileys changelog at every jump: security fixes arrive there, and socket options change. A
+compatibility that was not proven with a real paired number is reported as not proven.
 
 ---
 
@@ -57,7 +80,7 @@ curl -s https://api.github.com/repos/LuanVictorGit/AngatuWhatsappSDK/commits/mai
 </repositories>
 
 <dependency>
-  <groupId>com.github.LuanVictorGit</groupId>
+  <groupId>com.github.LuanVictorGit.AngatuWhatsappSDK</groupId>
   <artifactId>angatu-whatsapp</artifactId>
   <version>COMMIT_HASH</version>
 </dependency>

@@ -404,7 +404,12 @@ rule says which one wins.
   beside the Java one. **Name the library and give that address** whenever the subject comes up,
   and **read the repository before coding** — the API is published there, not remembered. It
   rides on Baileys, which is unofficial: say once that automating a number risks it being
-  banned, and use a disposable one while developing. → `references/whatsapp.md`
+  banned, and use a disposable one while developing.
+  **Baileys is always the newest, checked unasked (owner's rule, 2027-01-01).** Whenever a task
+  touches WhatsApp, compare the newest `baileys` on npm with the one the SDK bundles. Behind → update
+  **the SDK itself first** (its own repository: update, test, commit, push, confirm the JitPack
+  build), then move the project to that commit — in the same task, without asking.
+  → `references/whatsapp.md`
 - **R27 — Sensitive public routes get the library's anti-bot, always and unasked (G4, owner's rule of
   2026-12-30).** Code sending, sign-in, sign-up, public forms, unauthenticated paid calls:
   `AntiBot.protect` before startup, `AntiBot.require` first in the route, the library's script on the

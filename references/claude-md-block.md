@@ -72,7 +72,8 @@ vez de inventar · R34 todo projeto filtra o tráfego de entrada pela lista DROP
 falhando aberto, em memória, atualizada de hora em hora — `/health` e faixas privadas fora do
 filtro · R36 WhatsApp sempre pelo **AngatuWhatsappSDK**
 (<https://github.com/LuanVictorGit/AngatuWhatsappSDK>), nunca Baileys direto, `whatsapp-web.js`
-nem navegador headless — e o repositório é lido antes de escrever código · R37 vídeo que não é
+nem navegador headless — o repositório é lido antes de escrever código, e o Baileys fica sempre na
+versão mais nova (conferido sem pedido; a biblioteca é atualizada antes do projeto) · R37 vídeo que não é
 hero de landing nasce do zero, em pasta própria que fica, com briefing (G5) que pesquisa a URL do
 cliente e pergunta marca da Angatu, narração (gerada, com a voz perguntada em cada vídeo, gravada ou nenhuma) e roteiro (agente ou usuário),
 estúdio do Remotion mais novo aberto ao vivo e a revisão feita nele (render completo só na entrega), plano aprovado antes da primeira cena, imagens reais sempre do Pinterest e nenhum quadro vazio (sempre foto, interface ou arte na tela); só fica pronto depois de assistido e ouvido no ciclo de revisão, nunca porque compilou ou renderizou uma vez ·
