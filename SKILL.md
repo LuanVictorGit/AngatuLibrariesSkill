@@ -41,7 +41,7 @@ user-visible text (R16), commit messages (R3) and the project's own `CLAUDE.md`.
 | Anti-bot of the library: protected routes, quotas, frontend, privacy (and migrating off Turnstile) | `references/antibot.md` |
 | A login screen: Google OAuth through AngatuCRM | `references/auth-oauth.md` |
 | Filtering hostile networks: Spamhaus DROP | `references/ip-blocklist.md` |
-| Saving, resizing or compressing images | `references/images.md` |
+| Saving, resizing or compressing images, **and showing many of them in a list** | `references/images.md` |
 | Cache policy, service worker, asset hashing | `references/cache.md` |
 | `CLAUDE.md`, commits, branches | `references/conventions.md` |
 | Removing dead code and orphan files, the first-use sweep | `references/dead-code.md` |
@@ -194,7 +194,8 @@ rule says which one wins.
   only with a reason. A rule written twice is extracted; an abstraction that does not pay is not written.
 - **R39 — Performance first, by design; micro-optimisation only with a measurement.** Indexed queries,
   no N+1, no avoidable I/O or per-request allocation, nothing slow inside a transaction, concurrency
-  bounded — decided before the code is written, never at the cost of correctness.
+  bounded — decided before the code is written, never at the cost of correctness. A screen that lists photos is built
+  for hundreds of them from the start (`references/images.md`, photos on screen).
 - **R40 — Production grade.** Refusals thrown as `HttpResponseException`, no `catch (Exception)` in a
   route, nothing swallowed; every `AutoCloseable` closed; no mutable state in routes or services — one
   instance serves every request; contracts explicit in the types (records, `Optional`, sealed outcomes).

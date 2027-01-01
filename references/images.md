@@ -73,3 +73,31 @@ message is the good outcome; accepting and running out of memory takes down ever
 Open Graph covers, canvas exports and themed backgrounds follow the same storage rules: generated
 locally, saved under `public/assets/`, never hotlinked from a stock photo site. The design side of that
 lives in `paint.md` and `landing-seo-og.md`; the file handling lives here.
+
+## Photos on screen: lists, boards and galleries (R39)
+
+A list that looks fine with ten items stops a cheap phone with two hundred. Design for the long list from the start.
+
+- **A photo is requested only when it is about to be seen.** Content behind a closed card, tab or modal is **built on
+  first open**, picture included. `loading="lazy"` inside a hidden element is not the guarantee, and it saves nothing
+  of the page that was built around it.
+- **Create the `<img>` in this order:** `loading="lazy"`, `decoding="async"`, then `src`. Set after `src`, the
+  attributes may arrive too late to hold the request.
+- **Count decoded memory, not only bytes:** width x height x 4. A 1280x960 photo takes about 5 MB; 200 take about 1 GB.
+- **A photo visible in the list itself** needs a thumbnail near its displayed size (ask, G2) and reserved space
+  (`width`/`height` or `aspect-ratio`).
+- **Draw long lists in blocks** (the newest few dozen, the rest on request). A button is predictable and reachable by
+  keyboard; keep the scroll position and the focus when older items come in above.
+- **A realtime update touches only what changed:** reuse the nodes by id, and turn a burst of events into one reload
+  (a short quiet delay with a maximum wait). Rebuilding the whole list loses focus and open state and freezes the page.
+- **Animate only what is near the screen**, never every item of the first load.
+- **Do not reach for `content-visibility: auto`** without looking: it clips anything drawn outside the box, and its
+  estimated heights break code that scrolls by offsets.
+- **A photo that failed** is tried again when the person opens the item again.
+- **The photo route does not share the API rate limit** (`testing.md` 5), and lifting the limit does not fix a page
+  that asks for too many photos.
+- **Prove it with at least 200 items** on a running server, at phone width: photo requests on opening (the target for
+  closed items is zero), elements in the list, time of one update, and a second browser engine when there is one.
+
+*Measured on a job board of 200 items:* building every closed card whole made 14,927 elements and 241 ms per update
+(long tasks of 216 ms on a desktop); blocks of 30, details on first open and reused cards made 933 elements and 35 ms.
