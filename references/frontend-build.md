@@ -160,7 +160,7 @@ technique just because it exists. That is R20 in practice, not an exception to R
   "levels": {
     "development": { "minify": false, "obfuscate": false, "renameClasses": false, "renameIds": false, "renameFiles": false, "renameVars": false, "renameGlobals": false, "renameData": false, "hashAssets": false, "removeDeadCode": false, "transformStrings": false, "controlFlowProtection": false, "sourceMaps": true },
     "production":  { "minify": true,  "obfuscate": false, "renameClasses": false, "renameIds": false, "renameFiles": false, "renameVars": false, "renameGlobals": false, "renameData": false, "hashAssets": false, "removeDeadCode": false, "transformStrings": false, "controlFlowProtection": false, "sourceMaps": false },
-    "protected":   { "minify": true,  "obfuscate": true,  "renameClasses": true,  "renameIds": false, "renameFiles": true,  "renameVars": true,  "renameGlobals": true,  "renameData": true,  "hashAssets": false, "removeDeadCode": true,  "transformStrings": true,  "controlFlowProtection": true,  "sourceMaps": false }
+    "protected":   { "minify": true,  "obfuscate": true,  "renameClasses": true,  "renameIds": false, "renameFiles": true,  "renameVars": true,  "renameGlobals": true,  "renameData": true,  "hashAssets": false, "removeDeadCode": true,  "transformStrings": true,  "controlFlowProtection": false, "sourceMaps": false }
   },
   "keepClasses": [],
   "keepIds": [],
@@ -329,8 +329,7 @@ JavaScriptObfuscator.obfuscate(code, {
   stringArrayWrappersCount: 1, stringArrayWrappersType: 'variable',
   splitStrings: false,                     // a lot of size for little gain
 
-  controlFlowFlattening: true,             // control-flow transformation
-  controlFlowFlatteningThreshold: 0.35,    // 1.0 is up to 1.5x slower — do not use
+  controlFlowFlattening: false,            // FORBIDDEN: it breaks optional calls (below)
 
   numbersToExpressions: true,
   deadCodeInjection: false,                // +200% size; only with a measured budget
@@ -354,6 +353,23 @@ answer for multiple files, and the build derives it from the salt and the file's
 9.4), so it differs per file, changes with the salt, and never changes between two builds of the same
 commit. It reaches only what the obfuscator adds; the project's own globals stay where
 `renameGlobals: false` and 9.6 put them.
+
+**`controlFlowFlattening` stays off. It took a production site down (2027-01-01).** The transformation
+moves a call into a helper, `h['x'](fn, arg)` → `fn(arg)`, and loses the optional part of it:
+`onChange?.(data)` came out as a plain call, and with no `onChange` every booking page stopped at
+`TypeError: n is not a function` before listing a single service. It is **random per build**: the
+threshold picks different calls each time, so the same source can work in one deploy and break in the
+next, with every test green, the build "OK" and the readable source correct. A looser threshold only
+makes the failure rarer. Two duties follow: the option is `false` at every level, and **the build fails
+when an optional chain is gone** after obfuscation, so a future transformation that does the same never
+ships:
+
+```js
+const chains = (code) => (code.match(/\?\.(?!\d)/g) ?? []).length;
+if (chains(obfuscated) < chains(beforeObfuscation)) {
+  throw new Error(`${file}: the obfuscation dropped an optional chain (?.)`);
+}
+```
 
 **A path never enters the string array.** The array encodes about three quarters of the string
 literals here, in step 6, while file names only change in steps 8 and 9 — so `'/scripts/lazy.js'`
@@ -1477,6 +1493,7 @@ if (opt.minify) for (const f of files) {
       minifyIdentifiers: false, legalComments: 'none'       // the only step that runs over sw.js
     })).code;
     if (opt.obfuscate && f !== 'sw.js' && !f.startsWith('vendor/')) {
+      const plain = js;
       js = JavaScriptObfuscator.obfuscate(js, {
         compact: true, simplify: true, target: 'browser', renameGlobals: false,
         identifierNamesGenerator: 'mangled', seed,   // without a seed the build is not reproducible
@@ -1493,11 +1510,13 @@ if (opt.minify) for (const f of files) {
         stringArray: !!opt.transformStrings, stringArrayThreshold: 0.75,
         stringArrayEncoding: ['base64'], stringArrayRotate: true,
         stringArrayShuffle: true, stringArrayIndexShift: true,
-        controlFlowFlattening: !!opt.controlFlowProtection, controlFlowFlatteningThreshold: 0.35,
+        controlFlowFlattening: false,   // breaks optional calls, at random per build (6.2)
         numbersToExpressions: true, deadCodeInjection: false, transformObjectKeys: false,
         unicodeEscapeSequence: false, splitStrings: false,
         selfDefending: false, debugProtection: false, disableConsoleOutput: false
       }).getObfuscatedCode();
+      const chains = (code) => (code.match(/\?\.(?!\d)/g) ?? []).length;
+      if (chains(js) < chains(plain)) throw new Error(`${f}: the obfuscation dropped an optional chain (?.)`);
     }
     await writeFile(p, js);
   } else if (f.endsWith('.html')) {
@@ -1769,6 +1788,9 @@ classes written by hand.
   `.build-info.json` solves it (15.3).
 - **"Free" obfuscation that cost a lot:** `controlFlowFlattening` at 1.0 with `deadCodeInjection` on —
   the page three times larger and visibly slower. Turn the aggressiveness down (3.1).
+- **`TypeError: n is not a function` only in the `dist`, appearing after a deploy that did not touch that
+  file:** `controlFlowFlattening` turned an optional call `fn?.()` into a plain one. Turn it off and keep
+  the optional-chain check (6.2). The readable build and the tests never show it.
 
 ---
 *Audit and optimisation: Angatu Sistemas*
