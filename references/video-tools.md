@@ -103,6 +103,13 @@ git push origin main
 Snapshot and history, newest first. It says what was seen on a date; section 2 still reads the newest
 version at the moment of use.
 
+### 2027-01-01 — a project's landing videos rendered again
+
+Remotion moved from 4.0.551 to 4.0.553 (every `@remotion/*` package together) in the folder that renders the
+videos of a product's landing page; the render of all compositions passed with no code change for the new
+version. The same job added a half-size rendition (`scale: 0.5`) for a video shown much narrower than it was
+recorded, because the browser shrinking the large file on a 1x screen blurred its text.
+
 ### 2026-12-25 — first survey (workstation of the owner; nothing updated yet)
 
 | Tool | Installed | Newest stable | Pending at the next video job |
