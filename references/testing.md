@@ -196,6 +196,11 @@ has one.
   (`route-testing.md`).
 - **The suite takes many minutes:** look for `<reuseForks>false</reuseForks>` in the Surefire
   configuration — one JVM per test class. The whole suite shares one JVM (`route-testing.md` 3).
+- **Pictures missing from a screen, 429 in the log (common):** a media route written as a `Route`
+  (`/vaga-imagem/{id}`, a thumbnail, a cover, a download) is **not** a static file, so the limiter counts it even
+  without any limit configured for it — a screen that loads many at once gets blank pictures, and each refusal counts
+  towards the 24 h block. Call `JavalinAPI.addUnlimitedPath("/vaga-imagem/*")` (or give it a wide limit of its own)
+  together with the route, and prove it with some sixty requests in a row (`backend-server.md` 6.1).
 - **The suite trips the rate limiter:** it is the real one, so a login test looping 20 times starts
   getting 429. Correct behaviour, bad failure — decide it once in the harness (`route-testing.md` 3.2).
 - **Jetty will not start on Windows: `SocketException: Invalid argument: connect`.** `TEMP` sits under a

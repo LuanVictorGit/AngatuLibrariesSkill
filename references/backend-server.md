@@ -380,6 +380,10 @@ JavalinAPI.unblockAll();
   `Access-Control-Request-Method`, answered by the CORS plugin without running a route — counting it
   spent the login limit of the real call behind it). A `POST` to `/x.css`, or a route that ends in
   `.json`, is counted.
+- **Common trap: a route that serves pictures or media is counted too.** `/image` is the library's own exemption; a
+  route of the project (`/vaga-imagem/{id}`) falls under the default limit even with nothing configured for it (about
+  ten quick requests pass, then 429), and a board that opens with many pictures shows blanks and earns violations.
+  Register it with `addUnlimitedPath("/vaga-imagem/*")` in the same commit that creates the route (`testing.md` 5).
 - Exceeding a limit blocks for that rule's `blockSec`. A burst above 30 req/s blocks for 3600 s. Ten
   violations within one hour create a **24 h block**, kept in memory, persisted as `PermanentBlock`
   and reloaded on startup. Public pages (GET of a `/public` page) stay reachable during a long block,
