@@ -98,6 +98,16 @@ testimonials section**.
 
 ## 5. Short, human text
 
+**Mandatory, and not only on landings (R16):** it applies to every screen, message, e-mail and legal
+text of every project. The reader is a lay person on a phone.
+
+- Short sentences, one idea each. No nested reservations ("unless", "except when") in the same line.
+- Everyday words: "enter", not "authenticate"; "the system", not "the server" or "the browser".
+- Say who does what, when, and how much it costs to the reader. A term never appears loose.
+- Cut what is repeated or does not help the person decide or act.
+- Check every claim against the code: deadlines, who refunds, when money arrives, what is free.
+- A general page names varied trades; it never reads as made for two or three of them.
+
 Simple, direct sentences. Not an academic article, not a corporate deck. The visitor needs to understand
 quickly:
 

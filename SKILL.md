@@ -239,9 +239,14 @@ rule says which one wins.
 - **R15 — All responsiveness is Tailwind.** Breakpoints, grids, visibility, spacing, typography and
   order go through `sm: md: lg: xl: 2xl:`. A hand-written `@media (min-width: …)` outside `ds.css`
   is a violation. → `references/mobile-principles.md`, `references/desktop-principles.md`
-- **R16 — Impeccable Portuguese in every user-visible string.** Accents, commas, agreement and
-  meaning reviewed before commit — screens, toasts, errors and e-mails alike.
-  → `references/landing-copy.md`
+- **R16 — Impeccable and plain Portuguese in every user-visible string. Mandatory on every project**
+  (owner's rule, 2026-12-31). Accents, commas, agreement and meaning reviewed before commit — screens,
+  toasts, errors, e-mails, messages and legal texts alike. And written for a lay reader: short
+  sentences, everyday words, no technical term, no explanation said twice, nothing that does not help
+  the person decide or act. Who does what, when and what it costs is said, and **every claim matches
+  the code** — a deadline, a price or a "free" that the system does not honour is a defect. A general
+  page never reads as if the product served only a few trades. Terms of use are rewritten this way too,
+  without changing a clause. → `references/landing-copy.md` section 5
 - **R17 — The Angatu Sistemas watermark is on every page and every e-mail, block pages included.**
   "Every page" has no exception for the ones nobody planned: the rate limiter's inline 429 and 403,
   404 and 500. A page a person actually reads carries the mark; the only surface without it is the
